@@ -1088,6 +1088,9 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .od-cb.on{background:var(--macc);border-color:var(--macc)}
 .od-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .od-id{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+.od-id-link{display:inline-flex;align-items:center;gap:5px;color:var(--blue);text-decoration:none;cursor:pointer;padding:3px 6px;margin:-3px -6px;border-radius:6px;transition:background .12s}
+.od-id-link:hover{background:var(--blue-bg);text-decoration:underline;text-underline-offset:3px}
+.od-id-ic{font-size:10px;opacity:.65;text-decoration:none}
 .od-prio{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
 .od-pag{padding:12px 14px;background:var(--surface2);border-top:1px solid var(--border);font-size:12px;color:var(--ink3);text-align:left;border-radius:0 0 16px 16px;margin-top:-1px}
 .od-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -1778,6 +1781,113 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
   /* Flow pipeline */
   .flow-label{width:auto;min-width:96px}
   .flow-meta{width:auto}
+}
+/* ── Vista Asignar solicitud (app de escritorio, administrador) ── */
+.asg-test{display:flex;gap:12px;align-items:flex-start;max-width:1200px;margin-bottom:16px;padding:12px 16px;border-radius:var(--r-md);background:var(--amber-bg);border:1.5px dashed var(--amber);color:var(--ink2);font-size:12.5px;line-height:1.55}
+.asg-test-ic{font-size:20px;line-height:1}
+.asg-test-rutas{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink3);margin-top:4px;overflow-wrap:anywhere}
+.asg-root{max-width:1200px;display:flex;flex-direction:column;gap:16px}
+.asg-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.asg-main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.asg-side{position:sticky;top:0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.asg-full{min-width:0}
+.asg-wrap .card:hover{box-shadow:var(--sh-sm)}
+.asg-step{display:flex;align-items:center;gap:11px;min-width:0}
+.asg-step-n{width:26px;height:26px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-family:'DM Mono',monospace;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.asg-step-n.ok{background:var(--green-bg);color:var(--green)}
+.asg-step-t{font-size:14px;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
+.asg-step-s{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.asg-sub{font-family:'DM Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin:20px 0 10px}
+.asg-sub:first-child{margin-top:0}
+.asg-hint{font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.4}
+.asg-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.asg-empty{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;border:1.5px dashed var(--border2);border-radius:var(--r-md);background:var(--surface2)}
+.asg-empty-ic{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.asg-empty-t{font-size:13px;font-weight:700;color:var(--ink)}
+.asg-mail{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface2);padding:14px 16px;margin-bottom:12px}
+.asg-mail-asunto{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.asg-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:12px}
+.asg-k{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3);margin-bottom:3px}
+.asg-v{font-size:13px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;line-height:1.35}
+.asg-v small{display:block;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:400;color:var(--ink3);margin-top:1px}
+.asg-v .vacio{color:var(--ink3);font-weight:400}
+.asg-ruta{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.asg-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;background:var(--surface);border:1px solid var(--border);font-size:11.5px;color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asg-flecha{color:var(--ink3);font-size:11px}
+.asg-seg{display:inline-flex;gap:3px;padding:3px;border-radius:var(--r-sm);background:var(--surface2);border:1.5px solid var(--border2)}
+.asg-seg label,.asg-chip{position:relative;cursor:pointer;margin:0}
+.asg-seg input,.asg-chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.asg-seg span{display:block;padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:700;color:var(--ink3);transition:background .14s,color .14s}
+.asg-seg input:checked+span{background:var(--surface);color:var(--ink);box-shadow:var(--sh-xs)}
+.asg-seg input:focus-visible+span,.asg-chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+.asg-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.asg-chip span{display:block;height:100%;padding:9px 8px;border:1.5px solid var(--border2);border-radius:var(--r-sm);background:var(--surface2);text-align:center;transition:border-color .14s,background .14s}
+.asg-chip:hover span{border-color:var(--ink3)}
+.asg-chip b{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+.asg-chip i{display:block;font-style:normal;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink3);margin-top:2px}
+.asg-chip input:checked+span{border-color:var(--blue);background:var(--blue-bg)}
+.asg-chip input:checked+span b,.asg-chip input:checked+span i{color:var(--blue)}
+.asg-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.asg-num-box{padding:18px 20px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.asg-num{font-family:'DM Mono',monospace;font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.15;overflow-wrap:anywhere}
+.asg-num.vacio{color:var(--ink3)}
+.asg-num-s{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.4}
+.asg-ficha{display:flex;flex-direction:column;gap:11px}
+.asg-check{margin:16px 0 14px;padding:11px 13px;border-radius:var(--r-sm);background:var(--surface2)}
+.asg-check-t{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.asg-check.ok .asg-check-t{color:var(--green);margin:0}
+.asg-falta{display:flex;align-items:center;gap:8px;width:100%;padding:3px 0;border:none;background:none;font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;color:var(--ink2);text-align:left;cursor:pointer}
+.asg-falta:hover{color:var(--ink);text-decoration:underline}
+.asg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--amber)}
+.asg-dot.ok{background:var(--green)}.asg-dot.err{background:var(--red)}.asg-dot.off{background:var(--border2)}
+.asg-go{width:100%;justify-content:center;padding:12px 0;font-size:14px}
+.asg-go:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.asg-res{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--border);font-size:12.5px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.asg-res.ok{background:var(--green-bg);border-color:var(--green)}
+.asg-res.err{background:var(--red-bg);border-color:var(--red)}
+.asg-file{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.asg-file:first-child{padding-top:0}
+.asg-file:last-child{border-bottom:none;padding-bottom:0}
+.asg-file .asg-dot{margin-top:5px}
+.asg-file-t{font-size:12.5px;font-weight:700;color:var(--ink)}
+.asg-file-s{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink3);margin-top:2px;overflow-wrap:anywhere;line-height:1.45}
+.asg-file-s.err{color:var(--red)}
+.asg-det{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);margin-top:10px}
+.asg-det:first-child{margin-top:0}
+.asg-det>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 14px;font-size:13px;font-weight:700;color:var(--ink);user-select:none}
+.asg-det>summary::-webkit-details-marker{display:none}
+.asg-det>summary::after{content:'›';margin-left:auto;padding-left:8px;color:var(--ink3);font-size:18px;line-height:1;transform:rotate(90deg);transition:transform .15s}
+.asg-det[open]>summary::after{transform:rotate(-90deg)}
+.asg-det>summary:hover{background:var(--surface2);border-radius:var(--r-md)}
+.asg-det-ic{width:30px;height:30px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.asg-det-s{display:block;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:400;color:var(--ink3);margin-top:1px;overflow-wrap:anywhere}
+.asg-det-bd{padding:2px 14px 14px}
+.asg-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding-top:12px;border-top:1px solid var(--border)}
+.asg-nota{padding:11px 14px;border-radius:var(--r-md);background:var(--surface2);font-size:12px;color:var(--ink3);line-height:1.5;margin-top:10px}
+.asg-email{border-top:1px solid var(--border);padding-top:12px}
+.asg-email-fila{display:flex;gap:10px;font-size:12.5px;line-height:1.5;padding:3px 0;color:var(--ink)}
+.asg-email-fila>span:first-child{flex:0 0 54px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink3);padding-top:2px}
+.asg-email-cuerpo{margin-top:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--surface2);white-space:pre-wrap;font-size:13px;line-height:1.55;color:var(--ink2)}
+.asg-sw{position:relative;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0}
+.asg-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.asg-sw i{position:relative;width:34px;height:20px;border-radius:20px;background:var(--border2);flex-shrink:0;transition:background .15s}
+.asg-sw i::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:var(--sh-xs);transition:transform .15s}
+.asg-sw input:checked+i{background:var(--green)}
+.asg-sw input:checked+i::after{transform:translateX(14px)}
+.asg-sw input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.asg-env{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.asg-env:last-child{border-bottom:none}
+.asg-env .badge{min-width:112px;justify-content:center}
+.asg-env-num{font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.asg-env-d{flex:1;min-width:0;color:var(--ink2);overflow-wrap:anywhere}
+.asg-env-w{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink3);white-space:nowrap}
+@media(max-width:1150px){.asg-wrap{grid-template-columns:minmax(0,1fr)}.asg-side{position:static}}
+@media(max-width:768px){
+  .asg-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .asg-kv,.asg-g3{grid-template-columns:minmax(0,1fr)}
+  .asg-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .asg-env{flex-wrap:wrap;gap:4px 10px}
+  .asg-env-w{order:-1;width:100%}
 }
 </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -2541,7 +2651,7 @@ function activeAlerts(){
 // ══════════════════════════════════════════════════════
 function buildTopBar(){
   const na=activeAlerts().length;
-  const _T={inicio:'Ofertas GIM',espacio:'Mi espacio',nueva:'Nueva oferta',lista:'Ofertas',kanban:'Kanban',carga:'Carga de trabajo',gantt:'Gantt',dashboard:'Dashboard',reporte:'Reporte mensual',consultas:'Consultas',clientes:'Clientes',config:'Usuarios',asistente:'Asistente IA',ajustes:'Ajustes',editar:'Editar oferta'};
+  const _T={inicio:'Ofertas GIM',espacio:'Mi espacio',nueva:'Nueva oferta',asignar:'Asignar solicitud',lista:'Ofertas',kanban:'Kanban',carga:'Carga de trabajo',gantt:'Gantt',dashboard:'Dashboard',reporte:'Reporte mensual',consultas:'Consultas',clientes:'Clientes',config:'Usuarios',asistente:'Asistente IA',ajustes:'Ajustes',editar:'Editar oferta'};
   const t=App.tasa||{};
   const flagCO='<svg viewBox="0 0 6 4" width="20" height="14" style="border-radius:2px;display:block"><rect width="6" height="2" fill="#FCD116"/><rect width="6" height="1" y="2" fill="#003893"/><rect width="6" height="1" y="3" fill="#CE1126"/></svg>';
   const flagUS='<svg viewBox="0 0 7 4" width="20" height="14" style="border-radius:2px;display:block"><rect width="7" height="4" fill="#fff"/><g fill="#B22234"><rect width="7" height="0.31" y="0"/><rect width="7" height="0.31" y="0.62"/><rect width="7" height="0.31" y="1.23"/><rect width="7" height="0.31" y="1.85"/><rect width="7" height="0.31" y="2.46"/><rect width="7" height="0.31" y="3.08"/><rect width="7" height="0.31" y="3.69"/></g><rect width="3" height="2.15" fill="#3C3B6E"/></svg>';
@@ -3180,6 +3290,7 @@ function renderShell(){
   const navItems=[
     {id:'inicio',   ic:'🏠',label:'Inicio',           roles:['administrador','usuario','ofertas','com']},
     {id:'nueva',    ic:'+', label:'Nueva oferta',     roles:['administrador','usuario','ofertas','com']},
+    ...(asgDisponible()?[{id:'asignar',ic:'📨',label:'Asignar solicitud',roles:['administrador']}]:[]), // solo app de escritorio
     {id:'lista',    ic:'≡', label:'Ofertas',          roles:['administrador','usuario','visualizacion','ofertas','com'],badge:(()=>{
       const rol=App.currentUser.rol;
       const _cu=['JairoR','YeimyM','YeissonB','JavierR'];
@@ -3249,6 +3360,7 @@ function renderShell(){
     case 'ajustes':   content=vAjustes();break;
     case 'config':    content=isAdmin?vConfig():'<p style="color:var(--red);padding:20px">Acceso denegado</p>';break;
     case 'nueva':     content=vForm(null);break;
+    case 'asignar':   content=vAsignar();break;
     case 'editar':    content=vForm(App.editingOffer);break;
     default:          content=(isViz&&!isOfertas)?vList(filtered()):vDashboard(st);
   }
@@ -4013,7 +4125,9 @@ function vListDesktop(offers){
     const checked=sel.map(sid).includes(sid(o.id));const active=sid(App.selOffer)===sid(o.id);
     return `<tr class="od-row${active?' sel':''}" data-oid="${o.id}">
       <td class="od-cbc"><span class="od-cb${checked?' on':''}" data-cb="${o.id}">${checked?'✓':''}</span></td>
-      <td><span style="display:inline-flex;align-items:center;gap:7px"><span class="od-dot" style="background:${pc}"></span><span class="od-id">${e(o.numero||'SIN Nº')}</span></span></td>
+      <td><span style="display:inline-flex;align-items:center;gap:7px"><span class="od-dot" style="background:${pc}"></span>${o.link
+        ?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link)}" title="Abrir hipervínculo: ${e(o.link)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">🔗</span></a>`
+        :`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}</span></td>
       <td><div style="font-weight:700;font-size:13px">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>${(o.descripcion||o.asunto)?`<div style="font-size:12px;color:var(--ink3);margin-top:2px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e(o.descripcion||o.asunto)}">${e(o.descripcion||o.asunto)}</div>`:''}</td>
       <td><span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>${o.vendida?'<br><span class="badge b-green" style="margin-top:3px">VENDIDA</span>':''}</td>
       <td><span class="od-prio" style="color:${pc};background:${pc}1a">P${e(String(o.prioridad||'—'))} · ${pl}</span></td>
@@ -4276,6 +4390,7 @@ function odDetailHTML(){
     <div class="od-sec-t" style="margin-top:18px">📅 Cronograma</div>
     ${dateRow('Recepción',odFmtDate(o.fechaRecepcion))}${dateRow('Inicio',odFmtDate(o.fechaInicio))}${dateRow('Envío',odFmtDate(o.fechaEnvio))}${dateRow('Límite',odFmtDate(o.fechaLimite),vc)}${o.vendida?dateRow('🏆 Venta',odFmtDate(o.fechaVenta||o.fechaEnvio),'var(--green)'):''}
     ${o.piInterno?`<div class="od-sec-t" style="margin-top:18px">📋 PI Interno</div><div class="od-dt-row"><span>Número</span><span style="font-family:'DM Mono',monospace;font-weight:700">${e(o.piInterno)}</span></div>`:''}
+    ${o.contacto||o.categoria||o.referencia?`<div class="od-sec-t" style="margin-top:18px">📨 Solicitud</div>${o.contacto?dateRow('Contacto',e(o.contacto)):''}${o.categoria?dateRow('Categoría',e(o.categoria)):''}${o.referencia?dateRow('Referencia',e(o.referencia)):''}`:''}
     ${o.link?`<div class="od-sec-t" style="margin-top:18px">🔗 Hipervínculo</div><a href="#" data-link="${e(o.link)}" class="offer-link" title="${e(o.link)}" style="display:block;padding:9px 11px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface2);color:var(--blue);text-decoration:none;font-family:'DM Mono',monospace;font-size:11px;font-weight:600;word-break:break-all;cursor:pointer">📁 ${e(o.link)}</a>`:''}
     ${o.comentarios?`<div class="od-sec-t" style="margin-top:18px">💬 Comentarios</div><div class="od-coment">${e(o.comentarios)}</div>`:''}
   </div>
@@ -7231,10 +7346,11 @@ function vAjustes(){
         ${isAdmin?`<button class="btn btn-outline btn-sm" id="fbUploadBtn">⬆ Migrar datos locales</button>`:''}
       </div>
       <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);margin-top:10px">
-        Sincronización automática cada 5 minutos. Puedes forzarla con "Sincronizar ahora".
+        Las ofertas se actualizan al instante en todos los equipos. Usuarios, clientes, tasa y metas se releen cada 2,5 horas (7 a. m. a 4 p. m.). Puedes forzarlo con "Sincronizar ahora".
       </div>
     </div>
   </div>
+  ${isAdmin?`<div id="respWrap">${respTarjetaHTML()}</div>`:''}
 
   <!-- API Key — solo visible cuando IA está activada -->
   ${App.iaVisible?`
@@ -8737,6 +8853,7 @@ function renderMobileUI(){
   if(!(App.view==='lista'&&!IS_MOBILE())){document.getElementById('odBulkFloat')?.remove();document.getElementById('odDetailFloat')?.remove();}
   if(App.view==='consultas')attachConsultas();
   if(App.view==='clientespi')attachClientesPI();
+  if(App.view==='asignar')attachAsignar();
   if(IS_MOBILE()){enhanceMobileForm();mAttach();if(App.view==='calendario')attachCalendario();}
   else if(App.view==='inicio')attachInicioDesktop();
   else if(App.view==='lista')attachOfertasDesktop();
@@ -9071,6 +9188,7 @@ function attachOfertasDesktop(){
   // Selección de fila → detalle
   document.querySelectorAll('.od-row[data-oid],.od-card[data-oid]').forEach(r=>r.addEventListener('click',ev=>{
     if(ev.target.closest('.od-cb'))return;
+    if(ev.target.closest('.offer-link'))return; // el número con hipervínculo abre la carpeta, no el detalle
     odOpenDetail(r.dataset.oid);
   }));
   // Checkboxes
@@ -10443,6 +10561,8 @@ function attachEvents(){
     }
   });
   document.getElementById('fbSyncBtn')?.addEventListener('click',()=>fbSync(false));
+  // Respaldo en la red (solo app de escritorio, administrador)
+  if(typeof attachRespaldo==='function')attachRespaldo();
   document.getElementById('fbToggleBtn')?.addEventListener('click',()=>{
     if(!FB_ENABLED&&!db)fbInit();
     FB_ENABLED=!FB_ENABLED;
@@ -10570,6 +10690,862 @@ function attachEvents(){
   });
 }
 
+
+// ══════════════════════════════════════════════════════
+//  ASIGNAR SOLICITUD
+//  Solo en la app de escritorio y para administradores.
+//  Fase 1: lee CONTROL DE OFERTAS, CONTROL DE SOLICITUDES del mes y el correo
+//          (Outlook o .msg), propone el número y muestra lo que se escribiría.
+//  Fase 2: el botón Asignar escribe las filas en los dos Excel (vía Excel, con
+//          comprobaciones antes de escribir).
+//  Fase 3: crea la oferta en la app (Pendiente), asignada al licitador.
+//  Fase 4: deja listo en Outlook el reenvío del correo (NUNCA lo envía solo).
+// ══════════════════════════════════════════════════════
+const ASG_MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const ASG_CATEGORIAS=[['SUM-SER',2],['P. PEQUEÑOS',3],['P. GRANDES',15],['P. ESPECIALES',null]];
+const ASG_JEFE_COMERCIAL='Javier ROLDAN';
+const ASG_ERRORES={NO_EXISTE:'No se encontró el archivo',SIN_ACCESO:'No hay acceso al archivo (¿la red de la empresa?)',VARIOS:'Hay más de un archivo para ese mes',MUY_GRANDE:'El archivo es demasiado grande',
+  SIN_OUTLOOK:'Outlook no está abierto. Ábrelo y selecciona el correo.',SIN_SELECCION:'Selecciona un correo en Outlook.',NO_ES_CORREO:'Lo seleccionado en Outlook no es un correo.',
+  TIEMPO:'Outlook tardó demasiado en responder.',MSG_INVALIDO:'El archivo no es un correo válido.',NO_PERMITIDO:'No permitido.',ERROR:'No se pudo leer.'};
+function asgDisponible(){return !!(window.gimEscritorio&&window.gimEscritorio.asignar)&&App.currentUser?.rol==='administrador'}
+function asgNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+// Mayúsculas como en los Excel: sin tildes pero conservando la Ñ
+function asgMayus(s){return String(s||'').toUpperCase().replace(/[ÁÀÄÂ]/g,'A').replace(/[ÉÈËÊ]/g,'E').replace(/[ÍÌÏÎ]/g,'I').replace(/[ÓÒÖÔ]/g,'O').replace(/[ÚÙÜÛ]/g,'U').replace(/\s+/g,' ').trim()}
+function asgHoy(){const d=new Date();d.setHours(0,0,0,0);return d}
+function asgIso(d){return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:''}
+function asgDmy(iso){if(!iso)return '—';const[y,m,d]=iso.split('-');return `${d}/${m}/${y}`}
+function asgEstado(){
+  if(!App.asg){const h=asgHoy();App.asg={anio:h.getFullYear(),mes:h.getMonth()+1,control:null,solic:null,correo:null,cargando:'',f:{tipo:'nueva',categoria:'P. PEQUEÑOS',fechaLimite:'',fechaManual:false}}}
+  return App.asg;
+}
+function asgWb(b64){const bin=atob(b64);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return XLSX.read(a,{type:'array'})}
+function asgCelda(ws,r,c){const x=ws[XLSX.utils.encode_cell({r,c})];return x?x.v:null}
+function asgUltimaFila(ws,tope){const ref=ws['!ref'];if(!ref)return 0;return Math.min(XLSX.utils.decode_range(ref).e.r,tope)}
+function asgNumApp(){
+  // Números de oferta que ya existen en la app (GIM-C-34964-26 → 34964)
+  const s=new Set();App.offers.forEach(o=>{const m=/GIM-C-(\d+)-/i.exec(o.numero||'');if(m)s.add(Number(m[1]))});return s;
+}
+// CONTROL DE OFERTAS: hoja por mes, números ya escritos en la columna B desde la fila 7.
+// Una fila está "usada" si tiene fecha de asignación (C), cliente (G) o licitador (K).
+function asgParseControl(wb,mes){
+  const usados=new Map(),libresMes=[],clientes=new Set(),usoCliente={};let hojaMes=null;
+  wb.SheetNames.forEach(nombre=>{
+    const idx=ASG_MESES.indexOf(nombre.trim().toUpperCase());if(idx<0)return;
+    const ws=wb.Sheets[nombre];const fin=asgUltimaFila(ws,3000);
+    if(idx+1===mes)hojaMes=nombre;
+    for(let r=6;r<=fin;r++){
+      const num=parseInt(asgCelda(ws,r,1),10);if(!num)continue;
+      const cli=asgCelda(ws,r,6),usada=asgCelda(ws,r,2)||cli||asgCelda(ws,r,10);
+      if(usada){if(!usados.has(num))usados.set(num,[]);usados.get(num).push({hoja:nombre.trim(),fila:r+1,cliente:cli?String(cli):''});if(cli){const cn=String(cli).trim();clientes.add(cn);usoCliente[asgNorm(cn)]=(usoCliente[asgNorm(cn)]||0)+1}}
+      else if(idx+1===mes)libresMes.push({fila:r+1,num,item:asgCelda(ws,r,0)});
+    }
+  });
+  const enApp=asgNumApp(),avisos=[];
+  // Repetidos: con clientes distintos (o sin cliente) es un número dado dos veces; con el mismo
+  // cliente suele ser la fila copiada a la hoja del mes siguiente, y se resume en una línea.
+  const rep=[...usados].filter(([,v])=>v.length>1),copias=[];
+  rep.forEach(([n,v])=>{
+    const cl=new Set(v.map(x=>asgNorm(x.cliente)));
+    if(cl.size===1&&!cl.has(''))copias.push(n);
+    else avisos.push(`⚠ El número ${n} está usado ${v.length} veces: ${v.map(x=>x.hoja+' fila '+x.fila+(x.cliente?' ('+x.cliente+')':' (sin cliente)')).join(' y ')}.`);
+  });
+  if(copias.length)avisos.push(`${copias.length} número(s) aparecen en dos hojas con el mismo cliente (${copias.slice(0,6).join(', ')}${copias.length>6?'…':''}): parecen filas copiadas al mes siguiente.`);
+  let propuesta=null;
+  for(const l of libresMes){
+    if(usados.has(l.num)){avisos.push(`Se saltó el ${l.num}: aparece libre en ${hojaMes.trim()} pero ya está usado en ${usados.get(l.num).map(x=>x.hoja+' fila '+x.fila).join(', ')}.`);continue}
+    if(enApp.has(l.num)){avisos.push(`Se saltó el ${l.num}: ya existe una oferta con ese número en la app.`);continue}
+    propuesta=l;break;
+  }
+  const referencias=[];const wl=wb.Sheets[wb.SheetNames.find(n=>n.trim().toUpperCase()==='LISTAS')];
+  if(wl)for(let r=1;r<=asgUltimaFila(wl,200);r++){const v=asgCelda(wl,r,1);if(v&&String(v).trim())referencias.push(String(v).trim())}
+  return {hojaMes,propuesta,libres:libresMes.length,avisos,referencias,clientes:[...clientes],usoCliente,usados:usados.size};
+}
+// CONTROL DE SOLICITUDES: primera hoja, filas 12–241; la siguiente es la primera sin cliente (E)
+function asgParseSolic(wb){
+  const ws=wb.Sheets[wb.SheetNames[0]];let sig=null,libres=0;
+  for(let r=11;r<=240;r++){
+    const item=asgCelda(ws,r,0),cli=asgCelda(ws,r,4);
+    if(cli)continue;if(item===null||item==='')continue;
+    libres++;if(!sig)sig={fila:r+1,item};
+  }
+  return {hoja:wb.SheetNames[0],siguiente:sig,libres};
+}
+// Correo: el original es el último "De:" de la cadena de reenvíos; el comercial es el
+// primer remitente @gim.com.co subiendo desde el original (quien se lo pasó a Humberto).
+function asgParseCorreo(c){
+  const cadena=[{nombre:c.deNombre||'',correo:(c.deCorreo||'').toLowerCase(),asunto:c.asunto||''}];
+  const L=String(c.cuerpo||'').replace(/\r/g,'').split('\n');
+  for(let i=0;i<L.length;i++){
+    const m=/^\s*(?:De|From)\s*:\s*(.+)$/i.exec(L[i]);if(!m)continue;
+    let val=m[1].trim();if(/\[mailto:[^\]]*$/i.test(val)&&L[i+1])val+=L[i+1].trim();
+    const em=/\[mailto:([^\]\s]+)\]/i.exec(val)||/<([^>\s]+@[^>\s]+)>/.exec(val)||/([\w.+-]+@[\w.-]+\.\w+)/.exec(val);
+    const nombre=val.replace(/\[mailto:[^\]]*\]/i,'').replace(/<[^>]*>/g,'').replace(/[\w.+-]+@[\w.-]+\.\w+/,'').replace(/["']/g,'').trim();
+    let asunto='';
+    for(let j=i+1;j<Math.min(L.length,i+10);j++){
+      const a=/^\s*(?:Asunto|Subject)\s*:\s*(.*)$/i.exec(L[j]);
+      if(a){asunto=a[1].trim();const sig=(L[j+1]||'').trim();if(sig&&!/^(Importancia|Importance|Para|To|CC|De|From|Enviado|Sent)\s*:/i.test(sig))asunto+=' '+sig;break}
+    }
+    cadena.push({nombre,correo:em?em[1].toLowerCase():'',asunto});
+  }
+  const esGim=p=>/@gim\.com\.co$/i.test(p.correo);
+  const original=cadena[cadena.length-1];
+  let comercial=null;for(let k=cadena.length-2;k>=0;k--)if(esGim(cadena[k])){comercial=cadena[k];break}
+  if(!comercial&&esGim(original))comercial=original;
+  const limpiar=s=>String(s||'').replace(/^\s*((RV|RE|FW|FWD|RES|TR|ENC)\s*:\s*)+/i,'').trim();
+  return {cadena,original,comercial,asunto:limpiar(original.asunto||c.asunto),asuntoCorreo:c.asunto||'',adjuntos:(c.adjuntos||[]).filter(n=>!/^image\d*\.(png|jpe?g|gif)$/i.test(n)),origen:c.origen,archivo:c.archivo||'',entryId:c.entryId||'',ficha:c.ficha||''};
+}
+// ── Fase 4: direcciones de correo ──
+// Con cuentas POP3 Outlook no tiene directorio de la empresa: se usa el que la app de escritorio
+// aprende de los correos enviados. Si alguien no aparece, se deduce nombre.apellido@gim.com.co
+// y se marca "sin confirmar" para que se revise antes de enviar.
+async function asgCargarDirectorio(refrescar){
+  const A=asgEstado(),api=window.gimEscritorio.asignar;if(!api.directorioCorreos)return;
+  A.dirCargando=true;
+  try{const r=await api.directorioCorreos(!!refrescar);A.dir=r.ok?r.lista:[];A.dirError=r.ok?'':(ASG_ERRORES[r.codigo]||'No se pudo leer el directorio de Outlook')}
+  catch(_){A.dir=[];A.dirError='No se pudo leer el directorio de Outlook'}
+  A.dirCargando=false;asgRefrescar();
+}
+function asgLocal(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function asgCorreoDe(nombre,pista){
+  const t=String(nombre||'').trim().split(/\s+/).filter(Boolean);if(!t.length)return null;
+  const a=asgLocal(t[0]),b=asgLocal(t.length>=4?t[2]:t[1]||'');
+  const dir=asgEstado().dir||[];
+  // 1) La pista (p. ej. el comercial que reenvió la solicitud) si es la misma persona
+  if(pista&&/@gim\.com\.co$/i.test(pista.correo||'')&&asgLocal(pista.nombre).includes(a)&&(!b||asgLocal(pista.nombre).includes(b)))return {correo:pista.correo.toLowerCase(),confirmado:true};
+  // 2) Formato nombre.apellido en el directorio (prefiere ese si hay varias direcciones)
+  const porFormato=dir.find(x=>{const[l]=String(x.correo).split('@');const p=l.split('.');return p.length===2&&asgLocal(p[0])===a&&asgLocal(p[1])===b});
+  if(porFormato)return {correo:porFormato.correo,confirmado:true};
+  // 3) Por el nombre que muestra Outlook
+  const porNombre=dir.filter(x=>{const n=asgLocal(x.nombre);return n.includes(a)&&b&&n.includes(b)}).sort((x,y)=>(y.veces||0)-(x.veces||0))[0];
+  if(porNombre)return {correo:porNombre.correo,confirmado:true};
+  // 4) Deducida
+  return b?{correo:`${a}.${b}@gim.com.co`,confirmado:false}:null;
+}
+function asgDestinatarios(){
+  const A=asgEstado(),f=A.f,c=A.correo;
+  const lic=f.licitador?{nombre:f.licitador,...(asgCorreoDe(f.licitador)||{})}:null;
+  const cc=[];
+  if(f.comercial)cc.push({nombre:f.comercial,...(asgCorreoDe(f.comercial,c&&c.comercial)||{})});
+  cc.push({nombre:ASG_JEFE_COMERCIAL,correo:'javier.roldan@gim.com.co',confirmado:true});
+  const vistos=new Set(lic&&lic.correo?[lic.correo]:[]);
+  return {para:lic,cc:cc.filter(x=>x.correo&&!vistos.has(x.correo)&&vistos.add(x.correo))};
+}
+function asgFmtDest(x){return x?`${e(x.nombre)} &lt;${e(x.correo||'?')}&gt;${x.confirmado===false?' <span style="color:var(--amber);font-size:11px">⚠ sin confirmar</span>':''}`:'—'}
+// "Michel Paul Peñalosa Lopez" → "MICHEL PEÑALOSA" · "Juan-Diego Rivas" → "JUAN RIVAS"
+function asgContacto(nombre){
+  const t=String(nombre||'').replace(/\(.*?\)/g,'').split(/\s+/).filter(Boolean).map(x=>x.split('-')[0]);
+  if(!t.length)return '';
+  const p=t.length>=4?[t[0],t[2]]:t.length===3?[t[0],t[1]]:t;
+  return asgMayus(p.join(' '));
+}
+function asgSugerirCliente(correo,ctl){
+  const dom=(String(correo||'').split('@')[1]||'').toLowerCase();if(!dom||/gim\.com\.co$/.test(dom))return '';
+  const base=dom.split('.')[0],nb=asgNorm(base);
+  const nombres=[...new Set([...App.clients.map(c=>c.nombre),...(ctl?ctl.clientes:[])].map(s=>String(s).trim()).filter(Boolean))];
+  // Entre los nombres que encajan con el dominio, el que más se ha usado en el CONTROL DE OFERTAS
+  // (así sale "HITACHI" y no "HITACHI ENERGY" si Humberto siempre escribe "HITACHI")
+  const uso=(ctl&&ctl.usoCliente)||{};
+  const cand=nombres.filter(n=>{const nn=asgNorm(n);return nn.length>=3&&(nn===nb||nb.startsWith(nn)||nn.startsWith(nb))});
+  cand.sort((a,b)=>(uso[asgNorm(b)]||0)-(uso[asgNorm(a)]||0)||asgNorm(a).length-asgNorm(b).length);
+  return cand.length?asgMayus(cand[0]):asgMayus(base.replace(/[-_]/g,' '));
+}
+function asgUsuarioPorNombre(nombre,roles){
+  const t=String(nombre||'').split(/\s+/).filter(Boolean);if(!t.length)return null;
+  const a=asgNorm(t[0]),b=asgNorm(t[t.length-1]);
+  return App.users.find(u=>(!roles||roles.includes(u.rol))&&asgNorm(u.nombre).includes(a)&&asgNorm(u.nombre).includes(b))||null;
+}
+function asgLicitadores(){const s=new Map();App.users.filter(u=>u.rol==='usuario'||u.rol==='administrador').forEach(u=>{if(!s.has(asgNorm(u.nombre)))s.set(asgNorm(u.nombre),u.nombre)});return [...s.values()].sort((a,b)=>a.localeCompare(b))}
+function asgComerciales(){
+  const s=new Set(App.users.filter(u=>u.rol==='com').map(u=>u.nombre));
+  if(App.asg&&App.asg.info&&App.asg.info.prueba&&App.currentUser)s.add(App.currentUser.nombre); // modo prueba: uno mismo como comercial
+  return [...s].sort((a,b)=>a.localeCompare(b));
+}
+function asgFechaLimite(cat){const d=(ASG_CATEGORIAS.find(c=>c[0]===cat)||[])[1];if(d==null)return '';const h=asgHoy();h.setDate(h.getDate()+d);return asgIso(h)}
+// Oferta original de una ACT y número de la siguiente ACT
+function asgInfoAct(base){
+  const n=parseInt(base,10);if(!n)return null;
+  const grupo=App.offers.filter(o=>new RegExp('GIM-C-'+n+'-','i').test(o.numero||''));
+  if(!grupo.length)return {n,existe:false};
+  const ult=grupo.reduce((a,b)=>getActNum(b.numero)>getActNum(a.numero)?b:a);
+  const raiz=String(ult.numero).replace(/\s*ACT\.?\s*\d+\s*$/i,'').trim();
+  return {n,existe:true,ultima:ult,numero:raiz+' ACT.'+(getActNum(ult.numero)+1)};
+}
+
+async function asgCargarExcel(){
+  const A=asgEstado(),api=window.gimEscritorio.asignar;A.cargando='excel';render();
+  try{
+    const [c,s]=await Promise.all([api.leerControl(A.anio),api.leerSolicitudes(A.anio,A.mes)]);
+    A.control=c.ok?{...asgParseControl(asgWb(c.base64),A.mes),nombre:c.nombre,modificado:c.modificado}:{error:ASG_ERRORES[c.codigo]||c.codigo,ruta:c.ruta};
+    A.solic=s.ok?{...asgParseSolic(asgWb(s.base64)),nombre:s.nombre,modificado:s.modificado}:{error:(ASG_ERRORES[s.codigo]||s.codigo)+(s.codigo==='NO_EXISTE'?` del mes de ${ASG_MESES[A.mes-1].toLowerCase()} (¿ya se creó el archivo del mes?)`:''),ruta:s.ruta};
+  }catch(err){console.error('asgCargarExcel',err);toast('No se pudieron leer los Excel','err')}
+  A.cargando='';render();
+}
+async function asgCargarCorreo(fuente){
+  const A=asgEstado(),api=window.gimEscritorio.asignar;A.cargando='correo';render();
+  try{
+    const c=fuente==='msg'?await api.correoMsg():await api.correoOutlook();
+    if(!c.ok){if(c.codigo!=='CANCELADO')toast(ASG_ERRORES[c.codigo]||'No se pudo leer el correo','err')}
+    else{
+      const p=asgParseCorreo(c);A.correo=p;const f=A.f;
+      f.descripcion=p.asunto;f.contacto=asgContacto(p.original.nombre);
+      f.cliente=asgSugerirCliente(p.original.correo,A.control&&!A.control.error?A.control:null);
+      const com=p.comercial?asgUsuarioPorNombre(p.comercial.nombre,['com']):null;
+      f.comercial=com?com.nombre:(p.comercial?p.comercial.nombre:'');
+      if(!f.fechaManual)f.fechaLimite=asgFechaLimite(f.categoria);
+      toast('Correo leído: revisa y completa los datos','ok');
+    }
+  }catch(err){console.error('asgCargarCorreo',err);toast('No se pudo leer el correo','err')}
+  A.cargando='';render();
+}
+
+// Lo que se escribiría (Fase 2/3/4). Aquí solo se calcula para mostrarlo.
+function asgPropuesta(){
+  const A=asgEstado(),f=A.f,hoy=asgIso(asgHoy()),ctl=A.control&&!A.control.error?A.control:null,sol=A.solic&&!A.solic.error?A.solic:null;
+  const act=f.tipo==='act'?asgInfoAct(f.base):null;
+  const yy=String(A.anio).slice(-2);
+  const numero=f.tipo==='act'?(act&&act.existe?act.numero:''):(ctl&&ctl.propuesta?`GIM-C-${ctl.propuesta.num}-${yy}`:'');
+  const control=f.tipo==='act'?null:(ctl&&ctl.propuesta?{archivo:ctl.nombre,hoja:ctl.hojaMes.trim(),fila:ctl.propuesta.fila,celdas:[
+    ['ITEM',ctl.propuesta.item??''],['N° OFERTA',ctl.propuesta.num],['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ESTADO DE OFERTA','PENDIENTE POR GENERAR'],['FECHA DE ELABORACIÓN',asgDmy(hoy)],
+    ['CLIENTE',asgMayus(f.cliente)],['CONTACTO',asgMayus(f.contacto)],['REFERENCIA',f.referencia||''],['DESCRIPCIÓN',f.descripcion||''],
+    ['OFERTA REALIZADA POR',asgMayus(f.licitador)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['OBSERVACIONES',f.observaciones||'']]}:null);
+  const solic=sol&&sol.siguiente?{archivo:sol.nombre,hoja:sol.hoja,fila:sol.siguiente.fila,celdas:[
+    ['ÍTEM',sol.siguiente.item],['FECHA DE REGISTRO',asgDmy(hoy)],['CATEGORÍA',f.categoria],['FECHA DE ENTREGA',f.fechaLimite?asgDmy(f.fechaLimite):'—'],['CLIENTE',asgMayus(f.cliente)],
+    ['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ASIGNADA A',asgMayus(f.licitador)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['FECHA INICIACIÓN',asgDmy(hoy)],
+    ['OBSERVACIONES',f.tipo==='act'?`ACTUALIZACION OFERTA ${act?act.n:''}`:(f.descripcion||'')]]}:null;
+  const cc=[...new Set([f.comercial,ASG_JEFE_COMERCIAL].filter(Boolean).map(n=>n.trim()))].filter((n,i,a)=>a.findIndex(x=>asgNorm(x)===asgNorm(n))===i&&asgNorm(n)!==asgNorm(f.licitador));
+  const primerNombre=String(f.licitador||'').split(/\s+/)[0]||'';
+  const correo={para:f.licitador||'',cc,asunto:A.correo?(/^RV:/i.test(A.correo.asuntoCorreo)?A.correo.asuntoCorreo:'RV: '+A.correo.asuntoCorreo):'',
+    cuerpo:`Cordial Saludo ${primerNombre}.\n\nTu ayuda con la siguiente oferta.\n\nOFERTA: ${numero?numero.replace(/^GIM-C-(\d+)-(\d+)/,'GIM - C - $1 - $2'):'(número)'}`};
+  const faltan=[['licitador','Licitador'],['cliente','Cliente'],['comercial','Comercial'],['descripcion','Descripción'],['categoria','Categoría']].filter(([k])=>!String(f[k]||'').trim()).map(x=>x[1]);
+  if(f.tipo==='nueva'&&!f.referencia)faltan.push('Referencia');
+  if(!f.fechaLimite)faltan.push('Fecha límite');
+  if(f.tipo==='act'&&!(act&&act.existe))faltan.push('Oferta original de la ACT');
+  return {numero,control,solic,correo,faltan,act};
+}
+
+// ── Vista: piezas que se redibujan mientras se escribe (sin perder el foco del formulario) ──
+// Los bloques plegables recuerdan si estaban abiertos aunque se redibujen
+function asgAbierto(k,def){const A=asgEstado();if(!A.abiertos)A.abiertos={};return k in A.abiertos?A.abiertos[k]:!!def}
+function asgDet(k,def,ic,titulo,sub,cuerpo){
+  return `<details class="asg-det" data-det="${k}" ${asgAbierto(k,def)?'open':''}><summary><span class="asg-det-ic">${ic}</span><span style="min-width:0">${titulo}<span class="asg-det-s">${sub}</span></span></summary><div class="asg-det-bd">${cuerpo}</div></details>`;
+}
+function asgCampo(k,v){return `<div><div class="asg-k">${e(k)}</div><div class="asg-v">${v!==''&&v!=null?e(v):'<span class="vacio">—</span>'}</div></div>`}
+function asgCeldasHTML(t){return `<div class="asg-cells">${t.celdas.map(([k,v])=>asgCampo(k,v)).join('')}</div>`}
+// Paso 3: lo que va a pasar al darle Asignar
+function asgPreviewHTML(){
+  const A=asgEstado(),p=asgPropuesta(),f=A.f,dst=asgDestinatarios(),out=[];
+  const pendiente=x=>x&&x.error?'no se pudo leer (mira "Archivos de control").':A.cargando==='excel'?'leyendo…':'sin leer.';
+  if(f.tipo==='act')out.push(`<div class="asg-nota" style="margin-top:0">📊 Las actualizaciones (ACT) no ocupan número nuevo en el CONTROL DE OFERTAS: solo se registra la fila de solicitudes del mes.</div>`);
+  else out.push(p.control?asgDet('control',false,'📊','Fila en el CONTROL DE OFERTAS',`${e(p.control.archivo)} · hoja ${e(p.control.hoja)} · fila ${p.control.fila}`,asgCeldasHTML(p.control))
+    :`<div class="asg-nota" style="margin-top:0">📊 CONTROL DE OFERTAS: ${pendiente(A.control)}</div>`);
+  out.push(p.solic?asgDet('solic',false,'📋','Fila en las SOLICITUDES del mes',`${e(p.solic.archivo)} · fila ${p.solic.fila}`,asgCeldasHTML(p.solic))
+    :`<div class="asg-nota">📋 SOLICITUDES del mes: ${pendiente(A.solic)}</div>`);
+  const of=asgOfertaNueva(p);
+  out.push(asgDet('oferta',false,'🗂','Oferta en la app',`Estado Pendiente${of.responsable?' · le aparece a '+e(of.responsable):''}`,
+    `<div class="asg-cells">${[['Número',of.numero],['Estado','Pendiente (en turno)'],['Responsable',of.responsable],['Comercial',of.comercial],['Cliente',of.cliente],['Contacto',of.contacto],
+      ['Recepción',asgDmy(of.fechaRecepcion)],['Fecha límite',of.fechaLimite?asgDmy(of.fechaLimite):''],['Prioridad','P'+of.prioridad],['Categoría',of.categoria],['Referencia',of.referencia],['Asunto',of.asunto]].map(([k,v])=>asgCampo(k,v)).join('')}</div>
+    <div class="asg-hint" style="margin-top:12px">La descripción y los precios los completa el licitador.</div>`));
+  const avisoDir=A.dirCargando?'<div class="asg-hint" style="margin:0 0 8px">Leyendo direcciones de Outlook…</div>'
+    :A.dirError?`<div class="asg-hint" style="margin:0 0 8px;color:var(--amber)">⚠ ${e(A.dirError)}: las direcciones son deducidas.</div>`:'';
+  const nAdj=A.correo?A.correo.adjuntos.length:0;
+  out.push(asgDet('correo',true,'✉','Correo en Outlook',`${dst.para?'Para '+e(dst.para.nombre):'Falta el licitador'}${dst.cc.length?' · CC '+dst.cc.length:''} · queda abierto para que lo revises y lo envíes tú`,
+    `<div class="asg-email">${avisoDir}
+      <div class="asg-email-fila"><span>Para</span><span>${asgFmtDest(dst.para)}</span></div>
+      <div class="asg-email-fila"><span>CC</span><span>${dst.cc.map(asgFmtDest).join('<br>')||'—'}</span></div>
+      <div class="asg-email-fila"><span>Asunto</span><span>${e(p.correo.asunto)||'<span style="color:var(--ink3)">Se toma del correo leído</span>'}</span></div>
+      ${nAdj?`<div class="asg-email-fila"><span>Adjuntos</span><span>Se reenvían los ${nAdj} archivo${nAdj>1?'s':''} del cliente</span></div>`:''}
+      <div class="asg-email-cuerpo">${e(p.correo.cuerpo)}</div></div>`));
+  return out.join('');
+}
+// Encabezado del paso 2 (cuántos campos faltan)
+function asgHdDatosHTML(){
+  const n=asgPropuesta().faltan.length;
+  return `<div class="asg-step"><span class="asg-step-n ${n?'':'ok'}">${n?'2':'✓'}</span><div><div class="asg-step-t">Datos de la solicitud</div><div class="asg-step-s">Revisa lo que se llenó con el correo y completa el resto</div></div></div>
+    <span class="badge ${n?'b-amber':'b-green'}">${n?`Falta${n>1?'n':''} ${n}`:'Completo'}</span>`;
+}
+function asgFechaHint(){
+  const f=asgEstado().f,d=(ASG_CATEGORIAS.find(c=>c[0]===f.categoria)||[])[1];
+  return f.fechaManual?'Puesta a mano':d==null?'Esta categoría no calcula la fecha: escríbela':`Calculada con la categoría: ${d} días desde hoy`;
+}
+// Panel lateral: número, lo que falta y el botón Asignar
+const ASG_CAMPO={Licitador:'licitador',Cliente:'cliente',Comercial:'comercial','Descripción':'descripcion','Categoría':'categoria',Referencia:'referencia','Fecha límite':'fechaLimite','Oferta original de la ACT':'base'};
+function asgResumenHTML(){
+  const A=asgEstado(),p=asgPropuesta(),f=A.f;
+  const listoExcel=!!((p.control||f.tipo==='act')&&p.solic);
+  const bloqueado=!!(p.faltan.length||A.cargando||!listoExcel);
+  const sub=f.tipo==='act'?(p.act&&p.act.existe?'Siguiente ACT de la oferta '+p.act.n:'Escribe el N° de la oferta original')
+    :(A.control&&A.control.propuesta?'Siguiente número libre · hoja '+e(A.control.hojaMes.trim()):A.cargando==='excel'?'Leyendo los Excel…':'Se propone al leer los Excel');
+  let entrega='';
+  if(f.fechaLimite){const d=Math.round((new Date(f.fechaLimite+'T00:00:00')-asgHoy())/864e5);entrega=asgDmy(f.fechaLimite)+`<small>${d===0?'hoy':d===1?'mañana':d>0?`en ${d} días`:`hace ${-d} día${d===-1?'':'s'}`}${f.categoria?' · '+e(f.categoria):''}</small>`}
+  const fila=(k,v)=>`<div><div class="asg-k">${k}</div><div class="asg-v">${v||'<span class="vacio">—</span>'}</div></div>`;
+  const pend=p.faltan.map(x=>`<button type="button" class="asg-falta" data-foco="${ASG_CAMPO[x]||''}"><span class="asg-dot"></span>${e(x)}</button>`);
+  if(!listoExcel)pend.push(`<div class="asg-falta" style="cursor:default;text-decoration:none"><span class="asg-dot ${A.cargando==='excel'?'off':'err'}"></span>${A.cargando==='excel'?'Leyendo los Excel…':'Los Excel no están listos'}</div>`);
+  const txtBtn={escribir:'Escribiendo en los Excel…',oferta:'Creando la oferta…','correo-out':'Preparando el correo…'}[A.cargando]||'Asignar solicitud';
+  return `<div class="asg-num-box"><div class="asg-k">Número de oferta</div><div class="asg-num ${p.numero?'':'vacio'}">${e(p.numero)||'—'}</div><div class="asg-num-s">${sub}</div></div>
+  <div class="card-bd">
+    <div class="asg-ficha">${fila('Asignada a',e(f.licitador||''))}${fila('Cliente',e(asgMayus(f.cliente)))}${fila('Entrega',entrega)}</div>
+    <div class="asg-check ${pend.length?'':'ok'}">${pend.length?`<div class="asg-check-t">Para asignar falta:</div>${pend.join('')}`:'<div class="asg-check-t">✓ Todo listo para asignar</div>'}</div>
+    <button type="button" class="btn btn-primary asg-go" id="asgAsignar" ${bloqueado?'disabled':''}>${txtBtn}</button>
+    <div class="asg-hint" style="text-align:center;margin-top:8px">Escribe en los dos Excel, crea la oferta en Pendiente y deja el correo listo en Outlook. No se envía nada solo.</div>
+    ${A.resultado?`<div class="asg-res ${A.resultado.ok?'ok':'err'}">${A.resultado.html}</div>`:''}
+  </div>`;
+}
+function asgRefrescar(){
+  if(App.view!=='asignar')return;
+  const poner=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html};
+  poner('asgPreview',asgPreviewHTML());poner('asgResumen',asgResumenHTML());poner('asgHdDatos',asgHdDatosHTML());poner('asgFechaHint',asgFechaHint());
+}
+const ASG_ERR_ESCRITURA={BLOQUEADO:'está abierto por otra persona o bloqueado. Pídele que lo cierre e intenta de nuevo.',EXCEL_OCUPADO:'Excel está ocupado (¿estás editando una celda?). Termina la edición, presiona Enter e intenta de nuevo.',
+  FILA_OCUPADA_CONTROL:'la fila ya tiene datos: alguien la llenó mientras tanto. Vuelve a leer los Excel.',FILA_OCUPADA_SOLIC:'la fila ya tiene datos: alguien la llenó mientras tanto. Vuelve a leer los Excel.',
+  NUMERO_NO_COINCIDE:'el número de la fila no coincide. Vuelve a leer los Excel.',ITEM_NO_COINCIDE:'el ítem de la fila no coincide. Vuelve a leer los Excel.',SIN_HOJA_CONTROL:'no tiene la hoja del mes.',
+  NO_EXISTE:'no se encontró.',VARIOS:'hay más de un archivo para el mes.',SIN_ACCESO:'no hay acceso (¿red de la empresa?).',TIEMPO:'Excel tardó demasiado en responder.',OCUPADO:'ya hay una asignación en curso.',DATOS_INVALIDOS:'los datos no son válidos.',ERROR:'no se pudo escribir.'};
+// Valores que se escriben en cada columna (las rutas y validaciones finales las pone la app de escritorio)
+function asgDatosEscritura(){
+  const A=asgEstado(),f=A.f,hoy=asgIso(asgHoy()),ctl=A.control,sol=A.solic;
+  const act=f.tipo==='act'?asgInfoAct(f.base):null;
+  const control=f.tipo==='act'?null:{hoja:ctl.hojaMes.trim(),fila:ctl.propuesta.fila,num:ctl.propuesta.num,valores:{
+    C:hoy,D:'PENDIENTE POR GENERAR',E:hoy,G:asgMayus(f.cliente),H:asgMayus(f.contacto),I:f.referencia||'',J:(f.descripcion||'').trim(),
+    K:asgMayus(f.licitador),L:asgMayus(f.comercial),M:(f.observaciones||'').trim()}};
+  const solic={fila:sol.siguiente.fila,item:Number(sol.siguiente.item),valores:{
+    B:hoy,C:f.categoria,D:f.fechaLimite||'',E:asgMayus(f.cliente),F:hoy,G:asgMayus(f.licitador),H:asgMayus(f.comercial),I:hoy,
+    U:f.tipo==='act'?`ACTUALIZACION OFERTA ${act?act.n:''}`:(f.descripcion||'').trim()}};
+  return {anio:A.anio,mes:A.mes,control,solic};
+}
+// Fase 3: la oferta que se crea en la app (mismos campos que "Nueva oferta" + 3 opcionales)
+function asgOfertaNueva(p){
+  const A=asgEstado(),f=A.f,base=f.tipo==='act'&&p.act&&p.act.existe?p.act.ultima:null;
+  return {
+    numero:p.numero,comercial:f.comercial||'',cliente:asgMayus(f.cliente)||(base?base.cliente:''),
+    asunto:(f.descripcion||'').trim()||(base?base.asunto||'':''),descripcion:base?base.descripcion||'':'',
+    estado:'Pendiente',prioridad:Number(f.prioridad)||5,
+    fechaRecepcion:asgIso(asgHoy()),fechaInicio:'',fechaEnvio:'',fechaLimite:f.fechaLimite||'',
+    responsable:f.licitador||'',precios:[],vendida:false,piInterno:'',fechaVenta:'',link:base?base.link||'':'',
+    comentarios:(f.observaciones||'').trim(),cambios:'',
+    ...(f.contacto?{contacto:asgMayus(f.contacto)}:{}),...(f.categoria?{categoria:f.categoria}:{}),...(f.referencia?{referencia:f.referencia}:{}),
+  };
+}
+// Validaciones de la app antes de tocar nada (las mismas reglas del formulario "Nueva oferta")
+function asgValidarOferta(of){
+  if(!of.fechaLimite)return 'La fecha límite es obligatoria en la app (P. ESPECIALES no la calcula: escríbela).';
+  if(App.offers.some(o=>String(o.numero||'').trim().toUpperCase()===of.numero.toUpperCase()))return `Ya existe en la app una oferta ${of.numero}.`;
+  const misma=App.offers.filter(o=>o.responsable===of.responsable&&o.fechaLimite&&!['Enviada','Cancelada'].includes(o.estado)&&o.fechaLimite.slice(0,10)===of.fechaLimite);
+  if(misma.length>=2)return `${of.responsable.split(' ')[0]} ya tiene ${misma.length} ofertas activas con fecha límite ${asgDmy(of.fechaLimite)} (${misma.slice(0,3).map(o=>o.numero||o.asunto).join(', ')}). Cambia la fecha límite.`;
+  return '';
+}
+// Crea la oferta como lo hace App.addOffer, pero esperando a Firebase y sin cambiar de pantalla
+async function asgCrearOferta(datos){
+  const u=App.currentUser,code=userCodigo(u),used=new Set(App.offers.map(o=>sid(o.id)));
+  let n=1;while(used.has(code+n))n++;
+  const id=code+n,hoy=asgIso(asgHoy());
+  if(App.offers.some(o=>String(o.numero||'').trim().toUpperCase()===datos.numero.toUpperCase()))return {ok:false,msg:'Ya existe una oferta con ese número en la app.'};
+  const o={id,...datos,historial_estados:[{estado:datos.estado,ts:hoy,user:u.nombre}],created:hoy,updated:''};
+  const ok=await fbSaveOffer(o);
+  if(!ok)return {ok:false,msg:'No se pudo guardar en la base de datos (¿conexión a internet?).'};
+  if(!App.offers.some(x=>sid(x.id)===id)){App.offers=[o,...App.offers];save(SK_OFFERS,App.offers)}
+  addLog(`Oferta asignada: ${o.numero} → ${o.responsable} (${o.cliente})`,'ok');
+  return {ok:true,id};
+}
+// Fase 4: datos del correo (se calculan ANTES de asignar, porque luego el formulario se limpia)
+function asgDatosCorreo(p){
+  const A=asgEstado(),c=A.correo,dst=asgDestinatarios();
+  const origen=c&&c.origen==='outlook'&&c.entryId?{tipo:'outlook',entryId:c.entryId}:c&&c.origen==='msg'&&c.ficha?{tipo:'msg',ficha:c.ficha}:null;
+  return {origen,para:dst.para&&dst.para.correo?[dst.para.correo]:[],cc:dst.cc.map(x=>x.correo),
+    sinConfirmar:[dst.para,...dst.cc].filter(x=>x&&x.confirmado===false).map(x=>x.nombre+' <'+x.correo+'>'),
+    lineas:p.correo.cuerpo.split('\n'),asunto:origen?'':`OFERTA ${p.numero} - ${asgMayus(A.f.cliente)}`};
+}
+async function asgPrepararCorreo(datos){
+  const api=window.gimEscritorio.asignar;
+  if(!api.prepararCorreo)return {ok:false,msg:'Actualiza la app de escritorio para preparar el correo.'};
+  const r=await api.prepararCorreo(datos);
+  if(r.ok)return {ok:true,noResueltos:r.noResueltos||[]};
+  const M={SIN_OUTLOOK:'Outlook no está abierto.',ORIGINAL_NO_ENCONTRADO:'No se encontró el correo original en Outlook (¿se movió o se borró?).',OCUPADO:'Ya se está preparando un correo.',TIEMPO:'Outlook tardó demasiado.'};
+  return {ok:false,msg:M[r.codigo]||('No se pudo preparar el correo'+(r.detalle?': '+r.detalle:''))};
+}
+function asgLineaCorreo(rc,datos){
+  if(rc.ok)return `Correo listo en Outlook para revisar y <b>enviar</b> (no se envía solo)${datos.sinConfirmar.length?`<br><span style="color:var(--amber)">⚠ Revisa estas direcciones, son deducidas: ${datos.sinConfirmar.map(e).join(', ')}</span>`:''}`;
+  return `<span style="color:var(--red)">El correo no se pudo preparar: ${e(rc.msg)}</span> <button class="btn btn-sm" id="asgReintentarCorreo">↻ Preparar correo</button>`;
+}
+async function asgReintentarCorreo(){
+  const A=asgEstado();if(!A.pendienteCorreo)return;
+  A.cargando='correo-out';render();
+  const rc=await asgPrepararCorreo(A.pendienteCorreo);A.cargando='';
+  A.resultado={ok:rc.ok,html:(rc.ok?'✓ ':'⚠ ')+asgLineaCorreo(rc,A.pendienteCorreo)};
+  if(rc.ok)A.pendienteCorreo=null;
+  render();
+}
+async function asgReintentarOferta(){
+  const A=asgEstado();if(!A.pendienteOferta)return;
+  A.cargando='oferta';render();
+  const r=await asgCrearOferta(A.pendienteOferta);A.cargando='';
+  if(r.ok){
+    let extra='';
+    if(A.pendienteCorreo){const rc=await asgPrepararCorreo(A.pendienteCorreo);extra='<br>• '+asgLineaCorreo(rc,A.pendienteCorreo);if(rc.ok)A.pendienteCorreo=null}
+    A.resultado={ok:true,html:`✓ Oferta <b>${e(A.pendienteOferta.numero)}</b> creada en la app (${e(r.id)}), asignada a ${e(A.pendienteOferta.responsable)}.${extra}`};A.pendienteOferta=null;toast('Oferta creada','ok')}
+  else A.resultado={ok:false,html:`⚠ Los Excel ya quedaron escritos, pero la oferta no se creó en la app: ${e(r.msg)}<br><button class="btn btn-sm" id="asgReintentarOferta" style="margin-top:8px">↻ Reintentar crear la oferta</button>`};
+  render();
+}
+async function asgAsignar(){
+  const A=asgEstado(),api=window.gimEscritorio.asignar;
+  if(!api.escribirExcel){toast('Actualiza la app de escritorio para poder asignar','err');return}
+  const p=asgPropuesta();if(p.faltan.length){toast('Falta: '+p.faltan.join(', '),'err');return}
+  const oferta=asgOfertaNueva(p),errOf=asgValidarOferta(oferta);
+  if(errOf){A.resultado={ok:false,html:'⚠ '+e(errOf)+'<br>No se escribió nada.'};render();return}
+  const destinos=[p.control?`• CONTROL DE OFERTAS · hoja ${p.control.hoja} · fila ${p.control.fila}`:null,p.solic?`• ${p.solic.archivo} · fila ${p.solic.fila}`:null].filter(Boolean).join('\n');
+  if(!confirm(`¿Asignar ${p.numero} a ${A.f.licitador}?\n\nSe escribirá en:\n${destinos}\n\nSe creará la oferta en la app, en estado Pendiente, y quedará listo el correo en Outlook para que lo revises y envíes.`))return;
+  A.pendienteOferta=null;A.pendienteCorreo=null;
+  const datosCorreo=asgDatosCorreo(p);
+  A.cargando='escribir';A.resultado=null;render();
+  try{
+    // Volver a leer justo antes de escribir: si alguien cambió los Excel, se detiene
+    const antes={num:p.control?p.control.celdas[1][1]:null,filaC:p.control?p.control.fila:null,filaS:p.solic.fila};
+    const [c,s]=await Promise.all([api.leerControl(A.anio),api.leerSolicitudes(A.anio,A.mes)]);
+    if(!c.ok||!s.ok){A.resultado={ok:false,html:'⚠ No se pudieron volver a leer los Excel antes de escribir. No se escribió nada.'};return}
+    A.control={...asgParseControl(asgWb(c.base64),A.mes),nombre:c.nombre,modificado:c.modificado};
+    A.solic={...asgParseSolic(asgWb(s.base64)),nombre:s.nombre,modificado:s.modificado};
+    const p2=asgPropuesta();
+    if((p2.control?p2.control.celdas[1][1]:null)!==antes.num||(p2.control?p2.control.fila:null)!==antes.filaC||p2.solic.fila!==antes.filaS){
+      A.resultado={ok:false,html:`⚠ Los Excel cambiaron mientras tanto. El número o la fila ahora son otros (${e(p2.numero)}). Revisa y vuelve a darle Asignar. No se escribió nada.`};return;
+    }
+    const r=await api.escribirExcel(asgDatosEscritura());
+    const nomArch=x=>x==='control'?'El CONTROL DE OFERTAS':x==='solicitudes'?'El CONTROL DE SOLICITUDES':'Un archivo';
+    if(r.ok){
+      const lineas=[];if(r.control)lineas.push(`CONTROL DE OFERTAS · fila ${r.control.fila}${r.control.enExcelAbierto?' (en tu Excel abierto, ya guardado)':''}`);
+      if(r.solic)lineas.push(`${e(A.solic.nombre)} · fila ${r.solic.fila}${r.solic.enExcelAbierto?' (en tu Excel abierto, ya guardado)':''}`);
+      // Fase 3: crear la oferta en la app (los Excel ya reservaron el número)
+      const of=await asgCrearOferta(oferta);
+      if(of.ok)lineas.push(`Oferta en la app · ${e(of.id)} · estado Pendiente · ya le aparece a ${e(oferta.responsable)}`);
+      else A.pendienteOferta=oferta;
+      // Fase 4: dejar listo el reenvío en Outlook (Humberto lo revisa y lo envía)
+      if(of.ok){const rc=await asgPrepararCorreo(datosCorreo);if(!rc.ok)A.pendienteCorreo=datosCorreo;lineas.push(asgLineaCorreo(rc,datosCorreo))}
+      else A.pendienteCorreo=datosCorreo;
+      A.resultado=of.ok
+        ?{ok:true,html:`✓ <b>${e(p.numero)}</b> asignada a ${e(A.f.licitador)}:<br>${lineas.map(x=>'• '+x).join('<br>')}`}
+        :{ok:false,html:`⚠ <b>${e(p.numero)}</b>: los Excel quedaron escritos (${lineas.join(' · ')}), pero la oferta no se creó en la app: ${e(of.msg)}<br><button class="btn btn-sm" id="asgReintentarOferta" style="margin-top:8px">↻ Reintentar crear la oferta</button>`};
+      toast(of.ok?'Asignada '+p.numero:'Excel escritos, falta crear la oferta',of.ok?'ok':'err');
+      // Formulario limpio para la siguiente solicitud
+      A.correo=null;A.f={tipo:'nueva',categoria:'P. PEQUEÑOS',fechaLimite:asgFechaLimite('P. PEQUEÑOS'),fechaManual:false};
+      A.cargando='';await asgCargarExcel();return;
+    }
+    const parcial=r.control&&!r.solic&&p.solic?`<br><b>Ojo:</b> el CONTROL DE OFERTAS sí quedó escrito (fila ${r.control.fila}); falta la fila de SOLICITUDES.`:'';
+    A.resultado={ok:false,html:`⚠ ${nomArch(r.archivo)} ${ASG_ERR_ESCRITURA[r.codigo]||('no se pudo escribir ('+e(r.codigo)+').')}${r.detalle?`<br><span style="color:var(--ink3);font-size:11px">${e(r.detalle)}</span>`:''}${parcial||'<br>No se escribió nada.'}`};
+  }catch(err){console.error('asgAsignar',err);A.resultado={ok:false,html:'⚠ Error inesperado al asignar. Revisa los Excel antes de reintentar.'}}
+  finally{if(A.cargando==='escribir'){A.cargando='';render()}}
+}
+
+function vAsignar(){
+  if(!asgDisponible())return '<p style="color:var(--red);padding:20px">Esta función solo está disponible en la app de escritorio para administradores.</p>';
+  const A=asgEstado(),f=A.f,ctl=A.control,sol=A.solic,c=A.correo;
+  if(!A.control&&!A.cargando)setTimeout(asgCargarExcel,0);
+  if(A.dir===undefined&&!A.dirCargando){A.dirCargando=true;setTimeout(()=>asgCargarDirectorio(false),0)}
+  if(A.info===undefined&&window.gimEscritorio.asignar.infoConfig){A.info=null;window.gimEscritorio.asignar.infoConfig().then(r=>{A.info=r&&r.ok?r:{};if(A.info.prueba&&App.view==='asignar')render()}).catch(()=>{A.info={}})}
+  const mes=ASG_MESES[A.mes-1].charAt(0)+ASG_MESES[A.mes-1].slice(1).toLowerCase();
+  const avisoPrueba=A.info&&A.info.prueba?`<div class="asg-test"><span class="asg-test-ic">🧪</span><div>
+    <b>MODO PRUEBA</b> · Se escribe solo en las <b>copias</b> de los Excel, no en los reales. Los correos salen con el asunto <b>"PRUEBA - NO ENVIAR"</b>: revísalos y ciérralos sin enviar.
+    La oferta sí se crea en la app: usa cliente PRUEBA y escógete a ti como licitador y comercial.
+    <div class="asg-test-rutas">${e(String(A.info.rutaControl||'').replace(/\{anio\}/g,A.anio))}<br>${e(String(A.info.carpetaSolicitudes||'').replace(/\{anio\}/g,A.anio))}</div></div></div>`:'';
+  // Si el valor (p. ej. el comercial leído del correo) no está en la lista, se muestra igual para que no parezca vacío
+  const opt=(lista,val)=>`<option value="">— Escoge —</option>`+(val&&!lista.some(x=>asgNorm(x)===asgNorm(val))?`<option value="${e(val)}" selected>${e(val)} (del correo)</option>`:'')
+    +lista.map(x=>`<option value="${e(x)}" ${asgNorm(x)===asgNorm(val)?'selected':''}>${e(x)}</option>`).join('');
+  const clientes=[...new Set([...App.clients.map(x=>x.nombre),...(ctl&&ctl.clientes||[])].map(s=>asgMayus(s)).filter(Boolean))].sort();
+  const ocupado=A.cargando?'disabled':'';
+
+  // Paso 1 · Correo
+  const paso1=`<div class="card"><div class="card-hd" style="gap:12px">
+      <div class="asg-step"><span class="asg-step-n ${c?'ok':''}">${c?'✓':'1'}</span><div><div class="asg-step-t">Correo de la solicitud</div><div class="asg-step-s">De aquí salen el cliente, el contacto, la descripción y el comercial</div></div></div>
+      ${c?'<span class="badge b-green">Leído</span>':''}</div>
+    <div class="card-bd">
+    ${A.cargando==='correo'?'<div class="asg-empty"><div class="asg-empty-ic">⏳</div><div class="asg-empty-t">Leyendo el correo…</div></div>'
+    :c?`<div class="asg-mail">
+        <div class="asg-k">Asunto</div><div class="asg-mail-asunto">${e(c.asuntoCorreo)||'—'}</div>
+        <div class="asg-kv">
+          <div><div class="asg-k">Cliente que escribió</div><div class="asg-v">${e(c.original.nombre)||'<span class="vacio">—</span>'}<small>${e(c.original.correo)}</small></div></div>
+          <div><div class="asg-k">Comercial que lo pasó</div><div class="asg-v">${c.comercial?e(c.comercial.nombre)+'<small>'+e(c.comercial.correo)+'</small>':'<span class="vacio">No se encontró</span>'}</div></div>
+        </div>
+        ${c.cadena.length>1?`<div class="asg-k" style="margin-top:12px">Recorrido del correo</div><div class="asg-ruta">${c.cadena.slice().reverse().map(x=>`<span class="asg-pill" title="${e(x.correo)}">${e(x.nombre||x.correo)}</span>`).join('<span class="asg-flecha">→</span>')}</div>`:''}
+        ${c.adjuntos.length?`<div class="asg-k" style="margin-top:12px">Adjuntos (${c.adjuntos.length})</div><div class="asg-ruta">${c.adjuntos.map(x=>`<span class="asg-pill" title="${e(x)}">📎 ${e(x)}</span>`).join('')}</div>`:''}
+      </div>`
+    :`<div class="asg-empty"><div class="asg-empty-ic">✉</div><div><div class="asg-empty-t">Selecciona el correo en Outlook</div>
+        <div class="asg-hint" style="margin-top:2px">Deja seleccionado el correo de la solicitud y dale <b>Leer correo de Outlook</b>. También puedes abrir un correo guardado (.msg).</div></div></div>`}
+    <div class="asg-acts">
+      <button type="button" class="btn ${c?'btn-outline':'btn-primary'} btn-sm" id="asgOutlook" ${ocupado}>✉ ${c?'Leer otro correo':'Leer correo de Outlook'}</button>
+      <button type="button" class="btn btn-outline btn-sm" id="asgMsg" ${ocupado}>📂 Abrir .msg</button>
+    </div>
+  </div></div>`;
+
+  // Paso 2 · Datos
+  const reqRef=f.tipo!=='act'?' *':'';
+  const paso2=`<div class="card"><div class="card-hd" id="asgHdDatos" style="gap:12px">${asgHdDatosHTML()}</div><div class="card-bd">
+    <form id="asgForm" autocomplete="off">
+    <div class="asg-sub">Tipo de solicitud</div>
+    <div class="asg-seg" role="radiogroup" aria-label="Tipo de solicitud">
+      <label><input type="radio" name="tipo" value="nueva" data-rerender="1" ${f.tipo!=='act'?'checked':''}><span>Oferta nueva</span></label>
+      <label><input type="radio" name="tipo" value="act" data-rerender="1" ${f.tipo==='act'?'checked':''}><span>Actualización (ACT)</span></label>
+    </div>
+    ${f.tipo==='act'?`<div class="fgroup" style="margin:14px 0 0;max-width:300px"><label class="flabel">N° de la oferta original *</label><input name="base" class="finput" inputmode="numeric" placeholder="Ej. 34851" value="${e(f.base||'')}"></div>`:''}
+
+    <div class="asg-sub">Cliente</div>
+    <div class="fgrid">
+      <div class="fgroup"><label class="flabel">Cliente *</label><input name="cliente" class="finput" list="asgClientes" value="${e(f.cliente||'')}"><datalist id="asgClientes">${clientes.map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
+      <div class="fgroup"><label class="flabel">Contacto</label><input name="contacto" class="finput" value="${e(f.contacto||'')}"></div>
+      <div class="fgroup fspan" style="margin-bottom:0"><label class="flabel">Descripción *</label><input name="descripcion" class="finput" value="${e(f.descripcion||'')}">
+        <div class="asg-hint">Es el asunto de la oferta en la app y la descripción en los Excel.</div></div>
+    </div>
+
+    <div class="asg-sub">Asignación</div>
+    <div class="fgrid">
+      <div class="fgroup" style="margin-bottom:0"><label class="flabel">Licitador (asignada a) *</label><select name="licitador" class="fselect">${opt(asgLicitadores(),f.licitador)}</select>
+        <div class="asg-hint">Le llega el correo y la oferta le aparece en Pendiente.</div></div>
+      <div class="fgroup" style="margin-bottom:0"><label class="flabel">Comercial *</label><select name="comercial" class="fselect">${opt(asgComerciales(),f.comercial)}</select>
+        <div class="asg-hint">Va con copia en el correo, junto con el jefe comercial.</div></div>
+    </div>
+
+    <div class="asg-sub">Clasificación y plazo</div>
+    <div class="fgroup"><label class="flabel">Categoría *</label>
+      <div class="asg-chips" role="radiogroup" aria-label="Categoría">${ASG_CATEGORIAS.map(([k,d])=>`<label class="asg-chip"><input type="radio" name="categoria" value="${e(k)}" ${f.categoria===k?'checked':''}><span><b>${e(k)}</b><i>${d?d+' días':'sin fecha fija'}</i></span></label>`).join('')}</div></div>
+    <div class="asg-g3">
+      <div class="fgroup"><label class="flabel">Referencia${reqRef}</label><select name="referencia" class="fselect">${opt(ctl&&ctl.referencias||[],f.referencia)}</select></div>
+      <div class="fgroup"><label class="flabel">Fecha límite *</label><input type="date" name="fechaLimite" class="finput" value="${e(f.fechaLimite||'')}"><div class="asg-hint" id="asgFechaHint">${asgFechaHint()}</div></div>
+      <div class="fgroup"><label class="flabel">Prioridad (9 = máxima)</label><select name="prioridad" class="fselect">${PRIORIDADES.map(x=>`<option value="${x}" ${Number(f.prioridad||5)===x?'selected':''}>P${x}${x===9?' (máx)':x===3?' (mín)':''}</option>`).join('')}</select></div>
+    </div>
+    <div class="fgroup" style="margin-bottom:0"><label class="flabel">Observaciones</label><input name="observaciones" class="finput" value="${e(f.observaciones||'')}">
+      <div class="asg-hint">Van a la oferta como comentario y a la columna de observaciones del CONTROL.</div></div>
+    </form>
+  </div></div>`;
+
+  // Paso 3 · Revisar
+  const paso3=`<div class="card"><div class="card-hd"><div class="asg-step"><span class="asg-step-n">3</span><div><div class="asg-step-t">Revisa lo que va a pasar</div><div class="asg-step-s">Al darle Asignar se hace esto, en este orden. Abre cada bloque para ver el detalle.</div></div></div></div>
+    <div class="card-bd" id="asgPreview">${asgPreviewHTML()}</div></div>`;
+
+  // Panel lateral · Archivos de control
+  const archivo=(x,t)=>{
+    const dot=!x?'off':x.error?'err':'ok';
+    const s=!x?(A.cargando==='excel'?'Leyendo…':'Sin leer'):x.error?e(x.error):`${e(x.nombre)}<br>Modificado ${new Date(x.modificado).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}`;
+    return `<div class="asg-file"><span class="asg-dot ${dot}"></span><div style="min-width:0"><div class="asg-file-t">${t}</div><div class="asg-file-s ${x&&x.error?'err':''}">${s}</div></div></div>`;
+  };
+  const nAv=ctl&&ctl.avisos?ctl.avisos.length:0;
+  const archivos=`<div class="card"><div class="card-hd"><div class="card-title">Archivos de control</div><button type="button" class="btn btn-ghost btn-xs" id="asgRecargar" ${ocupado} title="Volver a leer los Excel">↻ Volver a leer</button></div><div class="card-bd">
+    ${archivo(ctl,'Control de ofertas')}${archivo(sol,'Solicitudes de '+mes.toLowerCase())}
+    ${nAv?`<details class="asg-det" data-det="avisos" ${asgAbierto('avisos')?'open':''} style="margin-top:12px"><summary><span class="asg-det-ic">⚠</span><span style="min-width:0">${nAv} aviso${nAv>1?'s':''}<span class="asg-det-s">del CONTROL DE OFERTAS</span></span></summary>
+      <div class="asg-det-bd" style="font-size:12px;line-height:1.55;color:var(--ink2)">${ctl.avisos.map(x=>`<div style="padding:6px 0;border-top:1px solid var(--border)">${e(x)}</div>`).join('')}</div></details>`:''}
+  </div></div>`;
+
+  return `<div class="ph"><div><div class="ph-title">Asignar solicitud</div><div class="ph-sub">${mes} ${A.anio} · del correo a los Excel, la app y Outlook</div></div></div>
+  ${avisoPrueba}
+  <div class="asg-root" id="asgRoot">
+    <div class="asg-wrap">
+      <div class="asg-main">${paso1}${paso2}${paso3}</div>
+      <aside class="asg-side"><div class="card" id="asgResumen">${asgResumenHTML()}</div>${archivos}</aside>
+    </div>
+    ${asgEnviosHTML()}
+  </div>`;
+}
+
+function attachAsignar(){
+  if(!asgDisponible())return;
+  const A=asgEstado(),root=document.getElementById('asgRoot');if(!root)return;
+  root.addEventListener('click',ev=>{
+    const t=ev.target;
+    if(t.closest('#asgRecargar'))asgCargarExcel();
+    else if(t.closest('#asgOutlook'))asgCargarCorreo('outlook');
+    else if(t.closest('#asgMsg'))asgCargarCorreo('msg');
+    else if(t.closest('#asgAsignar'))asgAsignar();
+    else if(t.closest('#asgReintentarOferta'))asgReintentarOferta();
+    else if(t.closest('#asgReintentarCorreo'))asgReintentarCorreo();
+    else if(t.closest('#asgEnvAhora')){asgEnvProgramar(0);toast('Revisando ofertas enviadas…','info')}
+    else{
+      // "Para asignar falta: …" lleva al campo
+      const fo=t.closest('[data-foco]');if(!fo||!fo.dataset.foco)return;
+      const el=document.querySelector(`#asgForm [name="${fo.dataset.foco}"]`);
+      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true})}
+    }
+  });
+  root.addEventListener('change',ev=>{
+    if(ev.target.id!=='asgEnvActivo')return;
+    const on=ev.target.checked;
+    localStorage.setItem(ASG_ENV_KEYS.activo,on?'1':'0');if(on)asgEnvProgramar(0);
+    toast(on?'Registro de envíos activado en este PC':'Registro de envíos desactivado en este PC','info');
+    const el=document.getElementById('asgEnvios');if(el)el.outerHTML=asgEnviosHTML();
+  });
+  // Recordar qué bloques están abiertos (el evento toggle no burbujea: se escucha en captura)
+  root.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.det){if(!A.abiertos)A.abiertos={};A.abiertos[d.dataset.det]=d.open}},true);
+  const form=document.getElementById('asgForm');if(!form)return;
+  const leer=ev=>{
+    const el=ev.target;if(!el.name||A.f[el.name]===el.value)return;
+    A.f[el.name]=el.value;
+    if(el.name==='categoria'&&!A.f.fechaManual){A.f.fechaLimite=asgFechaLimite(el.value);const fl=form.querySelector('[name=fechaLimite]');if(fl)fl.value=A.f.fechaLimite}
+    if(el.name==='fechaLimite')A.f.fechaManual=true;
+    if(el.dataset.rerender){render();return}
+    asgRefrescar();
+  };
+  form.addEventListener('input',leer);form.addEventListener('change',leer);
+  if(!A.f.fechaLimite&&!A.f.fechaManual){A.f.fechaLimite=asgFechaLimite(A.f.categoria);const fl=form.querySelector('[name=fechaLimite]');if(fl)fl.value=A.f.fechaLimite;asgRefrescar()}
+}
+
+// ══════════════════════════════════════════════════════
+//  ASIGNAR SOLICITUD · Fase 5: camino de vuelta (Enviada → Excel)
+//  En la app de escritorio de un administrador (Humberto): cuando una oferta pasa a
+//  Enviada, se registra la fecha de envío en CONTROL DE OFERTAS (F + estado GENERADA)
+//  y en SOLICITUDES del mes de asignación (R + CUMPLIDO/NO CUMPLIDO).
+//  - Solo ofertas enviadas desde que se activó en este PC (las viejas no se tocan).
+//  - Solo escribe en celdas vacías; si algo no cuadra, queda "para revisar" (no adivina).
+//  - Si el Excel está ocupado, lo reintenta más tarde.
+// ══════════════════════════════════════════════════════
+const ASG_ENV_KEYS={desde:'gim_asg_envio_desde',hechos:'gim_asg_envio_hechos',activo:'gim_asg_envio_activo'};
+let _asgEnvT=null,_asgEnvCorriendo=false,_asgEnvIntervalo=null;
+function asgEnvActivo(){return asgDisponible()&&!!window.gimEscritorio.asignar.registrarEnvio&&localStorage.getItem(ASG_ENV_KEYS.activo)!=='0'}
+function asgEnvHechos(){try{return JSON.parse(localStorage.getItem(ASG_ENV_KEYS.hechos)||'{}')}catch(_){return {}}}
+function asgEnvGuardar(h){const ks=Object.keys(h).sort((a,b)=>String(h[b].cuando).localeCompare(String(h[a].cuando)));const out={};ks.slice(0,500).forEach(k=>out[k]=h[k]);localStorage.setItem(ASG_ENV_KEYS.hechos,JSON.stringify(out))}
+function asgEnvDesde(){let d=localStorage.getItem(ASG_ENV_KEYS.desde);if(!d){d=asgIso(asgHoy());localStorage.setItem(ASG_ENV_KEYS.desde,d)}return d}
+// Fecha en que la oferta pasó a Enviada
+function asgEnvFecha(o){
+  const h=(o.historial_estados||[]).filter(x=>x.estado==='Enviada').map(x=>String(x.ts||'').slice(0,10)).filter(Boolean).sort().pop();
+  return (o.fechaEnvio&&/^\d{4}-\d{2}-\d{2}/.test(o.fechaEnvio)?o.fechaEnvio.slice(0,10):'')||h||'';
+}
+function asgSerialIso(v){if(typeof v!=='number'||v<20000||v>80000)return '';const p=XLSX.SSF.parse_date_code(v);return p?`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`:''}
+// Todas las filas usadas del CONTROL: número → hoja, fila, fecha de envío
+function asgMapaControl(wb){
+  const m=new Map();
+  wb.SheetNames.forEach(nombre=>{
+    if(ASG_MESES.indexOf(nombre.trim().toUpperCase())<0)return;
+    const ws=wb.Sheets[nombre],fin=asgUltimaFila(ws,3000);
+    for(let r=6;r<=fin;r++){const num=parseInt(asgCelda(ws,r,1),10);if(!num)continue;const cli=asgCelda(ws,r,6);if(!cli&&!asgCelda(ws,r,2))continue;
+      if(!m.has(num))m.set(num,[]);m.get(num).push({hoja:nombre.trim(),fila:r+1,cliente:cli?String(cli):'',envio:asgCelda(ws,r,5)})}
+  });
+  return m;
+}
+function asgFilasSolic(wb){
+  const ws=wb.Sheets[wb.SheetNames[0]],out=[];
+  for(let r=11;r<=240;r++){const cli=asgCelda(ws,r,4);if(!cli)continue;
+    out.push({fila:r+1,registro:asgSerialIso(asgCelda(ws,r,1)),entregaRaw:asgCelda(ws,r,3),entrega:asgSerialIso(asgCelda(ws,r,3)),cliente:String(cli),asignada:String(asgCelda(ws,r,6)||''),obs:String(asgCelda(ws,r,20)||''),enviada:asgCelda(ws,r,17)})}
+  return out;
+}
+// Busca la fila de SOLICITUDES de la oferta (sin número en ese archivo: por cliente, licitador y asunto)
+function asgBuscarSolic(o,filas,incluirEnviadas){
+  const n=(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1],act=getActNum(o.numero)>0;
+  const t=String(o.responsable||'').split(/\s+/).filter(Boolean),a=asgNorm(t[0]),b=asgNorm(t[1]||'');
+  const cand=filas.filter(f=>{
+    if(!incluirEnviadas&&f.enviada!==null&&f.enviada!==undefined&&f.enviada!=='')return false;
+    const fc=asgNorm(f.cliente),oc=asgNorm(o.cliente);if(!fc||!oc||!(fc===oc||fc.includes(oc)||oc.includes(fc)))return false;
+    const g=asgNorm(f.asignada);if(!(g.includes(a)&&(!b||g.includes(b))))return false;
+    const u=asgNorm(f.obs);
+    if(act)return u.includes(asgNorm('ACTUALIZACION OFERTA '+n));
+    const s=asgNorm(o.asunto);return !!u&&!!s&&(u.startsWith(s.slice(0,25))||s.startsWith(u.slice(0,25)));
+  });
+  if(cand.length<=1)return cand[0]||null;
+  const mismoDia=cand.filter(f=>f.registro&&f.registro===String(o.fechaRecepcion||'').slice(0,10));
+  return mismoDia.length===1?mismoDia[0]:'AMBIGUA';
+}
+function asgEnvProgramar(ms){
+  if(!asgEnvActivo())return;
+  clearTimeout(_asgEnvT);_asgEnvT=setTimeout(asgEnvRevisar,ms==null?15000:ms);
+  if(!_asgEnvIntervalo)_asgEnvIntervalo=setInterval(()=>asgEnvProgramar(0),10*60*1000);
+}
+async function asgEnvRevisar(){
+  if(_asgEnvCorriendo||!asgEnvActivo()||!App.currentUser)return;
+  const api=window.gimEscritorio.asignar,anio=asgHoy().getFullYear(),yy=String(anio).slice(-2),desde=asgEnvDesde(),hechos=asgEnvHechos();
+  const pend=App.offers.filter(o=>(o.estado==='Enviada'||o.vendida)&&!hechos[o.id]&&new RegExp('GIM-C-\\d+-'+yy+'\\b','i').test(o.numero||'')&&asgEnvFecha(o)>=desde).slice(0,10);
+  if(!pend.length)return;
+  _asgEnvCorriendo=true;
+  try{
+    const c=await api.leerControl(anio);if(!c.ok)return;
+    const mapa=asgMapaControl(asgWb(c.base64)),cacheSol={};
+    for(const o of pend){
+      const fecha=asgEnvFecha(o),n=parseInt((/GIM-C-(\d+)-/i.exec(o.numero)||[])[1],10),act=getActNum(o.numero)>0;
+      // CONTROL: solo ofertas nuevas (las ACT no tienen fila propia)
+      let ctrl=null,ctrlYa=false;
+      if(!act){const filas=(mapa.get(n)||[]).filter(x=>x.cliente);const f=filas.length===1?filas[0]:filas.find(x=>asgNorm(x.cliente)===asgNorm(o.cliente));
+        if(f&&(f.envio===null||f.envio===undefined||f.envio===''))ctrl={hoja:f.hoja,fila:f.fila,num:n,valores:{D:'GENERADA',F:fecha}};
+        else if(f)ctrlYa=true}
+      // SOLICITUDES: archivo del mes en que se asignó
+      const mes=Number(String(o.fechaRecepcion||o.created||'').slice(5,7));let sol=null,notaSol='',solYa=false;
+      if(mes>=1&&mes<=12){
+        if(!(mes in cacheSol)){const s=await api.leerSolicitudes(anio,mes);cacheSol[mes]=s.ok?asgFilasSolic(asgWb(s.base64)):null}
+        const filas=cacheSol[mes];
+        if(!filas)notaSol='no se encontró el archivo de solicitudes de ese mes';
+        else{const f=asgBuscarSolic(o,filas);
+          if(f==='AMBIGUA')notaSol='hay varias filas posibles en solicitudes';
+          else if(!f){const ya=asgBuscarSolic(o,filas,true);if(ya&&ya!=='AMBIGUA')solYa=true;else notaSol='no se encontró su fila en solicitudes'}
+          else{const val={R:fecha};if(f.entrega)val.T=fecha<=f.entrega?'CUMPLIDO':'NO CUMPLIDO';else notaSol='la fecha de entrega no es una fecha válida: estado sin calcular';
+            sol={mes,fila:f.fila,cliente:f.cliente,valores:val}}}
+      }
+      const cuando=new Date().toISOString();
+      if(!ctrl&&!sol){
+        const ya=(act||ctrlYa)&&(solYa||!notaSol);
+        hechos[o.id]=ya?{cuando,numero:o.numero,res:'ok',detalle:'ya estaba registrado en los Excel'}
+          :{cuando,numero:o.numero,res:'revisar',detalle:[!act&&!ctrlYa?'no se encontró su fila en CONTROL':'',notaSol].filter(Boolean).join('; ')||'nada que registrar'};
+        continue;
+      }
+      if(!act&&!ctrl&&!ctrlYa)notaSol=['no se encontró su fila en CONTROL',notaSol].filter(Boolean).join('; ');
+      const r=await api.registrarEnvio({anio,control:ctrl,solic:sol});
+      if(r.ok){App.asgEnvUltimoError='';
+        const partes=[];if(r.control)partes.push('CONTROL fila '+r.control.fila);if(r.solic)partes.push('SOLICITUDES fila '+r.solic.fila);
+        hechos[o.id]={cuando,numero:o.numero,res:notaSol?'parcial':'ok',detalle:(partes.join(' · ')||'ya estaba registrado')+(notaSol?' — '+notaSol:'')};
+        if(partes.length)toast('📤 Envío registrado en los Excel: '+o.numero,'ok');
+      }else if(['BLOQUEADO','EXCEL_OCUPADO','TIEMPO','OCUPADO','SIN_ACCESO'].includes(r.codigo)){
+        App.asgEnvUltimoError=`${o.numero}: ${ASG_ERR_ESCRITURA[r.codigo]||r.codigo} (se reintentará)`;break;
+      }else hechos[o.id]={cuando,numero:o.numero,res:'revisar',detalle:(ASG_ERR_ESCRITURA[r.codigo]||r.codigo||'error')+(r.detalle?' · '+r.detalle:'')};
+    }
+  }catch(err){console.error('asgEnvRevisar',err)}
+  finally{asgEnvGuardar(hechos);_asgEnvCorriendo=false;if(App.view==='asignar'){const el=document.getElementById('asgEnvios');if(el)el.outerHTML=asgEnviosHTML()}}
+}
+function asgEnviosHTML(){
+  if(!window.gimEscritorio?.asignar?.registrarEnvio)return '<div id="asgEnvios" class="asg-full"></div>';
+  const activo=localStorage.getItem(ASG_ENV_KEYS.activo)!=='0',h=asgEnvHechos();
+  const filas=Object.entries(h).sort((a,b)=>String(b[1].cuando).localeCompare(String(a[1].cuando))).slice(0,12);
+  const est={ok:['b-green','Registrado'],parcial:['b-amber','Parcial'],revisar:['b-red','Revisar a mano']};
+  const cuando=x=>{const d=new Date(x.cuando);return isNaN(d)?'':d.toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+  return `<div id="asgEnvios" class="asg-full"><div class="card">
+    <div class="card-hd" style="gap:12px;flex-wrap:wrap">
+      <div class="asg-step"><span class="asg-step-n ${activo?'ok':''}">↩</span><div><div class="asg-step-t">Envíos → Excel</div><div class="asg-step-s">Cuando una oferta pasa a Enviada, se anota la fecha de envío en los dos Excel</div></div></div>
+      <div class="asg-acts"><label class="asg-sw"><input type="checkbox" id="asgEnvActivo" ${activo?'checked':''}><i></i>${activo?'Activado en este PC':'Desactivado en este PC'}</label>
+        <button type="button" class="btn btn-outline btn-sm" id="asgEnvAhora" ${activo?'':'disabled'}>↻ Revisar ahora</button></div>
+    </div>
+    <div class="card-bd">
+      <div class="asg-hint" style="margin:0 0 ${filas.length?6:0}px">Solo ofertas enviadas desde el ${asgDmy(asgEnvDesde())}, y solo en celdas vacías: nunca sobrescribe lo que ya está. En el CONTROL queda GENERADA; en SOLICITUDES, CUMPLIDO o NO CUMPLIDO.</div>
+      ${App.asgEnvUltimoError?`<div class="asg-res err" style="margin:8px 0">⏳ ${e(App.asgEnvUltimoError)}</div>`:''}
+      ${filas.length?filas.map(([,x])=>{const s=est[x.res]||['b-slate',x.res];return `<div class="asg-env"><span class="badge ${s[0]}">${e(s[1])}</span><span class="asg-env-num">${e(x.numero)}</span><span class="asg-env-d">${e(x.detalle)}</span><span class="asg-env-w">${cuando(x)}</span></div>`}).join('')
+        :'<div class="asg-nota">Todavía no hay envíos registrados.</div>'}
+    </div>
+  </div></div>`;
+}
+// ══════════════════════════════════════════════════════
+//  RESPALDO DE LA BASE DE DATOS (app de escritorio · administrador)
+//  Lee Firebase (solo lectura) y guarda una copia por día en la carpeta de red:
+//  ofertas, clientes, usuarios (sin contraseñas), config y tasaHist en JSON, más un Excel de ofertas.
+//  Lo hace la app de escritorio del primer administrador que la abra en el día (se puede apagar por PC);
+//  si la carpeta ya tiene el respaldo de hoy, no se repite.
+// ══════════════════════════════════════════════════════
+const RESP_KEYS={activo:'gim_resp_activo',ultimo:'gim_resp_ultimo'};
+const RESP_DIAS=30;
+const RESP_ERR={SIN_CARPETA:'No hay carpeta de respaldo configurada',SIN_ACCESO:'No hay acceso a la carpeta (¿estás en la red de la empresa?)',OCUPADO:'Ya hay un respaldo en curso',
+  ERROR_ESCRITURA:'No se pudo escribir en la carpeta',JSON_INVALIDO:'Los datos no quedaron bien armados',MUY_GRANDE:'El respaldo es demasiado grande',PARAMETRO:'Datos no válidos',NO_PERMITIDO:'No permitido',NO_EXISTE:'La carpeta todavía no existe'};
+const RESP_RX_SECRETO=/pass|clave|contrase|token|api.?key|secret/i;
+let _respCorriendo=false,_respT=null,_respIntervalo=null,_respHecho='',_respIntento=0,_respAvisado='';
+function respDisponible(){return !!(window.gimEscritorio&&window.gimEscritorio.respaldo)&&App.currentUser?.rol==='administrador'}
+function respActivo(){return respDisponible()&&localStorage.getItem(RESP_KEYS.activo)!=='0'}
+function respHoy(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function respUltimo(){try{return JSON.parse(localStorage.getItem(RESP_KEYS.ultimo)||'null')}catch(_){return null}}
+// Datos de Firestore → texto plano (las fechas de Firestore quedan como texto ISO)
+function respPlano(v){
+  if(v==null||typeof v!=='object')return v;
+  if(typeof v.toDate==='function')return v.toDate().toISOString();
+  if(Array.isArray(v))return v.map(respPlano);
+  const o={};for(const k of Object.keys(v))o[k]=respPlano(v[k]);return o;
+}
+// Quita contraseñas y claves (en cualquier nivel) para que no queden en la carpeta de red
+function respSinSecretos(v){
+  if(v==null||typeof v!=='object')return v;
+  if(Array.isArray(v))return v.map(respSinSecretos);
+  const o={};for(const k of Object.keys(v))if(!RESP_RX_SECRETO.test(k))o[k]=respSinSecretos(v[k]);return o;
+}
+async function respLeerTodo(){
+  if(!db)fbInit();
+  const out={};
+  for(const [nom,col] of [['ofertas',FB_COLLECTION],['clientes','clientes'],['usuarios','usuarios'],['config','config'],['tasaHist','tasaHist']]){
+    const snap=await db.collection(col).get({source:'server'}); // siempre del servidor, nunca de la memoria local
+    out[nom]=snap.docs.map(d=>{const x=respPlano(d.data());return {_id:d.id,...(nom==='ofertas'?x:respSinSecretos(x))}});
+  }
+  return out;
+}
+function respExcel(ofertas){
+  const precios=a=>(Array.isArray(a)?a:[]).map(p=>`${p.moneda||''} ${p.valor??''}`.trim()).join('; ');
+  const filas=ofertas.filter(o=>o._deleted!==true).map(o=>({
+    'ID':String(o.id??o._id),'N° oferta':o.numero||'','Cliente':o.cliente||'','Asunto':o.asunto||'','Descripción':o.descripcion||'',
+    'Estado':o.estado||'','Vendida':o.vendida?'SÍ':'','Prioridad':o.prioridad??'','Responsable':o.responsable||'','Comercial':o.comercial||'',
+    'Recepción':o.fechaRecepcion||'','Inicio':o.fechaInicio||'','Límite':o.fechaLimite||'','Envío':o.fechaEnvio||'',
+    'Precios':precios(o.precios),'Precio de venta':precios(o.precioVenta),'Fecha de venta':o.fechaVenta||'','PI interno':o.piInterno||'',
+    'Contacto':o.contacto||'','Categoría':o.categoria||'','Referencia':o.referencia||'','Hipervínculo':o.link||'','Comentarios':o.comentarios||'',
+    'Creada':o.created||'','Actualizada':o.updated||''}));
+  const ws=XLSX.utils.json_to_sheet(filas);
+  ws['!cols']=[8,22,22,40,30,14,8,9,20,20,11,11,11,11,26,26,12,12,20,14,22,40,40,11,11].map(w=>({wch:w}));
+  if(ws['!ref'])ws['!autofilter']={ref:ws['!ref']};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Ofertas');
+  return XLSX.write(wb,{type:'base64',bookType:'xlsx'});
+}
+async function respRespaldar(manual){
+  if(_respCorriendo||!respDisponible())return null;
+  _respCorriendo=true;respPintar();
+  const dia=respHoy(),cuando=new Date().toISOString();let reg;
+  try{
+    const d=await respLeerTodo();
+    if(!d.ofertas.length)throw new Error('Firebase devolvió 0 ofertas: no se guarda un respaldo vacío');
+    const conteos={};Object.keys(d).forEach(k=>conteos[k]=d[k].length);
+    const resumen={version:1,dia,cuando,hechoPor:App.currentUser.nombre,conteos,ofertasVisibles:d.ofertas.filter(o=>o._deleted!==true).length,
+      nota:'Copia de solo lectura de Firebase (Ofertas GIM). Las contraseñas y claves no se copian.'};
+    const archivos={'resumen.json':JSON.stringify(resumen,null,2),'ofertas.xlsx':respExcel(d.ofertas)};
+    Object.keys(d).forEach(k=>archivos[k+'.json']=JSON.stringify(d[k],null,1));
+    const r=await window.gimEscritorio.respaldo.guardar({dia,archivos,diasGuardar:RESP_DIAS});
+    reg=r.ok?{ok:true,cuando,dia,manual:!!manual,conteos,carpeta:r.carpeta,mb:Math.round((r.bytes||0)/1048576*10)/10,borrados:(r.borrados||[]).length}
+      :{ok:false,cuando,dia,manual:!!manual,error:(RESP_ERR[r.codigo]||r.codigo||'Error')+(r.detalle?' · '+r.detalle:'')};
+  }catch(err){console.error('respRespaldar',err);reg={ok:false,cuando,dia,manual:!!manual,error:String((err&&err.message)||err)}}
+  _respCorriendo=false;
+  localStorage.setItem(RESP_KEYS.ultimo,JSON.stringify(reg));
+  if(reg.ok){_respHecho=dia;if(manual)toast('Respaldo guardado en la carpeta de red','ok')}
+  else if(manual||_respAvisado!==dia){_respAvisado=dia;toast('No se pudo hacer el respaldo: '+reg.error,'err')}
+  respCargarEstado();
+  return reg;
+}
+// Respaldo automático: una vez al día, un minuto después de abrir la app; si falla, reintenta cada 30 min
+function respProgramar(){
+  if(!respActivo())return;
+  if(!_respIntervalo)_respIntervalo=setInterval(respProgramar,30*60*1000);
+  const hoy=respHoy();
+  if(_respHecho===hoy||_respCorriendo||_respT||Date.now()-_respIntento<25*60*1000)return;
+  _respT=setTimeout(async()=>{
+    _respT=null;if(!respActivo()||_respHecho===hoy)return;
+    _respIntento=Date.now();
+    try{const st=await window.gimEscritorio.respaldo.estado();if(st&&st.ok&&st.dias&&st.dias[0]===hoy){_respHecho=hoy;return}}catch(_){}
+    await respRespaldar(false);
+  },60*1000);
+}
+// Tarjeta en Ajustes
+async function respCargarEstado(){
+  if(!respDisponible())return;
+  try{App.respSt=await window.gimEscritorio.respaldo.estado()}catch(_){App.respSt={ok:false,codigo:'SIN_ACCESO'}}
+  respPintar();
+}
+function respPintar(){if(App.view!=='ajustes')return;const w=document.getElementById('respWrap');if(w)w.innerHTML=respTarjetaHTML()}
+function respTarjetaHTML(){
+  if(!respDisponible())return '';
+  const act=localStorage.getItem(RESP_KEYS.activo)!=='0',u=respUltimo(),st=App.respSt;
+  const fecha=x=>new Date(x).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'});
+  const ultimo=_respCorriendo?'<span class="badge b-blue">Respaldando…</span> Leyendo Firebase y guardando los archivos'
+    :!u?'<span style="color:var(--ink3)">Todavía no se ha hecho ningún respaldo desde este PC.</span>'
+    :u.ok?`<span class="badge b-green">Guardado</span> <b>${fecha(u.cuando)}</b><div class="asg-hint">${u.conteos.ofertas} ofertas · ${u.conteos.clientes} clientes · ${u.conteos.usuarios} usuarios · ${u.mb} MB${u.borrados?` · se borraron ${u.borrados} respaldos de más de ${RESP_DIAS} días`:''}</div>`
+    :`<span class="badge b-red">Falló</span> <b>${fecha(u.cuando)}</b><div class="asg-hint" style="color:var(--red)">${e(u.error)}</div>`;
+  const carpeta=!st?'Revisando la carpeta…':!st.ok?`<span style="color:var(--red)">⚠ ${e(RESP_ERR[st.codigo]||st.codigo)}</span>${st.carpeta?'<br>'+e(st.carpeta):''}`
+    :`${e(st.carpeta)}<br>${st.existe?`${st.dias.length} respaldo${st.dias.length===1?'':'s'} guardado${st.dias.length===1?'':'s'}${st.dias[0]?' · el más reciente es del '+asgDmy(st.dias[0]):''}`:'Todavía no existe: se crea con el primer respaldo'}`;
+  return `<div class="card" style="margin-top:14px">
+    <div class="card-hd" style="gap:12px;flex-wrap:wrap">
+      <span class="card-title">🗄 Respaldo en la red</span>
+      <label class="asg-sw"><input type="checkbox" id="respActivo" ${act?'checked':''}><i></i>${act?'Respaldo diario desde este PC':'Respaldo diario apagado en este PC'}</label>
+    </div>
+    <div class="card-bd">
+      ${st&&st.prueba?'<div class="asg-test" style="margin-bottom:12px"><span class="asg-test-ic">🧪</span><div><b>MODO PRUEBA</b> · El respaldo se guarda en una carpeta de prueba de este PC, no en la red.</div></div>':''}
+      <div style="font-size:12.5px;line-height:1.6;color:var(--ink2)">${ultimo}</div>
+      <div class="asg-k" style="margin-top:14px">Carpeta</div>
+      <div class="asg-file-s" style="font-size:11px">${carpeta}</div>
+      <div class="asg-acts" style="margin-top:14px">
+        <button type="button" class="btn btn-primary btn-sm" id="respAhora" ${_respCorriendo?'disabled':''}>${_respCorriendo?'Respaldando…':'🗄 Respaldar ahora'}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="respAbrir" ${st&&st.ok&&st.existe?'':'disabled'}>📂 Abrir carpeta</button>
+      </div>
+      <div class="asg-hint" style="margin-top:12px">Copia de <b>solo lectura</b>: no cambia nada en Firebase. Cada día queda una carpeta con ofertas, clientes, usuarios, metas y tasas en JSON, más un Excel de ofertas. Las contraseñas no se copian. Se guardan ${RESP_DIAS} días. Lo hace el primer PC de un administrador que abra la app en el día; los demás ven que ya está hecho y no lo repiten.</div>
+    </div></div>`;
+}
+function attachRespaldo(){
+  const w=document.getElementById('respWrap');if(!w||!respDisponible())return;
+  w.addEventListener('click',async ev=>{
+    if(ev.target.closest('#respAhora'))respRespaldar(true);
+    else if(ev.target.closest('#respAbrir')){const r=await window.gimEscritorio.respaldo.abrirCarpeta();if(!r||!r.ok)toast('No se pudo abrir la carpeta','err')}
+  });
+  w.addEventListener('change',ev=>{
+    if(ev.target.id!=='respActivo')return;
+    const on=ev.target.checked;localStorage.setItem(RESP_KEYS.activo,on?'1':'0');
+    toast(on?'Respaldo diario activado en este PC':'Respaldo diario desactivado en este PC','info');
+    if(on)respProgramar();respPintar();
+  });
+  respCargarEstado();
+}
 
 // ══════════════════════════════════════════════════════
 //  DELEGACIÓN GLOBAL — registrada UNA sola vez
@@ -10803,6 +11779,8 @@ function fbSnapToOffers(snap){
         precioVenta:Array.isArray(d.precioVenta)?d.precioVenta:[],
         historial_estados:Array.isArray(d.historial_estados)?d.historial_estados:[],
         created:d.created||'', updated:d.updated||'',
+        // Campos opcionales de "Asignar solicitud": solo existen en las ofertas asignadas desde ahí
+        ...(d.contacto?{contacto:String(d.contacto)}:{}),...(d.categoria?{categoria:String(d.categoria)}:{}),...(d.referencia?{referencia:String(d.referencia)}:{}),
       };
     }).sort((a,b)=>b.id-a.id);
 }
@@ -10842,6 +11820,10 @@ function fbStartLive(){
         App.offers=offers;
         save(SK_OFFERS,App.offers);
       }
+      // Fase 5 de Asignar: solo actúa en la app de escritorio de un administrador
+      if(typeof asgEnvProgramar==='function')asgEnvProgramar();
+      // Respaldo diario en la red: solo en la app de escritorio del administrador que lo activó
+      if(typeof respProgramar==='function')respProgramar();
       if(first){first=false;resolveReady(offers);return}
       _liveRender();
     },err=>{
@@ -10873,9 +11855,14 @@ async function fbSaveOffer(o){
       precios:o.precios||[], precioVenta:o.precioVenta||[],
       historial_estados:o.historial_estados||[],
       created:o.created||'', updated:o.updated||'',
+      ...fbCamposOpcionales(o),
     });
     return true;
   }catch(e){ console.error('fbSaveOffer:',e); return false; }
+}
+// Campos nuevos y opcionales: solo se guardan si la oferta los tiene (las antiguas quedan igual)
+function fbCamposOpcionales(o){
+  const r={};['contacto','categoria','referencia'].forEach(k=>{if(o&&o[k])r[k]=String(o[k])});return r;
 }
 
 async function fbDeleteOffer(id){
@@ -10949,6 +11936,7 @@ async function fbSaveAll(offers){
           precios:o.precios||[], precioVenta:o.precioVenta||[],
           historial_estados:o.historial_estados||[],
           created:o.created||'', updated:o.updated||'',
+          ...fbCamposOpcionales(o),
         });
       });
       await batch.commit();
