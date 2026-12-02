@@ -11567,7 +11567,11 @@ const ESP_KEYS={activo:'gim_esp_activo',pend:'gim_esp_pend',cachet:'gim_esp_cach
 const ESP_CICLO=5000,ESP_LATIDO=30000,ESP_TOMAR=30000,ESP_EN_CAMINO=60000,ESP_FOTO_DIAS=7,ESP_MAX_PEND=5000,ESP_LOTE_BYTES=1500000,ESP_COL='ofertas';
 const ESP_GRACIA=8000,ESP_SIN_CONF=15000,ESP_TODO_CADA=5*60e3;
 // 3C (subir a Firebase) y 3D (otros datos)
-const ESP_OTRAS=['usuarios','clientes','config'],ESP_CONFIG=['metas','tasa'];
+const ESP_OTRAS=['usuarios','clientes','config','tasaHist','claves'],ESP_CONFIG=['metas','tasa'];
+// B1: huellas de contraseña (solo existen en la carpeta, nunca en Firebase). Nunca la contraseña, solo su huella PBKDF2.
+const ESP_HUELLA={a:'pbkdf2-sha256',i:600000,bytes:32};
+// Colecciones completas que escucha el espejo (además de config/metas y config/tasa). tasaHist: solo se copia, no se muestra
+const ESP_COLS_O=['usuarios','clientes','tasaHist'];
 const ESP_SUBIR_ESPERA=120000,ESP_SUBIR_MAX=20,ESP_SUBIR_CADA=60000,ESP_SUBIR_VIEJO=3*864e5,ESP_SUBIR_TIEMPO=20000;
 const ESP_ERR={SIN_CARPETA:'No hay carpeta configurada',SIN_ACCESO:'No hay acceso a la carpeta (¿estás en la red de la empresa?)',TIMEOUT:'El servidor no responde',
   ERROR_ESCRITURA:'No se pudo escribir en la carpeta',VERIFICACION:'Lo escrito no coincidió al volver a leerlo',JSON_INVALIDO:'Datos mal armados',MUY_GRANDE:'Demasiado grande',
@@ -11879,6 +11883,7 @@ function espSuperponerO(){
     const poner=[],volver=[];
     for(const key of keys){
       if(!E.otras.has(key)&&!E.envIdO.has(key)&&!E.supO.has(key))continue;
+      if(key.startsWith('tasaHist/')||key.startsWith('claves/'))continue; // historial de tasas y huellas: solo en la carpeta; no cambian la pantalla
       const lado=espFbLadoO(key),r=espResolverCon(lado,espMetaO(key));
       if(r.carpeta&&r.raw)poner.push([key,r.raw]);
       else if(E.supO.has(key))volver.push([key,lado.F]); // ya no hace falta lo de la carpeta: vuelve lo de Firebase
@@ -11960,8 +11965,7 @@ function espEscucharO(){
         }catch(e){console.warn('Espejo (aviso '+fu+'):',e)}
       },err=>console.warn('Espejo (escucha '+fu+'):',err)));
     };
-    oir('usuarios','usuarios',db.collection('usuarios'),false);
-    oir('clientes','clientes',db.collection('clientes'),false);
+    ESP_COLS_O.forEach(c=>oir(c,c,db.collection(c),false));
     ESP_CONFIG.forEach(id=>oir('config/'+id,'config',db.collection('config').doc(id),true));
   }catch(e){console.warn('Espejo (escuchar):',e)}
 }
@@ -12019,6 +12023,7 @@ async function espCiclo(){
     if(E.puente)espCopiarO();
     if(E.puente&&!E.subiendo)espSubir(false); // 3C: corre aparte, sin frenar la vuelta de 5 s
     if(E.cola.length)await espEscribir();
+    if(E.huellaDe!==App.currentUser?.id)espHuella(); // B1: corre aparte
     if(E.cambio||Date.now()-E.ultComparar>30000){espComparar();espCompararO()}
     if(E.puente)await espFotoSemanal();
     E.error='';
@@ -12070,7 +12075,7 @@ async function espLeerCambios(){
         for(const reng of a.texto.split('\n')){
           if(!reng)continue;
           let L;try{L=JSON.parse(reng)}catch(_){E.st.malas++;continue}
-          if(!espValida(L)){E.st.malas++;continue}
+          if(!espValida(L)){if(!(L&&L.v===1&&typeof L.c==='string'&&!ESP_OTRAS.includes(L.c)&&L.c!==ESP_COL))E.st.malas++;continue} // de una versión más nueva: se ignora
           if(L.c===ESP_COL){espAplicar(E.est,L);E.tocados.add(L.id)}
           else{const key=L.c+'/'+L.id;let d=E.otras.get(key);if(!d){d={f:{},d:0,dk:''};E.otras.set(key,d)}espAplicarDoc(d,L,espFirma(L));E.tocadosO.add(key)}
           E.st.leidas++;E.cambio=true;
@@ -12142,7 +12147,7 @@ function espCopiar(){
 // Puente (3D): lo mismo para usuarios (sin contraseñas), clientes, metas y tasa
 function espCopiarO(){
   const E=ESP,ahora=Date.now();
-  const listas=[..._espOSt.values()].every(S=>S.servidor)&&_espOSt.size===2+ESP_CONFIG.length;
+  const listas=[..._espOSt.values()].every(S=>S.servidor)&&_espOSt.size===ESP_COLS_O.length+ESP_CONFIG.length;
   const ids=_espFbTodoO?new Set([..._espFbO.keys(),...E.otras.keys()]):new Set(_espFbCambiadosO);
   const nuevas=[],listos=[],borrar={};
   for(const key of ids){
@@ -12346,6 +12351,40 @@ function espCompararO(){
   for(const key of [...E.difO.keys()])if(!vistos.has(key))E.difO.delete(key);
   E.difON=n;E.adelO=adel;E.caminoO=camino;
 }
+// ── B1: huella de la contraseña de quien tiene la sesión abierta, para poder entrar sin Firebase más adelante ──
+// La contraseña sale de Firebase (del servidor, nunca de la copia local) y a la carpeta solo va su huella con sal propia.
+// No cambia cómo se entra. Si algo falla, no pasa nada: se vuelve a intentar en 10 minutos.
+function espB64(buf){let t='';new Uint8Array(buf).forEach(b=>t+=String.fromCharCode(b));return btoa(t)}
+function espDeB64(t){const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function espHuellaCalc(pw,sal,iter){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return espB64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:iter},k,ESP_HUELLA.bytes*8));
+}
+async function espHuella(){
+  const E=ESP,u=App.currentUser;
+  if(!E||E.fase!=='listo'||!u||E.huellaCorre||!espActivo())return;
+  if(E.huellaFallo&&Date.now()-E.huellaFallo<10*60e3)return;
+  if(!(window.crypto&&crypto.subtle)){E.huellaDe=u.id;return}
+  E.huellaCorre=true;
+  try{
+    if(!db)fbInit();
+    const snap=await db.collection('usuarios').doc(String(u.id)).get({source:'server'});
+    if(ESP!==E||App.currentUser!==u)return;
+    let pw='';try{pw=snap.exists?atob(snap.data().password||''):''}catch(_){pw=''}
+    if(!pw){E.huellaDe=u.id;return} // sin contraseña en Firebase: no hay nada que guardar
+    const key='claves/'+u.id,cur=espDoc(espMetaO(key));
+    if(cur&&cur.a===ESP_HUELLA.a&&cur.i>=ESP_HUELLA.i&&cur.s&&cur.h){
+      if(await espHuellaCalc(pw,espDeB64(cur.s),cur.i)===cur.h){E.huellaDe=u.id;return} // ya está al día
+    }
+    const sal=crypto.getRandomValues(new Uint8Array(16)),h=await espHuellaCalc(pw,sal,ESP_HUELLA.i);
+    pw='';
+    if(ESP!==E||App.currentUser!==u||!espActivo())return;
+    const L=espRenglon(String(u.id),'set','claves');delete L.o; // la carpeta es la única dueña: no espera a Firebase
+    L.f={a:ESP_HUELLA.a,i:ESP_HUELLA.i,s:espB64(sal),h,fecha:new Date().toISOString()};
+    espEncolar(L);E.huellaDe=u.id;
+  }catch(err){E.huellaFallo=Date.now();console.warn('Espejo (huella):',err&&err.message||err)}
+  finally{E.huellaCorre=false}
+}
 // Una vez por semana el puente junta todo en una foto nueva y archiva los cambios viejos que ya quedaron en ella
 async function espFotoSemanal(){
   const E=ESP,G=espApi();
@@ -12403,10 +12442,14 @@ function espTarjetaHTML(){
         return `<div>• <b>${e(o.numero||id)}</b> (${e(id)}): ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
     const difsO=[...E.difO.entries()].filter(([k,x])=>Date.now()-x.desde>=ESP_EN_CAMINO&&!E.envIdO.has(k)).slice(0,8)
       .map(([k,x])=>{const {c,id}=espPartes(k),o=_espFbO.get(k)||espDoc(E.otras.get(k))||{};
-        const nom=c==='usuarios'?'Usuario '+(o.nombre||id):c==='clientes'?'Cliente '+(o.nombre||id):id==='metas'?'Metas':'Tasa';
+        const nom=c==='usuarios'?'Usuario '+(o.nombre||id):c==='clientes'?'Cliente '+(o.nombre||id):c==='tasaHist'?'Historial de tasa '+id:id==='metas'?'Metas':'Tasa';
         return `<div>• <b>${e(nom)}</b>: ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene (no se sube solo: guárdalo de nuevo cuando Firebase responda)':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
     const nU=[...E.otras.entries()].filter(([k,d])=>k.startsWith('usuarios/')&&espDoc(d)).length,nC=[...E.otras.entries()].filter(([k,d])=>k.startsWith('clientes/')&&espDoc(d)).length;
     const conf=ESP_CONFIG.filter(id=>espDoc(E.otras.get('config/'+id))).map(id=>id==='metas'?'metas':'tasa');
+    const nTH=[...E.otras.entries()].filter(([k,d])=>k.startsWith('tasaHist/')&&espDoc(d)).length;
+    if(nTH)conf.push(pl(nTH,'tasa del historial','tasas del historial'));
+    const nHu=[...E.otras.entries()].filter(([k,d])=>k.startsWith('claves/')&&espDoc(d)).length;
+    if(nHu)conf.push(pl(nHu,'huella de contraseña','huellas de contraseña'));
     const supO=[...E.supO].filter(k=>!k.startsWith('usuarios/')).length;
     let subir='';
     if(E.puente){
@@ -12428,7 +12471,7 @@ function espTarjetaHTML(){
       ${fila('Este PC',rol)}
       ${fila('En pantalla',E.sup.size?`<b>${pl(E.sup.size,'oferta se muestra','ofertas se muestran')}</b> con datos de la carpeta, porque Firebase todavía no los tiene.`:'Todo lo que se ve coincide con Firebase.')}
       ${subir}
-      ${fila('Usuarios, clientes, metas y tasa',`${pl(nU,'usuario','usuarios')} (sin contraseñas) · ${pl(nC,'cliente','clientes')}${conf.length?' · '+conf.join(' y '):''} en la carpeta${supO?` · <b>${pl(supO,'dato se muestra','datos se muestran')}</b> desde la carpeta`:''}`)}
+      ${fila('Usuarios, clientes, metas y tasa',`${pl(nU,'usuario','usuarios')} (sin contraseñas) · ${pl(nC,'cliente','clientes')}${conf.length?' · '+(conf.length>1?conf.slice(0,-1).join(', ')+' y '+conf[conf.length-1]:conf[0]):''} en la carpeta${supO?` · <b>${pl(supO,'dato se muestra','datos se muestran')}</b> desde la carpeta`:''}`)}
       ${sinConf?fila('Firebase',`<span style="color:var(--red)">${pl(sinConf,'cambio','cambios')} de este PC sin confirmar en Firebase</span> (¿sin internet?). Ya quedaron guardados en la carpeta.`):''}
       ${fila('Último cambio en la carpeta',`${espHace(E.st.ultLinea)}${E.st.retraso!=null?` · llegó en ${Math.round(E.st.retraso/1000)} s`:''} · revisada ${espHace(E.st.ultLectura+E.offset)}`)}
       ${E.cola.length?fila('Pendientes por escribir',`<span style="color:var(--red)">${E.cola.length}</span> · se escriben solos cuando la carpeta responda`):''}
@@ -12672,12 +12715,17 @@ async function fbSaveTasa(tasa){
 }
 // Historial de tasas — colección aparte (append, nunca borra la tasa vigente)
 async function fbSaveTasaHist(tasa){
+  let _esp=null;
   try{
     if(!db)fbInit();
     const id=(tasa.updatedAt||new Date().toISOString().slice(0,10))+'_'+Date.now();
-    await db.collection('tasaHist').doc(id).set(tasa);
+    const _p=db.collection('tasaHist').doc(id).set(tasa);
+    // App de escritorio: también queda en la carpeta de red
+    if(typeof espPropioO==='function')_esp=espPropioO('tasaHist',id,tasa);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveTasaHist:',e);return false;}
+  }catch(e){console.error('fbSaveTasaHist:',e);if(_esp)espRechazado(_esp);return false;}
 }
 async function fbReadTasaHist(){
   try{
