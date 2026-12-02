@@ -7351,6 +7351,7 @@ function vAjustes(){
     </div>
   </div>
   ${isAdmin?`<div id="respWrap">${respTarjetaHTML()}</div>`:''}
+  ${isAdmin?`<div id="espWrap">${espTarjetaHTML()}</div>`:''}
 
   <!-- API Key — solo visible cuando IA está activada -->
   ${App.iaVisible?`
@@ -10563,6 +10564,7 @@ function attachEvents(){
   document.getElementById('fbSyncBtn')?.addEventListener('click',()=>fbSync(false));
   // Respaldo en la red (solo app de escritorio, administrador)
   if(typeof attachRespaldo==='function')attachRespaldo();
+  if(typeof attachEspejo==='function')attachEspejo();
   document.getElementById('fbToggleBtn')?.addEventListener('click',()=>{
     if(!FB_ENABLED&&!db)fbInit();
     FB_ENABLED=!FB_ENABLED;
@@ -11548,6 +11550,926 @@ function attachRespaldo(){
 }
 
 // ══════════════════════════════════════════════════════
+//  CARPETA EN VIVO (pasos 2 y 3 de la base de datos propia) — solo en la app de escritorio
+//  Las ofertas quedan también en la carpeta de red, a pocos segundos de cada cambio. Firebase sigue funcionando igual.
+//  - 3A: cada app escribe en la carpeta, en su propio archivo y campo por campo, lo mismo que guarda en Firebase.
+//    Cuando Firebase lo recibe, lo anota ("confirmado"): así se sabe qué cambios de la carpeta le faltan a Firebase.
+//  - Un PC de administrador hace de "puente": copia a la carpeta lo que llega de Firebase y no vino por la carpeta.
+//  - 3B: cada app lee la carpeta cada 5 s. Si la carpeta tiene algo más nuevo que lo que llegó de Firebase
+//    (por ejemplo, porque Firebase no responde), eso es lo que se muestra en pantalla.
+//  - 3C: si un cambio de oferta se queda solo en la carpeta (por ejemplo, ese PC no tenía internet y se cerró), el puente
+//    lo sube a Firebase a los 2 minutos: solo los campos que faltan, revisando que nadie los haya cambiado. Nunca borra.
+//  - 3D: usuarios (sin contraseñas), clientes, metas y tasa también quedan en la carpeta. De la carpeta solo se muestran
+//    clientes, metas, tasa y la hora de entrada y salida de los usuarios: nunca permisos, contraseñas ni el ingreso.
+//  - Gana el cambio más reciente de cada campo. Nunca redibuja mientras alguien está llenando un formulario.
+// ══════════════════════════════════════════════════════
+const ESP_KEYS={activo:'gim_esp_activo',pend:'gim_esp_pend',cachet:'gim_esp_cachet'};
+const ESP_CICLO=5000,ESP_LATIDO=30000,ESP_TOMAR=30000,ESP_EN_CAMINO=60000,ESP_FOTO_DIAS=7,ESP_MAX_PEND=5000,ESP_LOTE_BYTES=1500000,ESP_COL='ofertas';
+const ESP_GRACIA=8000,ESP_SIN_CONF=15000,ESP_TODO_CADA=5*60e3;
+// 3C (subir a Firebase) y 3D (otros datos)
+const ESP_OTRAS=['usuarios','clientes','config'],ESP_CONFIG=['metas','tasa'];
+const ESP_SUBIR_ESPERA=120000,ESP_SUBIR_MAX=20,ESP_SUBIR_CADA=60000,ESP_SUBIR_VIEJO=3*864e5,ESP_SUBIR_TIEMPO=20000;
+const ESP_ERR={SIN_CARPETA:'No hay carpeta configurada',SIN_ACCESO:'No hay acceso a la carpeta (¿estás en la red de la empresa?)',TIMEOUT:'El servidor no responde',
+  ERROR_ESCRITURA:'No se pudo escribir en la carpeta',VERIFICACION:'Lo escrito no coincidió al volver a leerlo',JSON_INVALIDO:'Datos mal armados',MUY_GRANDE:'Demasiado grande',
+  PARAMETRO:'Datos no válidos',NO_PERMITIDO:'No permitido',NO_EXISTE:'La carpeta todavía no existe',ERROR:'Error'};
+// Lo que dice Firebase ahora (se mantiene con cada aviso de la escucha en vivo; solo en la app de escritorio)
+// _espFbT: cuándo vio este PC cambiar cada campo en Firebase (lo de la primera lectura no tiene hora)
+// _espFbT0: hora de la primera lectura completa de Firebase en esta sesión
+const _espFb=new Map(),_espFbCambiados=new Set(),_espFbT=new Map(),_espFbVisto=new Map(),_espSinConf=new Map();
+let _espFbServidor=false,_espFbTodo=true,_espFbInicial=true,_espFbT0=null;
+// 3D: lo mismo para usuarios (sin contraseñas), clientes, metas y tasa, con llave "colección/id".
+// _espOSt: por cada escucha (usuarios, clientes, config/metas, config/tasa), si ya respondió el servidor y a qué hora
+const _espFbO=new Map(),_espFbTO=new Map(),_espFbCambiadosO=new Set(),_espFbVistoO=new Map(),_espOSt=new Map();
+let _espOUnsub=[],_espFbTodoO=true;
+let ESP=null;
+function espApi(){return window.gimEscritorio&&window.gimEscritorio.espejo}
+function espEsAdmin(){return App.currentUser?.rol==='administrador'}
+// Corre para todos los que tienen la app de escritorio; la tarjeta y el puente son solo de administradores
+function espDisponible(){return !!espApi()&&!!App.currentUser}
+function espActivo(){return espDisponible()&&localStorage.getItem(ESP_KEYS.activo)!=='0'}
+function espNuevo(){return {inst:(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,''),
+  fase:'inicio',error:'',pc:'',w:'',carpeta:'',prueba:false,est:new Map(),pos:{},foto:null,fotoMtime:0,offset:0,
+  puente:false,puenteInfo:null,cola:[],env:new Map(),envId:new Map(),seq:0,dif:new Map(),difN:0,adelante:0,camino:0,archivos:[],
+  sup:new Set(),tocados:new Set(),todo:true,ultTodo:0,base:null,baseT:0,
+  otras:new Map(),envIdO:new Map(),tocadosO:new Set(),todoO:true,supO:new Set(),agregadosO:new Set(),baseO:new Map(),
+  difO:new Map(),difON:0,adelO:0,caminoO:0,confirmadas:new Set(),
+  subiendo:false,ultSubir:0,porSubir:0,subirEspera:0,subirViejas:0,subirPermiso:false,
+  st:{leidas:0,malas:0,escritas:0,ultLinea:0,ultLectura:0,retraso:null,fallo:'',freno:'',frenoO:'',subidas:0,ultSubida:0,subirFreno:'',subirError:''},t:null,ocupado:false,
+  ultLatido:0,ultTomar:0,ultReloj:0,ultArranque:0,ultComparar:0,cambio:true,html:''}}
+function espAhora(){return Date.now()+(ESP?ESP.offset:0)}
+// JSON estable (mismas llaves en el mismo orden) para comparar valores
+function espJ(v){
+  if(v===undefined)return 'u';
+  if(v===null||typeof v!=='object')return JSON.stringify(v);
+  if(Array.isArray(v))return '['+v.map(espJ).join(',')+']';
+  return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+espJ(v[k])).join(',')+'}';
+}
+// Cada cambio lleva su hora y una firma; gana el más reciente (a igual hora, la firma desempata)
+function espFirma(L){return `${L.w}|${L.s}|${String(L.n).padStart(9,'0')}`}
+function espMayor(t,k,t2,k2){return t>t2||(t===t2&&k>k2)}
+function espAplicarDoc(d,L,k){
+  if(L.op==='ok'){ // Firebase ya recibió ese cambio: deja de contar como "solo en la carpeta"
+    // (el puente también anota cambios de otro PC: rw y rs dicen de quién era)
+    const fk=`${L.rw!=null?L.rw:L.w}|${L.rs!=null?L.rs:L.s}|${String(L.r).padStart(9,'0')}`;
+    for(const c of Object.keys(d.f)){const a=d.f[c];if(a.o&&a.k===fk){const {o,...r}=a;d.f[c]=r}}
+    return;
+  }
+  if(L.op==='del'){if(espMayor(L.t,k,d.d,d.dk)){d.d=L.t;d.dk=k}return}
+  const app=L.o==='app'; // escrito por una app y todavía sin confirmar en Firebase
+  for(const c of Object.keys(L.f||{})){const a=d.f[c];if(!a||espMayor(L.t,k,a.t,a.k))d.f[c]=app?{v:L.f[c],t:L.t,k,o:'app'}:{v:L.f[c],t:L.t,k}}
+  for(const c of (Array.isArray(L.x)?L.x:[])){const a=d.f[c];if(!a||espMayor(L.t,k,a.t,a.k))d.f[c]=app?{x:1,t:L.t,k,o:'app'}:{x:1,t:L.t,k}}
+}
+function espValida(L){
+  return L&&L.v===1&&(L.c===ESP_COL||(ESP_OTRAS.includes(L.c)&&(L.c!=='config'||ESP_CONFIG.includes(L.id))))&&
+    typeof L.id==='string'&&L.id&&typeof L.t==='number'&&typeof L.w==='string'&&
+    (L.op==='del'||(L.op==='ok'&&typeof L.r==='number'&&(L.rw==null||typeof L.rw==='string')&&(L.rs==null||typeof L.rs==='string'))||
+     (L.op==='set'&&L.f&&typeof L.f==='object'&&!Array.isArray(L.f)))&&L.t<espAhora()+3600e3; // nada "del futuro"
+}
+function espAplicar(est,L){
+  let d=est.get(L.id);if(!d){d={f:{},d:0,dk:''};est.set(L.id,d)}
+  espAplicarDoc(d,L,espFirma(L));
+}
+// La oferta tal como queda en la carpeta (null si no existe o está borrada)
+function espDoc(d){
+  if(!d)return null;
+  const o={};let hay=false;
+  for(const c of Object.keys(d.f)){const a=d.f[c];if(a.x||!espMayor(a.t,a.k,d.d,d.dk))continue;o[c]=a.v;hay=true}
+  return hay?o:null;
+}
+// Lo que la carpeta sabe de una oferta, contando lo que este PC ya mandó y todavía no ha vuelto a leer
+function espMeta(id){
+  const d=ESP.est.get(id),pend=ESP.envId.get(id);
+  if(!pend||!pend.length)return d||null;
+  const c={f:d?{...d.f}:{},d:d?d.d:0,dk:d?d.dk:''};
+  pend.forEach(L=>espAplicarDoc(c,L,espFirma(L)));
+  return c;
+}
+function espDocCon(id){return espDoc(espMeta(id))}
+function espVivo(M,a){return !!a&&espMayor(a.t,a.k,M.d,M.dk)}
+function espMasNuevo(M){let t=0;for(const a of Object.values(M.f))if(espVivo(M,a)&&a.t>t)t=a.t;return t}
+function espSinConfirmar(M){return Object.values(M.f).some(a=>a.o==='app'&&espVivo(M,a))}
+function espObs(id){let o=_espFbT.get(id);if(!o){o={};_espFbT.set(id,o)}return o}
+function espObsDoc(obs){if(!obs)return null;let t=null;for(const [k,v] of Object.entries(obs))if(k!=='_d'&&(t==null||v>t))t=v;return t}
+// ¿Gana la carpeta en este campo? tF: cuándo vio este PC cambiar ese campo en Firebase (null si no lo vio cambiar).
+// Sin esa hora, gana la carpeta si su cambio es posterior a la lectura de Firebase o si Firebase nunca lo confirmó.
+function espGanaCarpeta(a,tF,T0){return tF!=null?a.t>tF:(a.t>T0||a.o==='app')}
+// Lo que este PC sabe de Firebase para una oferta (sin Firebase en esta sesión: lo último guardado en este PC)
+function espFbLado(id){
+  if(_espFbServidor)return {F:_espFb.get(id),obs:_espFbT.get(id)||null,T0:_espFbT0||0};
+  return {F:ESP.base?ESP.base.get(id):undefined,obs:null,T0:ESP.baseT||0};
+}
+// Qué se muestra de una oferta. raw: los datos (null = no se muestra); carpeta: si algo viene de la carpeta
+function espResolver(id){return espResolverCon(espFbLado(id),espMeta(id))}
+// Lo mismo, dado lo que se sabe de Firebase ({F,obs,T0}) y lo que tiene la carpeta (M). Sirve para ofertas y para lo demás.
+function espResolverCon({F,obs,T0},M){
+  const D=espDoc(M);
+  if(!D){
+    if(F&&F._deleted!==true&&M&&M.d){const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))return {raw:null,carpeta:true}} // la carpeta la borró después
+    return {raw:F||null,carpeta:false};
+  }
+  if(!F){
+    const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+    return (tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))?{raw:D,carpeta:true}:{raw:null,carpeta:false};
+  }
+  const R={...F};let carpeta=false;
+  for(const k of Object.keys(M.f)){
+    const a=M.f[k];if(!espVivo(M,a))continue;
+    const cv=a.x?undefined:a.v;if(espJ(cv)===espJ(F[k]))continue;
+    if(espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0)){if(a.x)delete R[k];else R[k]=a.v;carpeta=true}
+  }
+  return {raw:R,carpeta};
+}
+// Datos crudos → oferta tal como la usa la app (misma conversión que lo que llega de Firebase)
+function espNormal(raw){if(!raw)return null;try{return fbSnapToOffers({docs:[{data:()=>raw}]})[0]||null}catch(_){return null}}
+function espLlave(L){return L.s+'.'+L.n}
+// Lo que este PC mandó y todavía no ha vuelto a leer, por documento (ofertas en envId; lo demás en envIdO, llave "colección/id")
+function espEnv(L,agregar){
+  const k=espLlave(L),m=L.c===ESP_COL?ESP.envId:ESP.envIdO,d=L.c===ESP_COL?L.id:L.c+'/'+L.id;
+  if(agregar){ESP.env.set(k,L);const a=m.get(d)||[];a.push(L);m.set(d,a);return}
+  if(!ESP.env.has(k))return;
+  ESP.env.delete(k);const a=(m.get(d)||[]).filter(x=>espLlave(x)!==k);if(a.length)m.set(d,a);else m.delete(d);
+}
+function espGuardarPend(){try{localStorage.setItem(ESP_KEYS.pend,JSON.stringify(ESP.cola.slice(0,ESP_MAX_PEND)))}catch(_){}}
+
+// ── 3A: lo que esta app guarda en Firebase queda también en la carpeta ──
+function espRenglon(id,op,c=ESP_COL){const E=ESP;return {v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u:App.currentUser?.nombre||'',o:'app',c,id,op}}
+function espEncolar(L){
+  const E=ESP;E.cola.push(L);espEnv(L,true);if(L.c===ESP_COL)E.tocados.add(L.id);else E.tocadosO.add(L.c+'/'+L.id);E.cambio=true;espGuardarPend();
+  if(E.fase==='listo'&&!E.ocupado)setTimeout(espCiclo,0); // se escribe ya, sin esperar la vuelta de 5 s
+}
+// Lo llama fbSaveOffer con exactamente lo que manda a Firebase. Anota solo los campos que cambian.
+function espPropio(id,datos){
+  try{
+    if(!espActivo())return null;
+    espProgramar();const E=ESP;if(!E)return null;
+    const raw=JSON.parse(JSON.stringify(datos)),M=E.fase==='listo'?espMeta(id):null,cur=espDoc(M),f={},x=[];
+    // También van los campos iguales que la carpeta tiene sin confirmar: con este guardado Firebase los recibe
+    for(const k of Object.keys(raw))if(!cur||espJ(raw[k])!==espJ(cur[k])||(M&&M.f[k]&&M.f[k].o==='app'))f[k]=raw[k];
+    if(cur)for(const k of Object.keys(cur))if(!(k in raw))x.push(k);
+    if(!Object.keys(f).length&&!x.length)return null;
+    const L=espRenglon(id,'set');L.f=f;if(x.length)L.x=x;
+    espEncolar(L);_espSinConf.set(espLlave(L),{id,t:Date.now()});
+    return L;
+  }catch(err){console.warn('Espejo (guardar):',err);return null}
+}
+// Firebase recibió el cambio: se anota en la carpeta
+function espConfirmado(L){
+  try{_espSinConf.delete(espLlave(L));if(!ESP||ESP.inst!==L.s)return;const K=espRenglon(L.id,'ok',L.c);K.r=L.n;espEncolar(K)}catch(_){}
+}
+// Firebase rechazó el cambio: la carpeta vuelve a lo que Firebase tiene
+function espRechazado(L){
+  try{
+    _espSinConf.delete(espLlave(L));
+    setTimeout(()=>{try{
+      if(!ESP||ESP.inst!==L.s)return;
+      const lado=L.c===ESP_COL?(_espFbServidor?{F:_espFb.get(L.id)}:null):espFbServidorO(L.c+'/'+L.id);
+      if(!lado)return;
+      const F=lado.F;let K;
+      if(!F)K=espRenglon(L.id,'del',L.c);
+      else{const f={},x=[];for(const k of [...Object.keys(L.f||{}),...(L.x||[])])if(k in F)f[k]=F[k];else x.push(k);K=espRenglon(L.id,'set',L.c);K.f=f;if(x.length)K.x=x}
+      K.o='fb';espEncolar(K);
+    }catch(_){}},2000);
+  }catch(_){}
+}
+// La oferta se borró en Firebase desde esta app
+function espPropioBaja(id){
+  try{
+    if(!espActivo())return;
+    espProgramar();const E=ESP;if(!E)return;
+    if(E.fase==='listo'&&!espDocCon(id))return;
+    espEncolar(espRenglon(id,'del'));
+  }catch(err){console.warn('Espejo (borrar):',err)}
+}
+// ── 3D: lo mismo para usuarios, clientes, metas y tasa. Las contraseñas y claves nunca van a la carpeta. ──
+function espPropioO(c,id,datos){
+  try{
+    if(!espActivo())return null;
+    espProgramar();const E=ESP;if(!E)return null;
+    const key=c+'/'+id,raw=respSinSecretos(JSON.parse(JSON.stringify(respPlano(datos)))),M=E.fase==='listo'?espMetaO(key):null,cur=espDoc(M),f={},x=[];
+    for(const k of Object.keys(raw))if(!cur||espJ(raw[k])!==espJ(cur[k])||(M&&M.f[k]&&M.f[k].o==='app'))f[k]=raw[k];
+    if(cur)for(const k of Object.keys(cur))if(!(k in raw))x.push(k);
+    if(!Object.keys(f).length&&!x.length)return null;
+    const L=espRenglon(id,'set',c);L.f=f;if(x.length)L.x=x;
+    espEncolar(L);_espSinConf.set(espLlave(L),{id:key,t:Date.now()});
+    return L;
+  }catch(err){console.warn('Espejo (guardar):',err);return null}
+}
+function espPropioBajaO(c,id){
+  try{
+    if(!espActivo())return;
+    espProgramar();const E=ESP;if(!E)return;
+    if(E.fase==='listo'&&!espDoc(espMetaO(c+'/'+id)))return;
+    espEncolar(espRenglon(id,'del',c));
+  }catch(err){console.warn('Espejo (borrar):',err)}
+}
+
+// ── 3B: lo que la carpeta tiene más nuevo que Firebase se pone en la lista de ofertas ──
+// No escribe en Firebase ni redibuja: devuelve true si cambió algo (quien la llama decide cuándo redibujar).
+function espSuperponer(){
+  const E=ESP;
+  if(!E||E.fase!=='listo'||!espActivo())return false;
+  try{
+    if(_espFbServidor){if(E.base){E.base=null;E.todo=true}}
+    else if(!E.base){
+      // Sin Firebase en esta sesión: se compara con lo último que este PC guardó de Firebase
+      E.base=new Map(App.offers.map(o=>[String(o.id),o]));E.baseT=Number(localStorage.getItem(ESP_KEYS.cachet))||0;
+      const enCarpeta=[...E.est.values()].filter(d=>espDoc(d)).length;
+      if(E.base.size<enCarpeta*0.5)E.baseT=0; // copia local incompleta: no sirve para dar ofertas por borradas
+      E.todo=true;
+    }
+    const completo=E.todo||!_espFbServidor;
+    const ids=completo?new Set([...(_espFbServidor?_espFb.keys():E.base.keys()),...E.est.keys(),...E.envId.keys()]):new Set([...E.sup,...E.tocados]);
+    E.tocados.clear();E.todo=false;
+    const pos=new Map();App.offers.forEach((o,i)=>pos.set(String(o.id),i));
+    const poner=new Map(),quitar=new Set(),agregar=[],sup=new Set();
+    for(const id of ids){
+      const r=espResolver(id);
+      if(_espFbServidor&&!r.carpeta&&!E.sup.has(id))continue; // coincide con Firebase y no estaba puesta desde la carpeta
+      const fbVista=_espFbServidor?espNormal(_espFb.get(id)):(E.base.get(id)||null);
+      let quiero=fbVista;
+      if(r.carpeta){const v=espNormal(r.raw);if(espJ(v)!==espJ(fbVista)){quiero=v;sup.add(id)}}
+      const llave=String((quiero||fbVista||{id}).id),i=pos.get(llave),cur=i!=null?App.offers[i]:null;
+      if(quiero){if(!cur)agregar.push(quiero);else if(espJ(espNormal(cur))!==espJ(quiero))poner.set(i,quiero)}
+      else if(cur)quitar.add(i);
+    }
+    // Freno de seguridad: nunca se cambian de golpe muchas ofertas en pantalla
+    const graves=poner.size+quitar.size;
+    if(graves>20&&graves>App.offers.length*0.2){E.st.freno=`Se frenó: la carpeta cambiaría ${graves} ofertas de golpe en pantalla`;return false}
+    E.st.freno='';E.sup=sup;
+    if(!poner.size&&!quitar.size&&!agregar.length)return false;
+    let lista=App.offers.map((o,i)=>poner.has(i)?poner.get(i):o);
+    if(quitar.size)lista=lista.filter((o,i)=>!quitar.has(i));
+    App.offers=agregar.length?[...agregar,...lista]:lista;
+    return true;
+  }catch(err){console.warn('Espejo (pantalla):',err);return false}
+}
+
+// ── 3D: usuarios, clientes, metas y tasa (llave "colección/id") ──
+function espPartes(key){const i=key.indexOf('/');return {c:key.slice(0,i),id:key.slice(i+1)}}
+function espFuente(key){return key.startsWith('config/')?key:key.slice(0,key.indexOf('/'))}
+function espMetaO(key){
+  const d=ESP.otras.get(key),pend=ESP.envIdO.get(key);
+  if(!pend||!pend.length)return d||null;
+  const c={f:d?{...d.f}:{},d:d?d.d:0,dk:d?d.dk:''};
+  pend.forEach(L=>espAplicarDoc(c,L,espFirma(L)));
+  return c;
+}
+function espObsO(key){let o=_espFbTO.get(key);if(!o){o={};_espFbTO.set(key,o)}return o}
+function espFbServidorO(key){const S=_espOSt.get(espFuente(key));return S&&S.servidor?{F:_espFbO.get(key)}:null}
+// Lo que tiene la app en este momento (sin contraseñas), para cuando Firebase no ha respondido en esta sesión
+function espAppLeer(key){
+  try{
+    const {c,id}=espPartes(key);let v;
+    if(c==='usuarios')v=(App.users||[]).find(u=>String(u.id)===id);
+    else if(c==='clientes')v=(App.clients||[]).find(x=>String(x.id||x.nombre)===id);
+    else if(id==='metas')v=App.metas;else if(id==='tasa')v=App.tasa;
+    return v?respSinSecretos(JSON.parse(JSON.stringify(v))):undefined;
+  }catch(_){return undefined}
+}
+// Lo que este PC sabe de Firebase. Sin Firebase en esta sesión: lo que la app tenía guardado (y gana la carpeta,
+// que trae lo que el puente copió de Firebase más lo que guardaron las apps)
+function espFbLadoO(key){
+  const S=_espOSt.get(espFuente(key));
+  if(S&&S.servidor)return {F:_espFbO.get(key),obs:_espFbTO.get(key)||null,T0:S.T0||0,servidor:true};
+  if(!ESP.baseO.has(key))ESP.baseO.set(key,espAppLeer(key));
+  return {F:ESP.baseO.get(key),obs:null,T0:0,servidor:false};
+}
+// Pone en la app lo que se debe mostrar. Usuarios: solo la hora de entrada y salida (nunca permisos ni contraseñas,
+// y nunca se agrega un usuario desde la carpeta). Nunca borra nada. Devuelve true si cambió algo.
+function espAplicarApp(key,raw){
+  const {c,id}=espPartes(key);
+  if(!raw||typeof raw!=='object')return false;
+  if(c==='usuarios'){
+    const u=(App.users||[]).find(x=>String(x.id)===id);if(!u)return false;
+    let cambio=false;
+    for(const k of ['lastLogin','lastLogout'])if(k in raw&&espJ(raw[k])!==espJ(u[k])){u[k]=raw[k];cambio=true}
+    return cambio;
+  }
+  if(c==='clientes'){
+    if(!raw.nombre)return false;
+    const lista=App.clients||[],j=lista.findIndex(x=>String(x.id||x.nombre)===id),nuevo={...raw};
+    if(j<0){App.clients=[...lista,nuevo];if(ESP)ESP.agregadosO.add(key);return true}
+    if(espJ(respSinSecretos(lista[j]))===espJ(nuevo))return false;
+    App.clients=lista.map((x,n)=>n===j?nuevo:x);return true;
+  }
+  if(id==='metas'){
+    const m={anual:Number(raw.anual)||0,meses:raw.meses||{}};
+    if(espJ(m)===espJ({anual:Number(App.metas&&App.metas.anual)||0,meses:(App.metas&&App.metas.meses)||{}}))return false;
+    App.metas=m;return true;
+  }
+  if(id==='tasa'){if(espJ(raw)===espJ(App.tasa))return false;App.tasa={...raw};return true}
+  return false;
+}
+// Quita de la lista un cliente que solo se estaba mostrando por la carpeta
+function espQuitarAgregado(key){
+  if(!ESP||!ESP.agregadosO.has(key))return false;
+  ESP.agregadosO.delete(key);
+  const {c,id}=espPartes(key);if(c!=='clientes')return false;
+  App.clients=(App.clients||[]).filter(x=>String(x.id||x.nombre)!==id);return true;
+}
+// Como espSuperponer, para lo demás: no escribe en Firebase ni redibuja (devuelve true si cambió algo)
+function espSuperponerO(){
+  const E=ESP;
+  if(!E||E.fase!=='listo'||!espActivo())return false;
+  try{
+    // Si la app volvió a leer de Firebase (por ejemplo, al sincronizar), se revisa todo otra vez
+    if(E.refsO&&[App.users,App.clients,App.metas,App.tasa].some((r,i)=>r!==E.refsO[i]))E.todoO=true;
+    const keys=E.todoO?new Set([...E.otras.keys(),...E.envIdO.keys(),...E.supO]):new Set(E.tocadosO);
+    E.tocadosO.clear();E.todoO=false;
+    const poner=[],volver=[];
+    for(const key of keys){
+      if(!E.otras.has(key)&&!E.envIdO.has(key)&&!E.supO.has(key))continue;
+      const lado=espFbLadoO(key),r=espResolverCon(lado,espMetaO(key));
+      if(r.carpeta&&r.raw)poner.push([key,r.raw]);
+      else if(E.supO.has(key))volver.push([key,lado.F]); // ya no hace falta lo de la carpeta: vuelve lo de Firebase
+    }
+    // Freno de seguridad: nunca se cambian de golpe muchos datos en pantalla
+    const total=(App.users||[]).length+(App.clients||[]).length+2;
+    if(poner.length>20&&poner.length>total*0.2){E.st.frenoO=`Se frenó: la carpeta cambiaría ${poner.length} usuarios o clientes de golpe en pantalla`;return false}
+    E.st.frenoO='';
+    let cambio=false;
+    for(const [key,raw] of poner){if(espAplicarApp(key,raw))cambio=true;E.supO.add(key)}
+    for(const [key,F] of volver){
+      E.supO.delete(key);
+      if(F){if(espAplicarApp(key,F))cambio=true;E.agregadosO.delete(key)}
+      else if(espQuitarAgregado(key))cambio=true;
+    }
+    E.refsO=[App.users,App.clients,App.metas,App.tasa];
+    return cambio;
+  }catch(err){console.warn('Espejo (pantalla, otros datos):',err);return false}
+}
+
+// Aviso de la escucha en vivo de Firebase (lo llama fbStartLive). Anota lo que llegó y cuándo; no escribe nada.
+function espAviso(snap){
+  try{
+    if(!espApi())return;
+    const servidor=!snap.metadata.fromCache,ahora=Math.round(espAhora()),inicial=_espFbInicial;
+    if(servidor&&_espFbT0==null)_espFbT0=ahora;
+    snap.docChanges().forEach(ch=>{
+      const id=ch.doc.id,antes=_espFb.get(id);
+      if(ch.type==='removed'){_espFb.delete(id);if(!inicial||antes)espObs(id)._d=ahora}
+      else{
+        const nuevo=respPlano(ch.doc.data());_espFb.set(id,nuevo);
+        if(!inicial||antes){const o=espObs(id);delete o._d;
+          for(const k of new Set([...Object.keys(nuevo),...Object.keys(antes||{})]))if(!antes||espJ(nuevo[k])!==espJ(antes[k]))o[k]=ahora}
+      }
+      _espFbCambiados.add(id);_espFbVisto.set(id,Date.now());if(ESP)ESP.tocados.add(id);
+    });
+    if(servidor){_espFbServidor=true;_espFbInicial=false;try{localStorage.setItem(ESP_KEYS.cachet,String(ahora))}catch(_){}}
+    if(ESP)ESP.cambio=true;
+    espProgramar();
+    espSuperponer(); // Firebase acaba de rehacer la lista: se vuelve a poner lo que la carpeta tiene más nuevo
+  }catch(e){console.error('espAviso',e)}
+}
+// 3D: aviso de las escuchas de usuarios, clientes, metas y tasa. Anota lo que llegó y cuándo (sin contraseñas).
+// No cambia lo que la app ya tiene, salvo lo que la carpeta tenga más nuevo que Firebase.
+function espAvisoO(S,c,cambios,servidor){
+  try{
+    const ahora=Math.round(espAhora()),inicial=S.inicial;
+    if(servidor&&S.T0==null)S.T0=ahora;
+    for(const ch of cambios){
+      const key=c+'/'+ch.id,antes=_espFbO.get(key);
+      if(ch.tipo==='removed'){
+        if(!antes&&inicial)continue;
+        _espFbO.delete(key);if(!inicial||antes)espObsO(key)._d=ahora;
+      }else{
+        const nuevo=respSinSecretos(respPlano(ch.datos||{}));_espFbO.set(key,nuevo);
+        if(!inicial||antes){const o=espObsO(key);delete o._d;
+          for(const k of new Set([...Object.keys(nuevo),...Object.keys(antes||{})]))if(!antes||espJ(nuevo[k])!==espJ(antes[k]))o[k]=ahora}
+      }
+      _espFbCambiadosO.add(key);_espFbVistoO.set(key,Date.now());if(ESP)ESP.tocadosO.add(key);
+    }
+    if(servidor){S.servidor=true;S.inicial=false}
+    if(ESP){ESP.cambio=true;if(espSuperponerO())_liveRender()}
+  }catch(e){console.error('espAvisoO',e)}
+}
+// Escuchas en vivo (solo lectura) de usuarios, clientes, metas y tasa, mientras el espejo esté prendido en este PC
+function espEscucharO(){
+  if(_espOUnsub.length||!espApi())return;
+  try{
+    if(!db)fbInit();if(!db)return;
+    // includeMetadataChanges: si la app ya había leído estos datos (al sincronizar), el primer aviso sale de la copia
+    // de este PC; así llega también el aviso de "ya es lo del servidor" aunque nada haya cambiado
+    const oir=(fu,c,q,esDoc)=>{
+      const S={servidor:false,T0:null,inicial:true};_espOSt.set(fu,S);
+      _espOUnsub.push(q.onSnapshot({includeMetadataChanges:true},snap=>{
+        try{
+          const cambios=esDoc?[{id:snap.id,tipo:snap.exists?'cambio':'removed',datos:snap.exists?snap.data():null}]
+            :snap.docChanges().map(ch=>({id:ch.doc.id,tipo:ch.type,datos:ch.type==='removed'?null:ch.doc.data()}));
+          espAvisoO(S,c,cambios,!snap.metadata.fromCache);
+        }catch(e){console.warn('Espejo (aviso '+fu+'):',e)}
+      },err=>console.warn('Espejo (escucha '+fu+'):',err)));
+    };
+    oir('usuarios','usuarios',db.collection('usuarios'),false);
+    oir('clientes','clientes',db.collection('clientes'),false);
+    ESP_CONFIG.forEach(id=>oir('config/'+id,'config',db.collection('config').doc(id),true));
+  }catch(e){console.warn('Espejo (escuchar):',e)}
+}
+function espCallarO(){
+  _espOUnsub.forEach(f=>{try{f()}catch(_){}});_espOUnsub=[];
+  _espFbO.clear();_espFbTO.clear();_espFbCambiadosO.clear();_espFbVistoO.clear();_espOSt.clear();_espFbTodoO=true;
+}
+function espProgramar(){
+  if(!espActivo())return;
+  if(!ESP)ESP=espNuevo();
+  if(!ESP.t){ESP.t=setInterval(espCiclo,ESP_CICLO);setTimeout(espCiclo,3000)}
+  espEscucharO();
+}
+function espParar(){
+  if(!ESP)return;
+  const E=ESP;clearInterval(E.t);
+  if(E.puente&&espApi())espApi().puente('soltar',{instancia:E.inst}).catch(()=>{});
+  // Lo que se estaba mostrando desde la carpeta vuelve a ser lo de Firebase
+  let redibujar=false;
+  if(E.sup.size){
+    if(_espFbServidor)App.offers=fbSnapToOffers({docs:[..._espFb.values()].map(d=>({data:()=>d}))});
+    else if(E.base)App.offers=[...E.base.values()];
+    redibujar=true;
+  }
+  try{
+    for(const key of E.supO){
+      const lado=espFbServidorO(key),F=lado?lado.F:E.baseO.get(key);
+      if(F){if(espAplicarApp(key,F))redibujar=true}else if(espQuitarAgregado(key))redibujar=true;
+    }
+  }catch(_){}
+  ESP=null;espCallarO();
+  if(redibujar)_liveRender();
+  espPintar(true);
+}
+window.addEventListener('beforeunload',()=>{try{if(ESP&&ESP.puente&&espApi())espApi().puente('soltar',{instancia:ESP.inst})}catch(_){}});
+// En la app de escritorio arranca sola con la sesión (no espera a que Firebase avise)
+if(espApi())setInterval(()=>{try{if(espActivo()&&(!ESP||!ESP.t))espProgramar()}catch(_){}},5000);
+
+function espFalla(r){return (ESP_ERR[r&&r.codigo]||(r&&r.codigo)||'Error')+(r&&r.detalle&&r.codigo!=='OCUPADO'?' · '+r.detalle:'')}
+async function espCiclo(){
+  if(!espActivo()){espParar();return}
+  if(!ESP||ESP.ocupado)return;
+  const E=ESP;E.ocupado=true;
+  try{
+    if(E.fase!=='listo'){
+      if(Date.now()-E.ultArranque<30000&&E.fase!=='inicio')return; // sin acceso: reintenta cada 30 s
+      await espArrancar();if(ESP!==E||E.fase!=='listo')return;
+    }
+    if(Date.now()-E.ultReloj>10*60e3)await espReloj();
+    await espLeerCambios();
+    if(Date.now()-E.ultTodo>ESP_TODO_CADA){E.todo=true;E.todoO=true;E.ultTodo=Date.now()}
+    if(ESP===E){const a=espSuperponer(),b=espSuperponerO();if(a||b)_liveRender()} // redibuja solo si nadie está escribiendo
+    await espTurno();
+    if(E.puente&&_espFbServidor&&_espFb.size){espCopiar();}
+    if(E.puente)espCopiarO();
+    if(E.puente&&!E.subiendo)espSubir(false); // 3C: corre aparte, sin frenar la vuelta de 5 s
+    if(E.cola.length)await espEscribir();
+    if(E.cambio||Date.now()-E.ultComparar>30000){espComparar();espCompararO()}
+    if(E.puente)await espFotoSemanal();
+    E.error='';
+  }catch(err){const m=String((err&&err.message)||err);if(m!==E.error)console.warn('Espejo:',m);E.error=m} // se avisa una vez, no cada 5 s
+  finally{E.ocupado=false;espPintar()}
+}
+async function espReloj(){
+  const r=await espApi().reloj();
+  if(r&&r.ok){const o=r.servidor-r.local;ESP.offset=Math.abs(o)<864e5?o:0;ESP.ultReloj=Date.now()}
+}
+async function espArrancar(){
+  const E=ESP,G=espApi();E.ultArranque=Date.now();
+  const st=await G.estado();
+  if(!st||!st.ok){if(st&&st.codigo==='OCUPADO')return;E.fase='sin-carpeta';E.error=espFalla(st);return}
+  E.pc=st.pc;E.carpeta=st.carpeta;E.prueba=!!st.prueba;E.w=String(st.archivoPropio||'').replace(/^cambios-/,'').replace(/-\d{4}-\d{2}\.jsonl$/,'');
+  E.cola.forEach(L=>{if(!L.w)L.w=E.w}); // cambios guardados antes de saber el nombre de este PC
+  await espReloj();
+  E.fase='leyendo';espPintar();
+  const f=await G.leerFoto();
+  if(!f||!f.ok){E.fase='sin-carpeta';E.error=espFalla(f);return}
+  if(f.existe){
+    // Si la foto estuviera dañada se arranca sin ella: se leen todos los cambios y el puente completa lo que falte
+    try{espCargarFoto(JSON.parse(f.texto),f.mtime)}catch(_){E.st.fallo='La foto de la carpeta está dañada; se trabaja con los archivos de cambios';E.fotoMtime=f.mtime}
+  }
+  // Lo que quedó sin escribir la última vez (por ejemplo, si se cayó la red)
+  try{const p=JSON.parse(localStorage.getItem(ESP_KEYS.pend)||'[]');if(Array.isArray(p))p.filter(espValida).forEach(L=>{if(!E.env.has(espLlave(L))){E.cola.push(L);espEnv(L,true)}})}catch(_){}
+  E.fase='listo';E.cambio=true;E.todo=true;E.todoO=true;_espFbTodo=true;_espFbTodoO=true;
+}
+function espCargarFoto(o,mtime){
+  const E=ESP,doc=d=>({f:(d&&d.f)||{},d:(d&&d.d)||0,dk:(d&&d.dk)||''});
+  E.est=new Map(Object.entries(o.docs||{}).map(([id,d])=>[id,doc(d)]));
+  E.otras=new Map(Object.entries(o.otras||{}).filter(([k])=>k.includes('/')&&ESP_OTRAS.includes(espPartes(k).c)).map(([k,d])=>[k,doc(d)]));
+  E.pos={...(o.pos||{})};E.foto={id:o.id,creada:o.creada,por:o.por,hasta:o.hasta};E.fotoMtime=mtime||0;E.cambio=true;E.todo=true;E.todoO=true;
+}
+async function espLeerCambios(){
+  const E=ESP,G=espApi();
+  for(let vuelta=0;vuelta<30;vuelta++){
+    const r=await G.leer(E.pos);
+    if(!r||!r.ok){if(r&&r.codigo==='OCUPADO')return;throw new Error(espFalla(r))}
+    E.archivos=r.lista||[];E.st.ultLectura=Date.now();
+    // Otro PC armó una foto nueva: se carga y se sigue leyendo desde donde ella quedó
+    if(r.foto&&r.foto.existe&&r.foto.mtime!==E.fotoMtime){
+      const f=await G.leerFoto();
+      if(f&&f.ok&&f.existe){espCargarFoto(JSON.parse(f.texto),f.mtime);continue}
+      return;
+    }
+    for(const [nom,a] of Object.entries(r.archivos||{})){
+      if(a.texto){
+        for(const reng of a.texto.split('\n')){
+          if(!reng)continue;
+          let L;try{L=JSON.parse(reng)}catch(_){E.st.malas++;continue}
+          if(!espValida(L)){E.st.malas++;continue}
+          if(L.c===ESP_COL){espAplicar(E.est,L);E.tocados.add(L.id)}
+          else{const key=L.c+'/'+L.id;let d=E.otras.get(key);if(!d){d={f:{},d:0,dk:''};E.otras.set(key,d)}espAplicarDoc(d,L,espFirma(L));E.tocadosO.add(key)}
+          E.st.leidas++;E.cambio=true;
+          if(L.t>E.st.ultLinea)E.st.ultLinea=L.t;
+          if(E.env.has(espLlave(L)))espEnv(L,false); // ya quedó en la carpeta y se volvió a leer
+          else if(L.s!==E.inst)E.st.retraso=Math.max(0,espAhora()-L.t);
+        }
+      }
+      E.pos[nom]=a.hasta;
+    }
+    if(!r.mas)return;
+  }
+}
+// Turno de puente (solo administradores): si nadie lo tiene (o el que lo tenía dejó de dar señales), lo toma este PC
+async function espTurno(){
+  const E=ESP,G=espApi(),ahora=Date.now();
+  if(!espEsAdmin()){if(E.puente){E.puente=false;await G.puente('soltar',{instancia:E.inst}).catch(()=>{})}return}
+  if(E.puente){
+    if(ahora-E.ultLatido<ESP_LATIDO)return;
+    const r=await G.puente('latido',{instancia:E.inst});
+    if(r&&r.ok){E.ultLatido=ahora;if(!r.mio){E.puente=false;E.puenteInfo=r.puente||null}}
+  }else if(ahora-E.ultTomar>=ESP_TOMAR){
+    E.ultTomar=ahora;
+    const r=await G.puente('tomar',{instancia:E.inst,usuario:App.currentUser?.nombre||''});
+    if(r&&r.ok){E.puente=!!r.mio;E.puenteInfo=r.puente||null;if(r.mio){E.ultLatido=ahora;_espFbTodo=true;_espFbTodoO=true}}
+  }
+}
+// Puente: copia a la carpeta lo que Firebase tiene más nuevo, campo por campo. Lo que llegó por la carpeta
+// (o que Firebase todavía no tiene) no se toca. Espera unos segundos a que llegue el renglón de la app que lo cambió.
+function espCopiar(){
+  const E=ESP,ahora=Date.now(),T0=_espFbT0||0;
+  const ids=_espFbTodo?new Set([..._espFb.keys(),...E.est.keys()]):new Set(_espFbCambiados);
+  const nuevas=[],listos=[];let borrar=0;
+  for(const id of ids){
+    if(!_espFbTodo&&ahora-(_espFbVisto.get(id)||0)<ESP_GRACIA)continue;
+    listos.push(id);
+    const F=_espFb.get(id),M=espMeta(id),D=espDoc(M),obs=_espFbT.get(id)||null;
+    if(!F){
+      if(!D)continue;
+      const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+      if(!(tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))){nuevas.push({id,op:'del'});borrar++}
+      continue;
+    }
+    if(!D){
+      if(M&&M.d){if(F._deleted===true)continue;const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))continue} // la carpeta la borró después
+      nuevas.push({id,op:'set',f:{...F},x:[]});continue;
+    }
+    const f={},x=[];
+    for(const k of new Set([...Object.keys(F),...Object.keys(M.f)])){
+      const a=M.f[k],vivo=espVivo(M,a),cv=vivo&&!a.x?a.v:undefined;
+      if(espJ(F[k])===espJ(cv))continue;
+      if(vivo&&espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+      if(k in F)f[k]=F[k];else x.push(k);
+    }
+    if(Object.keys(f).length||x.length)nuevas.push({id,op:'set',f,x});
+  }
+  // Freno de seguridad: nunca se copian borrados masivos (por ejemplo, si Firebase llegara vacío o incompleto)
+  const total=[...E.est.values()].filter(d=>espDoc(d)).length;
+  if(borrar>20&&borrar>total*0.2){E.st.fallo=`Se frenó la copia: Firebase mostraría ${borrar} ofertas borradas de golpe`;return}
+  listos.forEach(id=>_espFbCambiados.delete(id));_espFbTodo=false;
+  const u=App.currentUser?.nombre||'';
+  for(const n of nuevas){
+    const L={v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u,o:'fb',c:ESP_COL,id:n.id,op:n.op};
+    if(n.op==='set'){L.f=n.f;if(n.x.length)L.x=n.x}
+    E.cola.push(L);espEnv(L,true);E.tocados.add(n.id);
+  }
+  if(nuevas.length){E.cambio=true;espGuardarPend()}
+}
+// Puente (3D): lo mismo para usuarios (sin contraseñas), clientes, metas y tasa
+function espCopiarO(){
+  const E=ESP,ahora=Date.now();
+  const listas=[..._espOSt.values()].every(S=>S.servidor)&&_espOSt.size===2+ESP_CONFIG.length;
+  const ids=_espFbTodoO?new Set([..._espFbO.keys(),...E.otras.keys()]):new Set(_espFbCambiadosO);
+  const nuevas=[],listos=[],borrar={};
+  for(const key of ids){
+    const S=_espOSt.get(espFuente(key));if(!S||!S.servidor)continue; // esa escucha todavía no ha respondido
+    if(!_espFbTodoO&&ahora-(_espFbVistoO.get(key)||0)<ESP_GRACIA)continue;
+    listos.push(key);
+    const T0=S.T0||0,F=_espFbO.get(key),M=espMetaO(key),D=espDoc(M),obs=_espFbTO.get(key)||null;
+    if(!F){
+      if(!D)continue;
+      const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+      if(!(tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))){nuevas.push({key,op:'del'});const c=espPartes(key).c;borrar[c]=(borrar[c]||0)+1}
+      continue;
+    }
+    if(!D){
+      if(M&&M.d){const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))continue} // la carpeta lo borró después
+      nuevas.push({key,op:'set',f:{...F},x:[]});continue;
+    }
+    const f={},x=[];
+    for(const k of new Set([...Object.keys(F),...Object.keys(M.f)])){
+      const a=M.f[k],vivo=espVivo(M,a),cv=vivo&&!a.x?a.v:undefined;
+      if(espJ(F[k])===espJ(cv))continue;
+      if(vivo&&espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+      if(k in F)f[k]=F[k];else x.push(k);
+    }
+    if(Object.keys(f).length||x.length)nuevas.push({key,op:'set',f,x});
+  }
+  // Freno de seguridad: nunca se copian borrados masivos
+  for(const [c,n] of Object.entries(borrar)){
+    const total=[...E.otras.entries()].filter(([k,d])=>k.startsWith(c+'/')&&espDoc(d)).length;
+    if(n>20&&n>total*0.2){E.st.fallo=`Se frenó la copia: Firebase mostraría ${n} ${c} borrados de golpe`;return}
+  }
+  listos.forEach(k=>_espFbCambiadosO.delete(k));if(listas)_espFbTodoO=false;
+  const u=App.currentUser?.nombre||'';
+  for(const n of nuevas){
+    const {c,id}=espPartes(n.key);
+    const L={v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u,o:'fb',c,id,op:n.op};
+    if(n.op==='set'){L.f=n.f;if(n.x.length)L.x=n.x}
+    E.cola.push(L);espEnv(L,true);E.tocadosO.add(n.key);
+  }
+  if(nuevas.length){E.cambio=true;espGuardarPend()}
+}
+// Puente: un cambio de una app que Firebase ya tiene igual, campo por campo, pero que quedó sin anotar como recibido
+// (por ejemplo, porque la app se cerró justo después de guardar), se anota como recibido. Antes espera 2 minutos
+// a que lo anote la propia app. No lo hace mientras este PC tenga cambios propios que Firebase no ha confirmado.
+function espConfirmarIguales(){
+  const E=ESP,ahora=espAhora();let n=0;
+  if(_espSinConf.size)return;
+  const revisar=(col,mapa,fbDe)=>{
+    for(const [key,d] of mapa){
+      if(n>=200)return;
+      const F=fbDe(key);if(!F)continue;
+      const g=new Map();
+      for(const k of Object.keys(d.f)){
+        const a=d.f[k];if(a.o!=='app'||!espVivo(d,a))continue;
+        const x=g.get(a.k)||{t:a.t,igual:true};if(espJ(a.x?undefined:a.v)!==espJ(F[k]))x.igual=false;g.set(a.k,x);
+      }
+      for(const [fk,x] of g){
+        if(!x.igual||ahora-x.t<ESP_SUBIR_ESPERA||E.confirmadas.has(fk))continue;
+        const p=fk.split('|'),r=Number(p.pop()),rs=p.pop(),rw=p.join('|');
+        const {c,id}=col?{c:col,id:key}:espPartes(key);
+        const K=espRenglon(id,'ok',c);K.r=r;K.rw=rw;K.rs=rs;espEncolar(K);E.confirmadas.add(fk);n++;
+      }
+    }
+  };
+  if(_espFbServidor)revisar(ESP_COL,E.est,id=>_espFb.get(id));
+  revisar(null,E.otras,key=>{const l=espFbServidorO(key);return l?l.F:undefined});
+}
+
+// ── 3C: el puente sube a Firebase lo que le falte ──
+// Solo ofertas. Solo cambios de apps que Firebase nunca confirmó, con más de 2 minutos (antes, la app que los hizo
+// puede estar mandándolos todavía) y menos de 3 días. Solo los campos que faltan, revisando justo antes de escribir
+// que nadie los haya cambiado en Firebase. Nunca borra ofertas. Si son más de 20 a la vez, se frena y espera el botón.
+function espPorSubir(id,ahora){
+  const E=ESP,M=espMeta(id);if(!M||!espSinConfirmar(M))return null; // solo sube cambios de apps que Firebase nunca confirmó
+  const D=espDoc(M);if(!D)return null; // borrada en la carpeta: el puente nunca borra en Firebase
+  const lado=espFbLado(id),r=espResolverCon(lado,M);if(!r.carpeta||!r.raw)return null;
+  const {F,obs,T0}=lado,f={},x=[],esperado={};let espera=false,viejo=false,hay=false,todoApp=true;
+  for(const k of Object.keys(M.f)){
+    const a=M.f[k];if(!espVivo(M,a))continue;
+    if(a.o!=='app'){todoApp=false;continue}
+    if(k==='id'||k==='_deleted'||k.includes('.'))continue;
+    if(F&&espJ(a.x?undefined:a.v)===espJ(F[k]))continue;
+    if(F&&!espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+    const p=a.k.split('|');if(_espSinConf.has(p[p.length-2]+'.'+Number(p[p.length-1])))continue; // de este PC: Firebase ya lo tiene en camino
+    if(ahora-a.t<ESP_SUBIR_ESPERA){espera=true;continue}
+    if(ahora-a.t>ESP_SUBIR_VIEJO){viejo=true;continue}
+    hay=true;if(a.x)x.push(k);else f[k]=a.v;if(F)esperado[k]=F[k];
+  }
+  if(!F){
+    // Oferta que Firebase no tiene: se crea solo si nació en una app sin internet (nada de ella llegó nunca a Firebase),
+    // está completa, nada espera ni es viejo, y Firebase no la borró en esta sesión
+    if(!hay&&!espera&&!viejo)return null;
+    if(espera||viejo||!todoApp||(obs&&obs._d!=null))return {id,espera,viejo,incompleta:!espera&&!viejo};
+    if(D.id==null||String(D.id)!==id||!D.estado||!('numero' in D)||!('responsable' in D))return {id,incompleta:true};
+    const datos={...D};delete datos._deleted;
+    return {id,crear:true,f:datos,x:[],esperado:{}};
+  }
+  if(!hay)return (espera||viejo)?{id,espera,viejo}:null;
+  return {id,f,x,esperado,espera,viejo};
+}
+async function espSubir(manual){
+  const E=ESP;
+  if(!E||!E.puente||!_espFbServidor||E.subiendo)return;
+  if(!manual&&!E.subirPermiso&&Date.now()-E.ultSubir<ESP_SUBIR_CADA)return;
+  E.subiendo=true;E.ultSubir=Date.now();
+  try{
+    if(!db)fbInit();
+    espConfirmarIguales();
+    const ahora=espAhora(),lista=[];let espera=0,viejas=0;
+    for(const id of new Set([...E.est.keys(),...E.envId.keys()])){
+      const p=espPorSubir(id,ahora);if(!p)continue;
+      if(p.espera)espera++;if(p.viejo||p.incompleta)viejas++;
+      if(p.f)lista.push(p);
+    }
+    E.porSubir=lista.length;E.subirEspera=espera;E.subirViejas=viejas;
+    if(!lista.length){E.subirPermiso=false;E.st.subirFreno='';return}
+    if(lista.length>ESP_SUBIR_MAX&&!E.subirPermiso){
+      E.st.subirFreno=`${lista.length} ofertas tienen cambios que Firebase no tiene. Son muchas para subirlas solas: revisa la lista y pulsa «Subir a Firebase».`;return}
+    E.st.subirFreno='';
+    for(const p of lista.slice(0,ESP_SUBIR_MAX)){
+      if(ESP!==E||!E.puente)return;
+      const r=await espSubirUna(E,p);
+      if(r==='ok'){E.st.subidas++;E.st.ultSubida=Date.now();E.st.subirError='';E.tocados.add(p.id)}
+      else if(r==='error')break; // Firebase no responde: se reintenta en la próxima vuelta
+      else console.info('Espejo: no se subió',p.id,'·',r);
+    }
+  }catch(err){E.st.subirError='No se pudo subir a Firebase: '+String((err&&err.message)||err)}
+  finally{E.subiendo=false;E.cambio=true}
+}
+// Una oferta: lee lo que tiene Firebase en ese momento (del servidor, no de la copia de este PC), revisa que lo que va
+// a cambiar siga como este PC lo vio y solo entonces escribe esos campos (update: nada más esos campos, y solo si la
+// oferta sigue existiendo). No se usan transacciones porque este proyecto de Firebase las rechaza ("Quota exceeded").
+async function espSubirUna(E,p){
+  const ref=db.collection(FB_COLLECTION).doc(p.id);let reloj=null;
+  try{
+    const tarea=(async()=>{
+      const s=await ref.get({source:'server'});
+      if(p.crear){if(s.exists)return 'ya existe en Firebase';await ref.set(p.f);return 'ok'}
+      if(!s.exists)return 'ya no existe en Firebase';
+      const cur=respPlano(s.data());
+      for(const k of Object.keys(p.esperado))if(espJ(cur[k])!==espJ(p.esperado[k]))return 'alguien la cambió en Firebase';
+      const datos={...p.f};p.x.forEach(k=>{datos[k]=firebase.firestore.FieldValue.delete()});
+      await ref.update(datos);return 'ok';
+    })();
+    return await Promise.race([tarea,new Promise((_,no)=>{reloj=setTimeout(()=>no(new Error('Firebase no respondió a tiempo')),ESP_SUBIR_TIEMPO)})]);
+  }catch(err){E.st.subirError='No se pudo subir a Firebase: '+String((err&&err.message)||err);return 'error'}
+  finally{if(reloj)clearTimeout(reloj)}
+}
+async function espEscribir(){
+  const E=ESP,G=espApi();
+  E.cola.forEach(L=>{if(!L.w)L.w=E.w});
+  while(E.cola.length){
+    const lote=[];let bytes=0;
+    for(const L of E.cola){const s=JSON.stringify(L);if(lote.length&&bytes+s.length>ESP_LOTE_BYTES)break;lote.push(s);bytes+=s.length+1}
+    const r=await G.agregar(lote.join('\n')+'\n');
+    if(!r||!r.ok){if(!(r&&r.codigo==='OCUPADO'))E.st.fallo=espFalla(r);espGuardarPend();return}
+    E.cola.splice(0,lote.length);E.st.escritas+=lote.length;E.st.fallo='';
+  }
+  espGuardarPend();
+}
+// Compara la carpeta con Firebase. Una diferencia de menos de 1 minuto (o que este PC ya mandó) está "en camino".
+// lado 'carpeta': Firebase todavía no tiene ese cambio; lado 'firebase': a la carpeta le falta lo de Firebase.
+function espComparar(){
+  const E=ESP;E.cambio=false;E.ultComparar=Date.now();
+  if(!_espFbServidor){E.difN=0;E.adelante=0;E.camino=0;return}
+  const ahora=Date.now(),vistos=new Set();let n=0,adel=0,camino=0;
+  for(const id of new Set([..._espFb.keys(),...E.est.keys()])){
+    const fb=_espFb.get(id),cur=espDoc(E.est.get(id));
+    if(!fb&&!cur)continue;
+    if((!cur&&fb&&fb._deleted===true)||(!fb&&cur&&cur._deleted===true))continue; // borrada en los dos lados
+    const campos=[];
+    if(!fb)campos.push('no está en Firebase');
+    else if(!cur)campos.push('falta en la carpeta');
+    else for(const k of new Set([...Object.keys(fb),...Object.keys(cur)]))if(espJ(fb[k])!==espJ(cur[k]))campos.push(k);
+    if(!campos.length)continue;
+    vistos.add(id);
+    const lado=espResolver(id).carpeta?'carpeta':'firebase';
+    const prev=E.dif.get(id),desde=prev&&prev.lado===lado?prev.desde:ahora;E.dif.set(id,{desde,campos,lado});
+    if(ahora-desde<ESP_EN_CAMINO||E.envId.has(id))camino++;else if(lado==='carpeta')adel++;else n++;
+  }
+  for(const id of [...E.dif.keys()])if(!vistos.has(id))E.dif.delete(id);
+  E.difN=n;E.adelante=adel;E.camino=camino;
+}
+// Lo mismo para usuarios, clientes, metas y tasa (solo lo que ya respondió Firebase en esta sesión)
+function espCompararO(){
+  const E=ESP,ahora=Date.now(),vistos=new Set();let n=0,adel=0,camino=0;
+  for(const key of new Set([..._espFbO.keys(),...E.otras.keys()])){
+    if(!espFbServidorO(key))continue;
+    const fb=_espFbO.get(key),cur=espDoc(E.otras.get(key));
+    if(!fb&&!cur)continue;
+    const campos=[];
+    if(!fb)campos.push('no está en Firebase');
+    else if(!cur)campos.push('falta en la carpeta');
+    else for(const k of new Set([...Object.keys(fb),...Object.keys(cur)]))if(espJ(fb[k])!==espJ(cur[k]))campos.push(k);
+    if(!campos.length)continue;
+    vistos.add(key);
+    const lado=espResolverCon(espFbLadoO(key),espMetaO(key)).carpeta?'carpeta':'firebase';
+    const prev=E.difO.get(key),desde=prev&&prev.lado===lado?prev.desde:ahora;E.difO.set(key,{desde,campos,lado});
+    if(ahora-desde<ESP_EN_CAMINO||E.envIdO.has(key))camino++;else if(lado==='carpeta')adel++;else n++;
+  }
+  for(const key of [...E.difO.keys()])if(!vistos.has(key))E.difO.delete(key);
+  E.difON=n;E.adelO=adel;E.caminoO=camino;
+}
+// Una vez por semana el puente junta todo en una foto nueva y archiva los cambios viejos que ya quedaron en ella
+async function espFotoSemanal(){
+  const E=ESP,G=espApi();
+  if(E.cola.length||E.env.size||E.camino||E.difN||E.caminoO||E.difON||!_espFbServidor)return;
+  const edad=E.foto&&E.foto.creada?Date.now()-new Date(E.foto.creada).getTime():Infinity;
+  if(edad<ESP_FOTO_DIAS*864e5)return;
+  if(!E.est.size)return;
+  const docs={},otras={};E.est.forEach((d,id)=>{docs[id]=d});E.otras.forEach((d,k)=>{otras[k]=d});
+  const foto={v:1,id:E.inst+'-'+Date.now().toString(36),creada:new Date().toISOString(),por:{pc:E.pc,usuario:App.currentUser?.nombre||''},
+    hasta:Math.round(espAhora()),c:ESP_COL,pos:{...E.pos},docs,otras};
+  const r=await G.guardarFoto(JSON.stringify(foto));
+  if(!r||!r.ok){if(!(r&&r.codigo==='OCUPADO'))E.st.fallo='No se pudo guardar la foto: '+espFalla(r);return}
+  E.foto={id:foto.id,creada:foto.creada,por:foto.por,hasta:foto.hasta};E.fotoMtime=r.mtime||0;
+  // Archivar: archivos de meses anteriores que la foto ya incluye completos
+  const mes=new Date().toISOString().slice(0,7);
+  const viejos=E.archivos.filter(a=>{const m=a.nombre.match(/-(\d{4}-\d{2})\.jsonl$/);return m&&m[1]<mes&&E.pos[a.nombre]===a.bytes}).map(a=>a.nombre);
+  if(viejos.length)await G.archivar(viejos);
+}
+// Tarjeta en Ajustes (solo administradores)
+function espPintar(forzar){
+  if(App.view!=='ajustes')return;const w=document.getElementById('espWrap');if(!w)return;
+  const h=espTarjetaHTML();if(!forzar&&ESP&&h===ESP.html)return;if(ESP)ESP.html=h;w.innerHTML=h;
+}
+function espHace(ms){
+  if(!ms)return '—';const s=Math.max(0,Math.round((espAhora()-ms)/1000));
+  if(s<60)return `hace ${s} s`;if(s<3600)return `hace ${Math.round(s/60)} min`;
+  return new Date(ms).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'});
+}
+function espTarjetaHTML(){
+  if(!espDisponible()||!espEsAdmin())return '';
+  const act=localStorage.getItem(ESP_KEYS.activo)!=='0',E=ESP;
+  const fila=(k,v)=>`<div class="asg-k" style="margin-top:10px">${k}</div><div style="font-size:12.5px;color:var(--ink2);line-height:1.5">${v}</div>`;
+  const pl=(n,s,p)=>`${n} ${n===1?s:p}`;
+  let cuerpo;
+  if(!act)cuerpo='<div style="font-size:12.5px;color:var(--ink3)">El espejo está apagado en este PC. Prendido, este PC escribe sus cambios en la carpeta, muestra los de los demás aunque Firebase no responda y, si nadie más lo está haciendo, copia los cambios de Firebase.</div>';
+  else if(!E||E.fase==='inicio'||E.fase==='leyendo')cuerpo='<div style="font-size:12.5px;color:var(--ink2)"><span class="badge b-blue">Conectando…</span> Leyendo la carpeta de la red</div>';
+  else if(E.fase==='sin-carpeta')cuerpo=`<div style="font-size:12.5px"><span class="badge b-red">Sin acceso</span> <span style="color:var(--red)">${e(E.error)}</span></div><div class="asg-hint">Se reintenta cada 30 segundos. Firebase sigue funcionando normal.</div>`;
+  else{
+    const enCarpeta=[...E.est.values()].filter(d=>espDoc(d)).length;
+    const sinConf=[..._espSinConf.values()].filter(x=>Date.now()-x.t>ESP_SIN_CONF).length;
+    const insignias=[];
+    if(!_espFbServidor)insignias.push('<span class="badge b-amber">Sin Firebase: se muestra lo de la carpeta</span>');
+    if(E.difN)insignias.push(`<span class="badge b-red">${pl(E.difN,'diferencia','diferencias')}</span>`);
+    if(E.adelante)insignias.push(`<span class="badge b-amber">${pl(E.adelante,'oferta','ofertas')} con cambios que Firebase no tiene</span>`);
+    if(E.difON)insignias.push(`<span class="badge b-red">${pl(E.difON,'diferencia','diferencias')} en usuarios, clientes, metas o tasa</span>`);
+    if(E.adelO)insignias.push(`<span class="badge b-amber">${pl(E.adelO,'dato','datos')} de usuarios, clientes, metas o tasa que Firebase no tiene</span>`);
+    const camino=E.camino+E.caminoO;
+    if(!insignias.length)insignias.push((camino||E.cola.length)?'<span class="badge b-blue">Poniéndose al día</span>':'<span class="badge b-green">Al día</span>');
+    if(camino)insignias.push(`<span class="badge b-blue">${pl(camino,'cambio','cambios')} en camino</span>`);
+    const pi=E.puenteInfo;
+    const rol=!espEsAdmin()?'Escribe sus cambios y lee los de los demás.':E.puente?'<b>Este PC es el puente</b>: copia a la carpeta los cambios que llegan de Firebase y sube a Firebase los cambios de ofertas que le falten.'
+      :pi?`Solo comparando. El puente es <b>${e(pi.usuario||'')}</b> en ${e(pi.pc||'')}.`:'Solo comparando. <span style="color:var(--red)">Ahora nadie está copiando los cambios de Firebase.</span>';
+    const difs=[...E.dif.entries()].filter(([id,x])=>Date.now()-x.desde>=ESP_EN_CAMINO&&!E.envId.has(id)).slice(0,8)
+      .map(([id,x])=>{const o=_espFb.get(id)||espDoc(E.est.get(id))||{};
+        return `<div>• <b>${e(o.numero||id)}</b> (${e(id)}): ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
+    const difsO=[...E.difO.entries()].filter(([k,x])=>Date.now()-x.desde>=ESP_EN_CAMINO&&!E.envIdO.has(k)).slice(0,8)
+      .map(([k,x])=>{const {c,id}=espPartes(k),o=_espFbO.get(k)||espDoc(E.otras.get(k))||{};
+        const nom=c==='usuarios'?'Usuario '+(o.nombre||id):c==='clientes'?'Cliente '+(o.nombre||id):id==='metas'?'Metas':'Tasa';
+        return `<div>• <b>${e(nom)}</b>: ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene (no se sube solo: guárdalo de nuevo cuando Firebase responda)':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
+    const nU=[...E.otras.entries()].filter(([k,d])=>k.startsWith('usuarios/')&&espDoc(d)).length,nC=[...E.otras.entries()].filter(([k,d])=>k.startsWith('clientes/')&&espDoc(d)).length;
+    const conf=ESP_CONFIG.filter(id=>espDoc(E.otras.get('config/'+id))).map(id=>id==='metas'?'metas':'tasa');
+    const supO=[...E.supO].filter(k=>!k.startsWith('usuarios/')).length;
+    let subir='';
+    if(E.puente){
+      const partes=[];
+      if(E.porSubir&&!E.st.subirFreno)partes.push(`${pl(E.porSubir,'oferta','ofertas')} subiéndose`);
+      if(E.subirEspera)partes.push(`${pl(E.subirEspera,'oferta espera','ofertas esperan')} 2 minutos por si la app que la cambió la manda primero`);
+      if(E.st.subidas)partes.push(`${pl(E.st.subidas,'oferta subida','ofertas subidas')} a Firebase en esta sesión (la última ${espHace(E.st.ultSubida+E.offset)})`);
+      subir=fila('Subir a Firebase',(partes.length?partes.join(' · '):'Nada pendiente.')
+        +(E.st.subirFreno?`<div style="color:var(--red)">⚠ ${e(E.st.subirFreno)}</div><button type="button" class="btn btn-outline btn-sm" id="espSubir" style="margin-top:6px">⬆ Subir a Firebase</button>`:'')
+        +(E.subirViejas?`<div style="color:var(--amber)">${pl(E.subirViejas,'oferta tiene','ofertas tienen')} cambios de hace más de 3 días (o que borrarían o reviverían una oferta) que Firebase no tiene: esos no se suben solos. Si son correctos, abre la oferta y guárdala.</div>`:'')
+        +(E.st.subirError?`<div style="color:var(--red)">⚠ ${e(E.st.subirError)}</div>`:''));
+    }
+    cuerpo=`<div style="font-size:12.5px;line-height:1.9">${insignias.join(' ')} · ${enCarpeta} ofertas en la carpeta · ${_espFb.size} en Firebase</div>
+      ${difs||difsO?`<div class="asg-hint" style="color:var(--ink2);margin-top:6px">${difs}${difsO}</div>`:''}
+      ${E.st.freno?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.freno)}</div>`:''}
+      ${E.st.frenoO?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.frenoO)}</div>`:''}
+      ${E.st.fallo?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.fallo)}</div>`:''}
+      ${E.error?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.error)}</div>`:''}
+      ${fila('Este PC',rol)}
+      ${fila('En pantalla',E.sup.size?`<b>${pl(E.sup.size,'oferta se muestra','ofertas se muestran')}</b> con datos de la carpeta, porque Firebase todavía no los tiene.`:'Todo lo que se ve coincide con Firebase.')}
+      ${subir}
+      ${fila('Usuarios, clientes, metas y tasa',`${pl(nU,'usuario','usuarios')} (sin contraseñas) · ${pl(nC,'cliente','clientes')}${conf.length?' · '+conf.join(' y '):''} en la carpeta${supO?` · <b>${pl(supO,'dato se muestra','datos se muestran')}</b> desde la carpeta`:''}`)}
+      ${sinConf?fila('Firebase',`<span style="color:var(--red)">${pl(sinConf,'cambio','cambios')} de este PC sin confirmar en Firebase</span> (¿sin internet?). Ya quedaron guardados en la carpeta.`):''}
+      ${fila('Último cambio en la carpeta',`${espHace(E.st.ultLinea)}${E.st.retraso!=null?` · llegó en ${Math.round(E.st.retraso/1000)} s`:''} · revisada ${espHace(E.st.ultLectura+E.offset)}`)}
+      ${E.cola.length?fila('Pendientes por escribir',`<span style="color:var(--red)">${E.cola.length}</span> · se escriben solos cuando la carpeta responda`):''}
+      ${fila('Archivos',`${pl(E.archivos.length,'archivo','archivos')} de cambios · ${E.foto?'foto del '+new Date(E.foto.creada).toLocaleDateString('es-CO'):'todavía sin foto'} · ${E.st.leidas} cambios leídos${E.st.malas?` · ${E.st.malas} renglones dañados ignorados`:''}`)}
+      ${fila('Carpeta',`<span class="asg-file-s" style="font-size:11px">${e(E.carpeta)}</span>`)}`;
+  }
+  return `<div class="card" style="margin-top:14px">
+    <div class="card-hd" style="gap:12px;flex-wrap:wrap">
+      <span class="card-title">🔄 Espejo en la red</span>
+      <label class="asg-sw"><input type="checkbox" id="espActivo" ${act?'checked':''}><i></i>${act?'Espejo activo en este PC':'Espejo apagado en este PC'}</label>
+    </div>
+    <div class="card-bd">
+      ${cuerpo}
+      <div class="asg-acts" style="margin-top:14px">
+        <button type="button" class="btn btn-outline btn-sm" id="espRevisar" ${E&&E.fase==='listo'?'':'disabled'}>🔍 Revisar ahora</button>
+        <button type="button" class="btn btn-outline btn-sm" id="espAbrir" ${E&&E.carpeta?'':'disabled'}>📂 Abrir carpeta</button>
+      </div>
+      <div class="asg-hint" style="margin-top:12px">Las ofertas, los clientes, las metas, la tasa y los usuarios (sin contraseñas) quedan también en la carpeta de la red, a pocos segundos de cada cambio. Cada app de escritorio escribe ahí lo que guarda y lee lo que guardan los demás: <b>si Firebase no responde, igual ves los cambios de tus compañeros</b>. Si un cambio de oferta se queda solo en la carpeta (por ejemplo, ese PC no tenía internet y se cerró), el puente lo sube a Firebase a los 2 minutos: solo los campos que faltan y nunca borra nada. Si la tarjeta dice <b>Al día</b>, la carpeta y Firebase tienen exactamente lo mismo.</div>
+    </div></div>`;
+}
+function attachEspejo(){
+  const w=document.getElementById('espWrap');if(!w||!espDisponible()||!espEsAdmin())return;
+  w.addEventListener('click',async ev=>{
+    if(ev.target.closest('#espRevisar')){if(ESP){_espFbTodo=true;_espFbTodoO=true;ESP.todo=true;ESP.todoO=true;ESP.cambio=true;ESP.ultComparar=0;ESP.ultSubir=0;espCiclo();toast('Revisando la carpeta…','info')}}
+    else if(ev.target.closest('#espSubir')){
+      if(!ESP||!ESP.puente)return;
+      if(!confirm(`¿Subir a Firebase los cambios de ${ESP.porSubir} ofertas que solo están en la carpeta?\n\nSolo se suben los campos que le faltan a Firebase, de a 20 ofertas, revisando justo antes que nadie los haya cambiado. Nunca se borra nada.`))return;
+      ESP.subirPermiso=true;ESP.st.subirFreno='';espSubir(true);toast('Subiendo a Firebase…','info');espPintar(true);
+    }
+    else if(ev.target.closest('#espAbrir')){const r=await espApi().abrirCarpeta();if(!r||!r.ok)toast('No se pudo abrir la carpeta','err')}
+  });
+  w.addEventListener('change',ev=>{
+    if(ev.target.id!=='espActivo')return;
+    const on=ev.target.checked;localStorage.setItem(ESP_KEYS.activo,on?'1':'0');
+    toast(on?'Espejo activado en este PC':'Espejo apagado en este PC','info');
+    if(on)espProgramar();else espParar();espPintar(true);
+  });
+  espProgramar();espPintar(true);
+}
+
+// ══════════════════════════════════════════════════════
 //  DELEGACIÓN GLOBAL — registrada UNA sola vez
 // ══════════════════════════════════════════════════════
 document.addEventListener('click', ev=>{
@@ -11653,16 +12575,22 @@ async function fbSaveUsers(users){
   }catch(e){console.error('fbSaveUsers:',e);return false;}
 }
 async function fbSaveUser(u){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('usuarios').doc(String(u.id)).set(u);
+    const _p=db.collection('usuarios').doc(String(u.id)).set(u);
+    // App de escritorio: también queda en la carpeta de red, SIN la contraseña
+    if(typeof espPropioO==='function')_esp=espPropioO('usuarios',String(u.id),u);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveUser:',e);return false;}
+  }catch(e){console.error('fbSaveUser:',e);if(_esp)espRechazado(_esp);return false;}
 }
 async function fbDeleteUser(id){
   try{
     if(!db)fbInit();
     await db.collection('usuarios').doc(String(id)).delete();
+    if(typeof espPropioBajaO==='function')espPropioBajaO('usuarios',String(id));
     return true;
   }catch(e){console.error('fbDeleteUser:',e);return false;}
 }
@@ -11689,11 +12617,15 @@ async function fbSaveClients(clients){
   }catch(e){console.error('fbSaveClients:',e);return false;}
 }
 async function fbSaveClient(cl){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('clientes').doc(String(cl.id||cl.nombre)).set(cl);
+    const _id=String(cl.id||cl.nombre),_p=db.collection('clientes').doc(_id).set(cl);
+    if(typeof espPropioO==='function')_esp=espPropioO('clientes',_id,cl);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveClient:',e);return false;}
+  }catch(e){console.error('fbSaveClient:',e);if(_esp)espRechazado(_esp);return false;}
 }
 
 // ── Tasa de conversión en Firebase ────────────────────────────────────────
@@ -11715,19 +12647,28 @@ async function fbReadMetas(){
   }catch(e){console.error('fbReadMetas:',e);return null;}
 }
 async function fbSaveMetas(m){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('config').doc('metas').set({anual:Number(m.anual)||0,meses:m.meses||{},updatedAt:new Date().toISOString()});
+    const _datos={anual:Number(m.anual)||0,meses:m.meses||{},updatedAt:new Date().toISOString()};
+    const _p=db.collection('config').doc('metas').set(_datos);
+    if(typeof espPropioO==='function')_esp=espPropioO('config','metas',_datos);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveMetas:',e);return false;}
+  }catch(e){console.error('fbSaveMetas:',e);if(_esp)espRechazado(_esp);return false;}
 }
 
 async function fbSaveTasa(tasa){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('config').doc('tasa').set(tasa);
+    const _p=db.collection('config').doc('tasa').set(tasa);
+    if(typeof espPropioO==='function')_esp=espPropioO('config','tasa',tasa);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveTasa:',e);return false;}
+  }catch(e){console.error('fbSaveTasa:',e);if(_esp)espRechazado(_esp);return false;}
 }
 // Historial de tasas — colección aparte (append, nunca borra la tasa vigente)
 async function fbSaveTasaHist(tasa){
@@ -11824,6 +12765,8 @@ function fbStartLive(){
       if(typeof asgEnvProgramar==='function')asgEnvProgramar();
       // Respaldo diario en la red: solo en la app de escritorio del administrador que lo activó
       if(typeof respProgramar==='function')respProgramar();
+      // Espejo en la red: solo anota lo que llegó (no escribe en Firebase ni redibuja)
+      if(typeof espAviso==='function')espAviso(snap);
       if(first){first=false;resolveReady(offers);return}
       _liveRender();
     },err=>{
@@ -11839,9 +12782,10 @@ function fbStartLive(){
 }
 
 async function fbSaveOffer(o){
+  let _esp=null;
   try{
     if(!db) fbInit();
-    await db.collection(FB_COLLECTION).doc(String(o.id)).set({
+    const _datos={
       id:o.id, numero:o.numero, comercial:o.comercial,
       cliente:o.cliente, asunto:o.asunto, descripcion:o.descripcion,
       estado:o.estado, prioridad:o.prioridad,
@@ -11856,9 +12800,14 @@ async function fbSaveOffer(o){
       historial_estados:o.historial_estados||[],
       created:o.created||'', updated:o.updated||'',
       ...fbCamposOpcionales(o),
-    });
+    };
+    const _p=db.collection(FB_COLLECTION).doc(String(o.id)).set(_datos);
+    // App de escritorio: lo mismo queda en la carpeta de red, por si Firebase no responde
+    if(typeof espPropio==='function')_esp=espPropio(String(o.id),_datos);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){ console.error('fbSaveOffer:',e); return false; }
+  }catch(e){ console.error('fbSaveOffer:',e); if(_esp)espRechazado(_esp); return false; }
 }
 // Campos nuevos y opcionales: solo se guardan si la oferta los tiene (las antiguas quedan igual)
 function fbCamposOpcionales(o){
@@ -11890,7 +12839,7 @@ async function fbDeleteOffer(id){
     const d1=await c.doc(String(id)).get();
     const q1=await c.where('id','==',Number(id)).get();
     const q2=await c.where('id','==',String(id)).get();
-    if(!d1.exists&&q1.empty&&q2.empty)return {ok:true,modo:'borrada'};
+    if(!d1.exists&&q1.empty&&q2.empty){if(typeof espPropioBaja==='function')espPropioBaja(String(id));return {ok:true,modo:'borrada'};}
   }catch(e){lastErr=e;}
   // ── Intento 2: marcar como eliminada (usa 'update', que sí está permitido) ──
   try{
@@ -11908,7 +12857,7 @@ async function fbDeleteOffer(id){
     const check=await c.where('id','==',Number(id)).get();
     let todasMarcadas=true;
     check.forEach(d=>{if(d.data()._deleted!==true)todasMarcadas=false;});
-    if(refs.length&&todasMarcadas)return {ok:true,modo:'marcada'};
+    if(refs.length&&todasMarcadas){if(typeof espPropioBaja==='function')espPropioBaja(String(id));return {ok:true,modo:'marcada'};}
   }catch(e){lastErr=e;console.error('fbDelete (soft):',e&&e.code,e&&e.message);}
   return {ok:false,error:lastErr&&(lastErr.code||lastErr.message)};
 }
