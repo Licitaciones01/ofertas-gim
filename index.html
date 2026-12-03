@@ -1068,6 +1068,30 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .od-search input{border:none;background:none;outline:none;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;color:var(--ink);width:100%}
 .od-div{width:1px;height:22px;background:var(--border2)}
 .od-fsel{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+/* Filtros de Ofertas (PC): una tarjeta con búsqueda arriba y píldoras de filtro abajo */
+.od-filtros{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:9px}
+.od-frow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.od-filtros .od-search{background:var(--surface2);border-color:transparent;padding:7px 12px;min-width:220px;transition:border-color .12s,background .12s}
+.od-filtros .od-search:focus-within{border-color:var(--macc);background:var(--surface)}
+.od-filtros .od-search-desc{flex:0 1 320px;min-width:190px}
+.od-flbl{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-right:3px}
+.od-fchip{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 26px 0 12px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:border-color .12s,background .12s;max-width:280px;min-width:0}
+.od-fchip:hover{border-color:var(--border2)}
+.od-fchip:focus-within{outline:2px solid var(--macc);outline-offset:1px}
+.od-fchip::after{content:'';position:absolute;right:12px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.od-fchip-l{font-size:11.5px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.od-fchip-v{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.od-fchip-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;font-family:'Bricolage Grotesque',sans-serif;font-size:13px}
+.od-fchip-sel option{background:var(--surface);color:var(--ink)}
+.od-fchip.on{background:var(--macc-soft);border-color:var(--macc);padding-right:6px}
+.od-fchip.on::after{display:none}
+.od-fchip.on .od-fchip-l{color:var(--macc-ink)}
+.od-fchip.on .od-fchip-v{color:var(--macc-ink)}
+.od-fchip-x{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0;border-radius:50%;font-size:10px;font-weight:700;color:var(--macc-ink);cursor:pointer}
+.od-fchip-x:hover{background:var(--macc);color:#fff}
+.od-fres{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);white-space:nowrap}
+.od-fclear{border:none;background:none;font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;color:var(--macc-ink);cursor:pointer;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.od-fclear:hover{background:var(--macc-soft)}
 .od-wrap{display:block}
 .od-detail{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;overflow:hidden;background:var(--surface);border-left:1px solid var(--border);border-radius:0;display:flex;flex-direction:column;z-index:60;box-shadow:-10px 0 40px rgba(0,0,0,.16);transform:translateX(0);animation:odDrawer .28s cubic-bezier(.34,1.4,.6,1)}
 @keyframes odDrawer{from{transform:translateX(30px);opacity:.4}to{transform:translateX(0);opacity:1}}
@@ -1317,6 +1341,14 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .rp-wr-bar{display:block;flex:1;height:7px;background:var(--surface3);border-radius:4px;overflow:hidden}
 .rp-wr-bar>span{display:block;height:100%;border-radius:4px}
 .rp-wr-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;width:30px;text-align:right}
+/* Reporte del control de solicitudes */
+.sol-fuente{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);margin:-4px 0 12px}
+.sol-aviso{background:var(--surface2);border-left:3px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.sol-tabla tbody tr{cursor:default}
+.sol-fn .rp-fn-l{width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sol-item{background:var(--surface2);border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:3px solid transparent}
+.sol-item.venc{border-left-color:var(--red)}
+.sol-cat{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:700;background:var(--surface3);color:var(--ink2);padding:1px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .rp-trend-x{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--ink3)}
 .rp-rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
 .rp-rank-row:last-child{border-bottom:none}
@@ -1528,6 +1560,10 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .cg-stagechips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .cg-schip{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 11px;font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
 .cg-schip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cg-vistas{max-width:440px}
+.cg-vista-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;background:var(--surface3);color:var(--ink2);padding:0 7px;border-radius:20px}
+.ce-seg-btn.on .cg-vista-n{background:var(--amber-bg);color:var(--amber)}
+.cg-off-resp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hd-meta{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--ink2);font-weight:600;white-space:nowrap}
 .hd-right{position:sticky;top:0;max-height:calc(100dvh - 120px);overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding-right:2px}
 .hd-right::-webkit-scrollbar{width:5px}
@@ -1928,6 +1964,17 @@ const ACTIVE_ST = ['En elaboración','Revisión','Pausada','Pendiente'];
 const SIN_CREAR = 'Sin crear';
 const MONEDAS = ['COP','USD','EUR','Otros'];
 const PRIORIDADES = [9,8,7,6,5,4,3];
+// Los únicos comerciales que se pueden elegir en una oferta (escritos siempre igual para que los filtros no oculten ofertas)
+const COMERCIALES = ['Javier ROLDAN','Yesica RAMOS','Yeisson BUITRAGO','Jairo RAMIREZ','Dayana MELO','Jorge FERRO','Jefferson MORALES','Yeimy MUÑOZ'];
+// Convierte cualquier forma de escribir un comercial (tildes, mayúsculas, espacios, solo el nombre) al nombre de la lista; '' si no es ninguno
+function comercialCanonico(v){
+  const n=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const x=n(v);if(!x)return '';
+  let c=COMERCIALES.find(k=>n(k)===x);if(c)return c;
+  const p=x.split(' '),nom=p[0].replace(/^[jy][ae]?s+ica$/,'yesica'),ape=p.length>1?p[p.length-1]:'';
+  const cand=COMERCIALES.filter(k=>{const q=n(k).split(' ');return q[0]===nom&&(!ape||q[q.length-1]===ape)});
+  return cand.length===1?cand[0]:'';
+}
 const TIERS = ['A','AA','AAA'];
 const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
@@ -1963,7 +2010,7 @@ const seedUsers = [
   {id:8, nombre:'Omar Beltrán',     username:'OmarB',       password:btoa('L07.'),    rol:'usuario',       idStart:1900, idEnd:2199},
   {id:9, nombre:'Yésica Ramos',     username:'YesicaR',     password:btoa('L08.'),    rol:'usuario',       idStart:2200, idEnd:2499},
   {id:10,nombre:'Jairo RAMIREZ',    username:'JairoR',      password:btoa('C04.'),    rol:'com',       idStart:2500, idEnd:2799},
-  {id:11,nombre:'Yeimy MUNOZ',      username:'YeimyM',      password:btoa('C03.'),    rol:'com',       idStart:2800, idEnd:3099},
+  {id:11,nombre:'Yeimy MUÑOZ',      username:'YeimyM',      password:btoa('C03.'),    rol:'com',       idStart:2800, idEnd:3099},
   {id:12,nombre:'Yeisson BUITRAGO', username:'YeissonB',    password:btoa('C02.'),    rol:'com',       idStart:3100, idEnd:3399},
   {id:13,nombre:'Javier ROLDAN',    username:'JavierR',     password:btoa('C01.'),    rol:'com',       idStart:3400, idEnd:3699},
 ];
@@ -2590,7 +2637,8 @@ function filtered(){
     if(estado==='Vendida'){if(!o.vendida)return false;}
     else if(estado!=='All'&&o.estado!==estado)return false;
     if(prioridad!=='All'&&String(o.prioridad)!==String(prioridad))return false;
-    if(comercial&&comercial!=='All'&&o.comercial!==comercial)return false;
+    // Comercial: se compara con el nombre oficial, así una tilde o mayúscula distinta no esconde la oferta
+    if(comercial&&comercial!=='All'&&(comercialCanonico(o.comercial)||o.comercial)!==comercial)return false;
     if(cliente&&cliente!=='All'&&o.cliente!==cliente)return false;
     if(responsable&&responsable!=='All'&&o.responsable!==responsable)return false;
     if(descQ){
@@ -4103,21 +4151,37 @@ function vListDesktop(offers){
   const isOfertas=App.currentUser.rol==='ofertas';
   const total=App.offers.length;
   const activas=App.offers.filter(o=>!['Enviada','Cancelada'].includes(o.estado)&&!o.vendida).length;
-  const comercials=[...new Set(App.offers.map(o=>o.comercial).filter(Boolean))].sort();
+  const comercials=[...new Set(App.offers.map(o=>comercialCanonico(o.comercial)||o.comercial).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const clientes=[...new Set(App.offers.map(o=>o.cliente).filter(Boolean))].sort();
   const responsables=[...new Set(App.offers.map(o=>o.responsable).filter(Boolean))].sort();
   const sel=App.selRows||(App.selRows=[]);
   const mode=App.listMode2==='proyectos'?'proyectos':'table';
 
-  const toolbar=`<div class="od-toolbar">
-    <div class="od-search"><span style="color:var(--ink3)">⌕</span><input type="text" id="searchInput" placeholder="Buscar en esta vista…" value="${e(App.filters.query)}"></div>
-    <span class="od-div"></span>
-    <select class="od-fsel" id="estadoFilter"><option value="All" ${App.filters.estado==='All'?'selected':''}>Estado</option>${ESTADOS.map(s=>`<option value="${s}" ${App.filters.estado===s?'selected':''}>${s}</option>`).join('')}<option value="Vendida" ${App.filters.estado==='Vendida'?'selected':''}>✓ Vendidas</option></select>
-    <select class="od-fsel" id="prioridadFilter"><option value="All" ${App.filters.prioridad==='All'?'selected':''}>Prioridad</option>${PRIORIDADES.map(p=>`<option value="${p}" ${App.filters.prioridad==p?'selected':''}>P${p}</option>`).join('')}</select>
-    <select class="od-fsel" id="responsableFilter"><option value="All" ${(App.filters.responsable||'All')==='All'?'selected':''}>Responsable</option>${responsables.map(r=>`<option value="${e(r)}" ${App.filters.responsable===r?'selected':''}>${e(r)}</option>`).join('')}</select>
-    <select class="od-fsel" id="clienteFilter"><option value="All" ${(App.filters.cliente||'All')==='All'?'selected':''}>Cliente</option>${clientes.map(c=>`<option value="${e(c)}" ${App.filters.cliente===c?'selected':''}>${e(c)}</option>`).join('')}</select>
-    <div class="od-search" style="max-width:190px;flex:0 1 190px"><span style="color:var(--ink3)">📄</span><input type="text" id="descFilter" placeholder="Descripción…" value="${e(App.filters.descripcion||'')}"></div>
-    <select class="od-fsel" id="comercialFilter"><option value="All" ${(App.filters.comercial||'All')==='All'?'selected':''}>Comercial</option>${comercials.map(c=>`<option value="${e(c)}" ${App.filters.comercial===c?'selected':''}>${e(c)}</option>`).join('')}</select>
+  // Filtros: los mismos de siempre (mismos id y eventos), en una sola tarjeta. Cada filtro es una "píldora":
+  // muestra lo elegido, se pinta con el color del tema cuando está activo y tiene ✕ para quitarlo.
+  const F=App.filters;
+  const pill=(key,etq,id,todos,opciones,valor,texto)=>{
+    const on=valor&&valor!=='All';
+    return `<label class="od-fchip${on?' on':''}" title="Filtrar por ${etq.toLowerCase()}"><span class="od-fchip-l">${etq}</span><span class="od-fchip-v">${e(on?texto:todos)}</span>
+      <select id="${id}" class="od-fchip-sel" aria-label="Filtrar por ${etq.toLowerCase()}"><option value="All" ${on?'':'selected'}>${todos}</option>${opciones.map(([v,l])=>`<option value="${e(v)}" ${String(valor)===String(v)?'selected':''}>${e(l)}</option>`).join('')}</select>
+      ${on?`<span class="od-fchip-x" data-fclear="${key}" role="button" aria-label="Quitar el filtro ${etq.toLowerCase()}">✕</span>`:''}</label>`;
+  };
+  const nFil=['estado','prioridad','responsable','comercial','cliente'].filter(k=>F[k]&&F[k]!=='All').length+(F.descripcion?1:0)+(F.query?1:0);
+  const toolbar=`<div class="od-filtros">
+    <div class="od-frow">
+      <div class="od-search"><span style="color:var(--ink3)">⌕</span><input type="text" id="searchInput" placeholder="Buscar número, cliente, asunto…" value="${e(F.query)}"></div>
+      <div class="od-search od-search-desc"><span style="color:var(--ink3)">📄</span><input type="text" id="descFilter" placeholder="Buscar en la descripción…" value="${e(F.descripcion||'')}"></div>
+    </div>
+    <div class="od-frow">
+      <span class="od-flbl">Filtrar</span>
+      ${pill('estado','Estado','estadoFilter','Todos',[...ESTADOS.map(s=>[s,s]),['Vendida','✓ Vendidas']],F.estado,F.estado==='Vendida'?'✓ Vendidas':F.estado)}
+      ${pill('prioridad','Prioridad','prioridadFilter','Todas',PRIORIDADES.map(p=>[p,'P'+p]),F.prioridad,'P'+F.prioridad)}
+      ${pill('responsable','Responsable','responsableFilter','Todos',responsables.map(r=>[r,r]),F.responsable,F.responsable)}
+      ${pill('comercial','Comercial','comercialFilter','Todos',comercials.map(c=>[c,c]),F.comercial,F.comercial)}
+      ${pill('cliente','Cliente','clienteFilter','Todos',clientes.map(c=>[c,c]),F.cliente,F.cliente)}
+      <span style="flex:1"></span>
+      ${nFil?`<span class="od-fres">${offers.length} resultado${offers.length!==1?'s':''}</span><button class="od-fclear" id="odClearAll" type="button">✕ Limpiar filtros</button>`:''}
+    </div>
   </div>`;
 
   const row=o=>{
@@ -4542,7 +4606,7 @@ function vList(offers){
   const isViz=App.currentUser.rol==='visualizacion';
   const isOfertas=App.currentUser.rol==='ofertas';
   const mode=App.listMode||'ofertas';
-  const comercials=[...new Set(App.offers.map(o=>o.comercial).filter(Boolean))].sort();
+  const comercials=[...new Set(App.offers.map(o=>comercialCanonico(o.comercial)||o.comercial).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const clientes=[...new Set(App.offers.map(o=>o.cliente).filter(Boolean))].sort();
 
   // ── Filtros y toggle de vista ────────────────────────────────────────────
@@ -5507,7 +5571,7 @@ function vProyCom(){
 
   return `
   <div class="ph"><div style="display:flex;align-items:center;gap:12px"><div class="ph-title">Proyectos comerciales</div><span class="od-count">${all.length} proyecto${all.length!==1?'s':''} · ${year}</span></div>
-    <div style="display:flex;gap:8px">${anios.length>1?`<select class="od-fsel" id="pcYear" style="min-height:38px">${anios.map(y=>`<option value="${y}" ${y===year?'selected':''}>Año ${y}</option>`).join('')}</select>`:''}${repCanEditMetas()?`<button class="btn btn-sm" id="pcMetaBtn" style="min-height:38px">🎯 Metas</button>`:''}${App._pcRaw?`<button class="btn btn-sm" id="pcMapBtn" style="min-height:38px">🧱 Revisar columnas</button>`:''}<button class="btn btn-primary btn-sm" id="pcImportBtn" style="min-height:38px">⬆ Importar Excel</button></div>
+    <div style="display:flex;gap:8px">${anios.length>1?`<select class="od-fsel" id="pcYear" style="min-height:38px">${anios.map(y=>`<option value="${y}" ${y===year?'selected':''}>Año ${y}</option>`).join('')}</select>`:''}${repCanEditMetas()?`<button class="btn btn-sm" id="pcMetaBtn" style="min-height:38px">🎯 Metas</button>`:''}${App._pcRaw?`<button class="btn btn-sm" id="pcMapBtn" style="min-height:38px">🧱 Revisar columnas</button>`:''}${pcomDesdeW()?`<button class="btn btn-sm" id="pcImportBtn" style="min-height:38px" title="Subir un archivo de Excel desde el PC">⬆ Importar Excel</button><button class="btn btn-primary btn-sm" id="pcActualizarBtn" style="min-height:38px" title="Lee W:\\SUBSISTEMAS\\PROYECTOS Y COMERCIAL.xlsx con las fórmulas al día, sin abrir Excel">↻ Actualizar desde W:</button>`:`<button class="btn btn-primary btn-sm" id="pcImportBtn" style="min-height:38px">⬆ Importar Excel</button>`}</div>
   </div>
   ${todos.length&&!all.length?`<div class="pc-rule" style="background:var(--amber-bg);color:var(--amber)">⚠ Tienes <b>${todos.length}</b> proyectos importados, pero ninguno es del año <b>${year}</b>. ${anios.length?`Cambia el año arriba (disponibles: ${anios.join(', ')}).`:'Revisa la columna de fecha en tu Excel.'}</div>`:''}
   <input type="file" id="pcFile" accept=".xlsx,.xls" style="display:none">
@@ -5561,6 +5625,28 @@ function pcomDetailHTML(){
   </div>`;
 }
 
+// App de escritorio: Excel abre PROYECTOS Y COMERCIAL.xlsx en solo lectura, actualiza los vínculos y entrega
+// una copia al día (así nadie tiene que abrir el Excel y darle "Actualizar"). Luego sigue la importación de siempre.
+function pcomDesdeW(){return !!(window.gimEscritorio&&window.gimEscritorio.pcom&&typeof window.gimEscritorio.pcom.actualizar==='function')}
+async function pcomActualizarDesdeW(){
+  if(!pcomDesdeW()||App._pcActualizando)return;
+  App._pcActualizando=true;
+  const b=document.getElementById('pcActualizarBtn'),txt=b?b.textContent:'';
+  if(b){b.disabled=true;b.textContent='⏳ Actualizando…'}
+  let r;try{r=await window.gimEscritorio.pcom.actualizar()}catch(_){r={ok:false,codigo:'ERROR'}}
+  App._pcActualizando=false;
+  const b2=document.getElementById('pcActualizarBtn');if(b2){b2.disabled=false;b2.textContent=txt||'↻ Actualizar desde W:'}
+  if(!r||!r.ok){
+    const msg={NO_EXISTE:'No encontré W:\\SUBSISTEMAS\\PROYECTOS Y COMERCIAL.xlsx',SIN_ACCESO:'No se pudo abrir el archivo: revisa que W: esté disponible',
+      OCUPADO:'Ya se está actualizando, espera un momento',EXCEL_OCUPADO:'Excel está ocupado: cierra los cuadros de diálogo que tenga abiertos y vuelve a intentar',
+      TIEMPO:'Excel tardó demasiado. Intenta de nuevo',SIN_RUTA:'Falta la ruta del archivo en la configuración de la app'}[r&&r.codigo]||'No se pudo actualizar el archivo';
+    toast(msg,'err');return;
+  }
+  const fallidos=(r.enlaces||[]).filter(x=>!x.ok);
+  if(fallidos.length&&!confirm(`No se pudieron traer los datos de:\n\n${fallidos.map(x=>'• '+x.nombre).join('\n')}\n\nEsa parte queda como estaba la última vez que se guardó el Excel. ¿Seguir con la importación?`))return;
+  const bin=atob(r.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  pcomImport(new Blob([u8]));
+}
 function pcomImport(file){
   if(!file)return;
   if(typeof XLSX==='undefined'){toast('SheetJS no disponible','err');return}
@@ -5826,6 +5912,7 @@ function attachPcom(){
   document.getElementById('pcYear')?.addEventListener('change',ev=>{App.pcomYear=ev.target.value;App.pcomMes=null;render();});
   document.getElementById('pcImportBtn')?.addEventListener('click',()=>document.getElementById('pcFile')?.click());
   document.getElementById('pcFile')?.addEventListener('change',ev=>{pcomImport(ev.target.files[0]);ev.target.value=''});
+  document.getElementById('pcActualizarBtn')?.addEventListener('click',()=>pcomActualizarDesdeW());
   document.getElementById('pcSearch')?.addEventListener('input',ev=>{
     App.pcomQuery=ev.target.value;clearTimeout(App._pcT);
     App._pcT=setTimeout(()=>{const q=App.pcomQuery;render();const i=document.getElementById('pcSearch');if(i){i.focus();i.value=q;try{i.setSelectionRange(q.length,q.length)}catch{}}},300);
@@ -5955,15 +6042,225 @@ function repCard(ic,icBg,icColor,lbl,val,chip,valColor,chipTone){
 
 function vReporteDesktop(){
   if(!App.repTab)App.repTab='mes';
+  const conSol=solRepDisponible();
+  if(App.repTab==='sol'&&!conSol)App.repTab='mes';
   const tabs=`<div class="od-toggle" style="margin-bottom:16px">
     <button class="od-tg${App.repTab==='mes'?' on':''}" data-reptab="mes">📅 Reporte mensual</button>
     <button class="od-tg${App.repTab==='anio'?' on':''}" data-reptab="anio">📈 Dashboard anual</button>
+    ${conSol?`<button class="od-tg${App.repTab==='sol'?' on':''}" data-reptab="sol">📋 Solicitudes</button>`:''}
   </div>`;
-  const body=App.repTab==='mes'?repMensualHTML():repAnualHTML();
-  return `<div class="ph"><div><div class="ph-title">Reportes</div><div class="ph-sub">Proyectos abiertos · Actualizaciones · Ofertas</div></div>
-    <button class="btn btn-sm" id="repPDF" style="min-height:38px">🖨 PDF</button></div>
+  const esSol=App.repTab==='sol';
+  const body=esSol?solRepHTML():App.repTab==='mes'?repMensualHTML():repAnualHTML();
+  return `<div class="ph"><div><div class="ph-title">Reportes</div><div class="ph-sub">${esSol?'Control de solicitudes del mes · leído del Excel de W:':'Proyectos abiertos · Actualizaciones · Ofertas'}</div></div>
+    <div style="display:flex;gap:8px">${esSol?`<button class="btn btn-sm" id="solRepXlsx" style="min-height:38px">⬇ Excel</button>`:''}<button class="btn btn-sm" id="repPDF" style="min-height:38px">🖨 PDF</button></div></div>
     ${tabs}
-    <div class="rp-wrap"><div class="rp-main">${body}</div><aside class="rp-detail">${repDetailHTML()}</aside></div>`;
+    <div class="rp-wrap"><div class="rp-main">${body}</div><aside class="rp-detail">${esSol?solRepDetalleHTML():repDetailHTML()}</aside></div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  REPORTE MENSUAL DEL CONTROL DE SOLICITUDES (app de escritorio)
+//  Lee el Excel del mes en W: (solo lectura, nunca lo modifica) y calcula todo desde las filas.
+// ══════════════════════════════════════════════════════
+const SOL_DETENCIONES=[[9,10,'Falta información comercial'],[11,12,'Falta cotización de proveedor'],[13,14,'Revisión'],[15,16,'Otra']];
+// Solo administradores: el reporte muestra el cumplimiento de todos los licitadores
+function solRepDisponible(){return App.currentUser?.rol==='administrador'&&!!(window.gimEscritorio&&window.gimEscritorio.asignar&&typeof window.gimEscritorio.asignar.leerSolicitudes==='function')}
+function solRepMes(){return {mes:App.reporteMes?.mes??new Date().getMonth(),year:App.reporteMes?.year??new Date().getFullYear()}}
+function solRepClave(year,mes){return `${year}-${mes}`}
+function solRepCargar(year,mes,forzar){
+  App._solRep=App._solRep||{};const k=solRepClave(year,mes);
+  if(!forzar&&App._solRep[k])return;
+  App._solRep[k]={estado:'cargando'};
+  window.gimEscritorio.asignar.leerSolicitudes(year,mes+1).then(r=>{
+    if(!r||!r.ok){App._solRep[k]={estado:'error',codigo:r&&r.codigo,ruta:r&&r.ruta};}
+    else{try{App._solRep[k]={estado:'ok',archivo:r.nombre,modificado:r.modificado,datos:solRepParse(asgWb(r.base64))};}
+      catch(err){console.error(err);App._solRep[k]={estado:'error',codigo:'FORMATO'};}}
+    if(App.view==='reporte'&&App.repTab==='sol')render();
+  }).catch(()=>{App._solRep[k]={estado:'error',codigo:'ERROR'};if(App.view==='reporte'&&App.repTab==='sol')render();});
+}
+function solRepTitulo(s){
+  if(typeof s==='number')return ''; // una fecha o número digitado en la columna del nombre
+  const t=String(s||'').replace(/\s+/g,' ').trim();if(!t)return '';
+  const u=asgUsuarioPorNombre(t,['usuario','administrador']);if(u)return u.nombre;
+  return t.toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+}
+function solRepFecha(v){
+  if(typeof v==='number')return asgSerialIso(v);
+  const m=/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/.exec(String(v||'').trim());
+  if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  return '';
+}
+function solRepDias(a,b){if(!a||!b)return null;return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+function solRepParse(wb){
+  const ws=wb.Sheets[wb.SheetNames[0]],fin=asgUltimaFila(ws,1500),filas=[];
+  const g=(r,c)=>asgCelda(ws,r,c),txt=v=>String(v??'').replace(/\s+/g,' ').trim();
+  const hoy=asgIso(asgHoy());
+  for(let r=11;r<=fin;r++){
+    const cli=txt(g(r,4));if(!cli)continue;
+    // Debajo de la tabla hay un cuadrito de totales (CANT., 3, 126…): solo cuentan filas con fecha de registro o categoría
+    if(!solRepFecha(g(r,1))&&!txt(g(r,2)))continue;
+    const catRaw=asgMayus(g(r,2));
+    const cat=(ASG_CATEGORIAS.find(([k])=>asgNorm(k)===asgNorm(catRaw))||[catRaw||'Sin categoría'])[0];
+    const det=SOL_DETENCIONES.map(([a,b,m])=>{const desde=solRepFecha(g(r,a));if(!desde)return null;const hasta=solRepFecha(g(r,b));return {m,desde,hasta,dias:Math.max(0,solRepDias(desde,hasta||hoy)||0),abierta:!hasta}}).filter(Boolean);
+    const est=asgMayus(g(r,19));
+    const enviada=solRepFecha(g(r,17)),inicio=solRepFecha(g(r,8))||solRepFecha(g(r,5));
+    // La columna DÍAS del Excel es una fórmula: sin fecha de envío da números sin sentido (-46330), así que solo se usa si hay envío
+    const sx=g(r,18);let dias=enviada&&typeof sx==='number'&&sx>=0&&sx<=400?Math.round(sx):null;
+    if(dias===null&&enviada&&inicio)dias=Math.max(0,solRepDias(inicio,enviada)-det.reduce((s,d)=>s+(d.hasta?d.dias:0),0));
+    const estado=est==='CUMPLIDO'?'Cumplida':est==='NO CUMPLIDO'?'No cumplida':est.startsWith('ANULAD')?'Anulada':est.startsWith('DETENID')?'Detenida':enviada?'Enviada':'En proceso';
+    const comRaw=txt(g(r,7));
+    filas.push({fila:r+1,item:g(r,0),registro:solRepFecha(g(r,1)),categoria:cat,entrega:solRepFecha(g(r,3)),cliente:cli,
+      asignacion:solRepFecha(g(r,5)),licitador:solRepTitulo(g(r,6))||'Sin asignar',comercial:comercialCanonico(comRaw)||solRepTitulo(comRaw)||'Sin comercial',
+      inicio,det,enviada,dias,estado,obs:txt(g(r,20))});
+  }
+  // Lo que dice el cuadro de resumen del Excel (columnas AA–AD, filas de cada categoría), para compararlo con las filas
+  let cuadro=null;
+  for(let r=1;r<=9;r++){const n=g(r,26);if(typeof n==='number'&&asgMayus(g(r,22))){cuadro=cuadro||{cumplidas:0,noCumplidas:0};cuadro.cumplidas+=n;cuadro.noCumplidas+=Number(g(r,27))||0;}}
+  solRepUnificar(filas,'comercial',COMERCIALES);
+  solRepUnificar(filas,'licitador',(App.users||[]).map(u=>u.nombre));
+  return {filas,cuadro};
+}
+// En el Excel un mismo nombre se escribe de varias formas ("Yeison Buitrago", "Brian Triana", "Kilian Radila").
+// Solo para el reporte (el Excel no se toca): junta los que difieren en 1 o 2 letras; el nombre oficial gana, si no el más usado.
+function solRepUnificar(filas,campo,oficiales){
+  const n=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+  const dist=(a,b)=>{ // Levenshtein con transposición (a-b y b-a cuentan como 1)
+    const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+    for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+    return d[a.length][b.length]};
+  const ofi=new Set(oficiales),cuenta=new Map();
+  filas.forEach(x=>cuenta.set(x[campo],(cuenta.get(x[campo])||0)+1));
+  const orden=[...cuenta.keys()].sort((a,b)=>(ofi.has(b)-ofi.has(a))||cuenta.get(b)-cuenta.get(a));
+  // Los oficiales van primero aunque no salgan este mes (así "Kilian Radila" se junta con el usuario "Kilian Ardila")
+  const elegidos=[...ofi].filter(Boolean),destino=new Map();
+  orden.forEach(k=>{
+    if(k.startsWith('Sin ')){destino.set(k,k);return}
+    const nk=n(k);
+    const d=elegidos.find(c=>n(c)===nk)||(nk.length>=8?elegidos.find(c=>Math.abs(n(c).length-nk.length)<=2&&dist(n(c),nk)<=2):null);
+    destino.set(k,d||k);if(!d)elegidos.push(k);
+  });
+  filas.forEach(x=>{x[campo]=destino.get(x[campo])});
+}
+function solRepStats(d){
+  const f=d.filas,cuenta=p=>f.filter(p).length;
+  const cumplidas=cuenta(x=>x.estado==='Cumplida'),noCumplidas=cuenta(x=>x.estado==='No cumplida');
+  const conDias=f.filter(x=>x.dias!==null&&x.estado!=='Anulada');
+  const prom=a=>a.length?a.reduce((s,x)=>s+x.dias,0)/a.length:null;
+  const hoy=asgIso(asgHoy());
+  const pendientes=f.filter(x=>!x.enviada&&x.estado!=='Anulada'&&x.estado!=='Cumplida'&&x.estado!=='No cumplida');
+  return {total:f.length,cumplidas,noCumplidas,anuladas:cuenta(x=>x.estado==='Anulada'),detenidas:cuenta(x=>x.det.some(y=>y.abierta)||x.estado==='Detenida'),
+    enviadas:cuenta(x=>!!x.enviada),pendientes,vencidas:pendientes.filter(x=>x.entrega&&x.entrega<hoy),
+    cumplimiento:(cumplidas+noCumplidas)?Math.round(cumplidas/(cumplidas+noCumplidas)*100):null,diasProm:prom(conDias)};
+}
+function solRepAgrupar(f,clave){
+  const m=new Map();f.forEach(x=>{const k=x[clave];if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
+  return [...m].map(([k,arr])=>{const c=arr.filter(x=>x.estado==='Cumplida').length,nc=arr.filter(x=>x.estado==='No cumplida').length,d=arr.filter(x=>x.dias!==null&&x.estado!=='Anulada');
+    return {k,arr,n:arr.length,env:arr.filter(x=>x.enviada).length,c,nc,an:arr.filter(x=>x.estado==='Anulada').length,
+      pend:arr.filter(x=>!x.enviada&&!['Anulada','Cumplida','No cumplida'].includes(x.estado)).length,
+      dias:d.length?d.reduce((s,x)=>s+x.dias,0)/d.length:null,cum:(c+nc)?Math.round(c/(c+nc)*100):null}}).sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k));
+}
+function solRepNum(n,dec){return n===null||n===undefined?'—':Number(n).toLocaleString('es-CO',{maximumFractionDigits:dec??1,minimumFractionDigits:0})}
+function solRepBarra(p){if(p===null)return '<span style="color:var(--ink3)">—</span>';const c=p>=90?'var(--green)':p>=70?'var(--amber)':'var(--red)';return `<span class="rp-wr"><span class="rp-wr-bar"><span style="width:${p}%;background:${c}"></span></span><span class="rp-wr-n">${p}%</span></span>`}
+function solRepFmtF(iso){if(!iso)return '—';const[y,m,d]=iso.split('-');return `${Number(d)} ${REP_MS[Number(m)-1]}`}
+function solRepHTML(){
+  const {mes,year}=solRepMes();
+  const pm=mes===0?11:mes-1,py=mes===0?year-1:year,nm=mes===11?0:mes+1,ny=mes===11?year+1:year;
+  solRepCargar(year,mes);solRepCargar(py,pm);
+  const R=App._solRep[solRepClave(year,mes)],P=App._solRep[solRepClave(py,pm)];
+  const nav=`<div class="rp-nav">
+    <button class="rep-nav-btn" data-repmes="${pm}" data-repyear="${py}" style="min-width:42px;font-size:15px" aria-label="Mes anterior">‹</button>
+    <span class="rep-month-label">${REP_M[mes]} ${year}</span>
+    <button class="rep-nav-btn" data-repmes="${nm}" data-repyear="${ny}" style="min-width:42px;font-size:15px" aria-label="Mes siguiente">›</button>
+    <button class="rep-nav-btn" data-repmes="${new Date().getMonth()}" data-repyear="${new Date().getFullYear()}">Hoy</button>
+    <span style="flex:1"></span>
+    <button class="rep-nav-btn" id="solRepRecargar" title="Volver a leer el Excel">↻ Volver a leer</button>
+  </div>`;
+  if(!R||R.estado==='cargando')return nav+`<div class="rp-box"><div class="hc-empty">Leyendo el control de solicitudes de ${REP_M[mes]}…</div></div>`;
+  if(R.estado==='error'){
+    const msg={NO_EXISTE:`No hay archivo de CONTROL DE SOLICITUDES para ${REP_M[mes]} ${year}.`,SIN_ACCESO:'No se pudo abrir el archivo: revisa que la carpeta de W: esté disponible.',VARIOS:`Hay más de un archivo para ${REP_M[mes]}: deja solo uno con el número del mes.`,FORMATO:'El archivo no tiene el formato esperado.'}[R.codigo]||'No se pudo leer el archivo.';
+    return nav+`<div class="rp-box"><div class="hc-empty">${e(msg)}</div></div>`;
+  }
+  const d=R.datos,s=solRepStats(d),p=P&&P.estado==='ok'?solRepStats(P.datos):null;
+  if(!s.total)return nav+`<div class="rp-box"><div class="hc-empty">El archivo de ${REP_M[mes]} todavía no tiene solicitudes.</div></div>`;
+  const vs=(a,b,suf,inv)=>{if(b===null||b===undefined||a===null)return '';const df=Math.round((a-b)*10)/10;if(!df)return 'igual que el mes anterior';const bueno=inv?df<0:df>0;return `<span style="color:${bueno?'var(--green)':'var(--red)'}">${df>0?'▲':'▼'} ${solRepNum(Math.abs(df))}${suf||''}</span> vs ${REP_MS[pm]}`};
+  const cards=`<div class="rp-cards">
+    ${repCard('📋','#e6eefb','#2563eb','Solicitudes',s.total,p?vs(s.total,p.total):`${s.enviadas} enviadas`,'var(--ink)','info')}
+    ${repCard('✓','#e3f5ea','#0f7a3d','Cumplimiento',s.cumplimiento===null?'—':s.cumplimiento+'%',p&&p.cumplimiento!==null&&s.cumplimiento!==null?vs(s.cumplimiento,p.cumplimiento,' pts'):`${s.cumplidas} a tiempo · ${s.noCumplidas} tarde`,s.cumplimiento===null?'var(--ink)':s.cumplimiento>=90?'var(--green)':s.cumplimiento>=70?'var(--amber)':'var(--red)','ok')}
+    ${repCard('⏱','#fef3e2','#b45309','Días promedio',solRepNum(s.diasProm),p&&p.diasProm!==null&&s.diasProm!==null?vs(s.diasProm,p.diasProm,' d',true):'de inicio a envío','var(--ink)','warn')}
+    ${repCard('⏳','#fdecea','#c2280f','Sin fecha de envío',s.pendientes.length,s.vencidas.length?`${s.vencidas.length} con la entrega vencida`:'ninguna vencida',s.vencidas.length?'var(--red)':'var(--ink)','bad')}
+  </div>`;
+  const aviso=d.cuadro&&(d.cuadro.cumplidas!==s.cumplidas||d.cuadro.noCumplidas!==s.noCumplidas)
+    ?`<div class="sol-aviso">ℹ El cuadro de resumen del Excel (arriba a la derecha) no coincide con las filas: dice <b>${d.cuadro.cumplidas}</b> cumplidas y <b>${d.cuadro.noCumplidas}</b> no cumplidas, pero las filas tienen <b>${s.cumplidas}</b> y <b>${s.noCumplidas}</b>. Puede haber quedado copiado del mes anterior. Este reporte cuenta las filas.</div>`:'';
+  // Por categoría, con la meta de días
+  const cats=solRepAgrupar(d.filas,'categoria');
+  const metaDe=k=>{const c=ASG_CATEGORIAS.find(x=>x[0]===k);return c?(c[1]===null?'Sin fecha':c[1]+' días'):'—'};
+  const catHTML=`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Categoría</th><th>Solicitudes</th><th>Meta</th><th>Días prom.</th><th>Cumplidas</th><th>No cumplidas</th><th>Anuladas</th><th style="width:120px">Cumplimiento</th></tr></thead><tbody>
+    ${cats.map(c=>`<tr><td style="text-align:left;font-weight:700">${e(c.k)}</td><td style="font-weight:700">${c.n}</td><td>${metaDe(c.k)}</td><td class="mono">${solRepNum(c.dias)}</td><td style="color:var(--green);font-weight:700">${c.c}</td><td style="color:var(--red);font-weight:700">${c.nc}</td><td>${c.an}</td><td>${solRepBarra(c.cum)}</td></tr>`).join('')}</tbody></table></div>`;
+  // Por licitador
+  const lic=solRepAgrupar(d.filas,'licitador');
+  const licHTML=`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Licitador</th><th>Asignadas</th><th>Enviadas</th><th>Sin fecha de envío</th><th>Días prom.</th><th>Cumplidas</th><th>No cumplidas</th><th style="width:120px">Cumplimiento</th></tr></thead><tbody>
+    ${lic.map(c=>`<tr><td style="text-align:left"><span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap"><span class="mcard-ava2" data-name="${e(c.k)}" style="width:24px;height:24px;font-size:9px"></span>${e(c.k)}</span></td><td style="font-weight:700">${c.n}</td><td>${c.env}</td><td style="${c.pend?'color:var(--amber);font-weight:700':''}">${c.pend}</td><td class="mono">${solRepNum(c.dias)}</td><td style="color:var(--green);font-weight:700">${c.c}</td><td style="color:var(--red);font-weight:700">${c.nc}</td><td>${solRepBarra(c.cum)}</td></tr>`).join('')}</tbody></table></div>`;
+  // Por comercial y clientes (barras)
+  const barras=(lista,max)=>{const top=lista.slice(0,max),m=Math.max(1,...top.map(x=>x.n));return `<div class="sol-fn">`+top.map(x=>`<div class="rp-fn-row"><span class="rp-fn-l" title="${e(x.k)}">${e(x.k)}</span><span class="rp-fn-bar"><span style="width:${Math.max(x.n/m*100,8)}%;background:var(--macc)"><b>${x.n}</b></span></span><span class="rp-fn-n">${Math.round(x.n/s.total*100)}%</span></div>`).join('')+'</div>'};
+  const com=solRepAgrupar(d.filas,'comercial'),cli=solRepAgrupar(d.filas,'cliente');
+  // Detenciones
+  const det=SOL_DETENCIONES.map(([,,m])=>{const l=[];d.filas.forEach(x=>x.det.filter(y=>y.m===m).forEach(y=>l.push(y)));return {m,n:l.length,dias:l.reduce((a,y)=>a+y.dias,0),abiertas:l.filter(y=>y.abierta).length}}).filter(x=>x.n);
+  const detHTML=det.length?`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Motivo</th><th>Veces</th><th>Días detenidas</th><th>Promedio</th><th>Siguen detenidas</th></tr></thead><tbody>
+    ${det.map(x=>`<tr><td style="text-align:left;font-weight:700">${e(x.m)}</td><td>${x.n}</td><td class="mono">${x.dias}</td><td class="mono">${solRepNum(x.dias/x.n)}</td><td style="${x.abiertas?'color:var(--amber);font-weight:700':''}">${x.abiertas}</td></tr>`).join('')}</tbody></table></div>`
+    :`<div class="hc-empty">Ninguna solicitud se detuvo este mes</div>`;
+  return `${nav}
+  <div class="sol-fuente">📄 ${e(R.archivo||'')} · leído ${new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})} · el archivo no se modifica</div>
+  ${aviso}${cards}
+  <div class="rp-box"><div class="rp-box-t">Por categoría</div><div class="rp-box-s">Meta de días según la categoría (S-S 2 · P.P 3 · P.G 15 · P.E sin fecha fija)</div>${catHTML}</div>
+  <div class="rp-box"><div class="rp-box-t">Por licitador</div><div class="rp-box-s">Solicitudes asignadas en el mes y cómo terminaron</div>${licHTML}</div>
+  <div class="rp-two">
+    <div class="rp-box"><div class="rp-box-t">Por comercial</div><div class="rp-box-s">Quién trajo las solicitudes</div>${barras(com,10)}</div>
+    <div class="rp-box"><div class="rp-box-t">Clientes con más solicitudes</div><div class="rp-box-s">Los 8 primeros de ${cli.length} clientes</div>${barras(cli,8)}</div>
+  </div>
+  <div class="rp-box"><div class="rp-box-t">Detenciones</div><div class="rp-box-s">Por qué se frenaron las cotizaciones y cuántos días se perdieron</div>${detHTML}</div>`;
+}
+// Panel derecho: lo que hay que mirar (sin enviar con fecha vencida, sin enviar y no cumplidas)
+function solRepDetalleHTML(){
+  const {mes,year}=solRepMes();const R=(App._solRep||{})[solRepClave(year,mes)];
+  if(!R||R.estado!=='ok')return `<div class="od-empty-detail"><div class="od-empty-ic">📋</div><div style="font-size:15px;font-weight:700;margin-top:12px">Control de solicitudes</div><div style="font-size:12.5px;color:var(--ink3);margin-top:5px">Aquí verás lo que necesita atención</div></div>`;
+  const s=solRepStats(R.datos),hoy=asgIso(asgHoy());
+  const item=x=>{const venc=x.entrega&&x.entrega<hoy&&!x.enviada;return `<div class="sol-item${venc?' venc':''}">
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e(x.cliente.toUpperCase())}</span><span class="sol-cat">${e(x.categoria)}</span></div>
+    <div style="display:flex;align-items:center;gap:7px;margin-top:5px;font-size:11px;color:var(--ink2)"><span class="mcard-ava2" data-name="${e(x.licitador)}" style="width:18px;height:18px;font-size:7.5px"></span>${e(x.licitador.split(' ')[0])}<span style="flex:1"></span><span class="mono" style="color:${venc?'var(--red)':'var(--ink3)'};font-weight:${venc?700:500}">${x.enviada?'Enviada '+solRepFmtF(x.enviada)+(x.dias!==null?' · '+x.dias+' d':''):'Entrega '+solRepFmtF(x.entrega)}</span></div>
+    ${x.obs?`<div style="font-size:11px;color:var(--ink3);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e(x.obs)}">${e(x.obs)}</div>`:''}
+  </div>`};
+  const pend=[...s.pendientes].sort((a,b)=>String(a.entrega||'9').localeCompare(String(b.entrega||'9')));
+  const nc=R.datos.filas.filter(x=>x.estado==='No cumplida');
+  return `<div class="cg-detail-body">
+    <div class="cg-sec-t" style="display:flex;justify-content:space-between"><span>⏳ Sin fecha de envío</span><span class="cg-off-total">${pend.length}</span></div>
+    ${pend.length?pend.map(item).join(''):'<div class="hc-empty">Todas las solicitudes del mes tienen fecha de envío</div>'}
+    <div class="cg-sec-t" style="display:flex;justify-content:space-between;margin-top:18px"><span>✕ No cumplidas</span><span class="cg-off-total">${nc.length}</span></div>
+    ${nc.length?nc.map(item).join(''):'<div class="hc-empty">Ninguna fuera de plazo</div>'}
+  </div>`;
+}
+// Descarga el reporte del mes en Excel: resumen, tablas y el detalle de cada solicitud
+function solRepExcel(){
+  const {mes,year}=solRepMes();const R=(App._solRep||{})[solRepClave(year,mes)];
+  if(!R||R.estado!=='ok'){toast('Primero espera a que se lea el archivo del mes','err');return}
+  const d=R.datos,s=solRepStats(d),wb=XLSX.utils.book_new();
+  const hoja=(nombre,filas)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(filas),nombre);
+  hoja('Resumen',[[`Reporte de solicitudes · ${REP_M[mes]} ${year}`],[`Archivo: ${R.archivo||''}`],[],
+    ['Solicitudes',s.total],['Enviadas',s.enviadas],['Cumplidas',s.cumplidas],['No cumplidas',s.noCumplidas],['Anuladas',s.anuladas],
+    ['Cumplimiento (%)',s.cumplimiento??''],['Días promedio (inicio a envío)',s.diasProm===null?'':Math.round(s.diasProm*10)/10],['Sin fecha de envío',s.pendientes.length],['Sin fecha de envío y con la entrega vencida',s.vencidas.length]]);
+  const tabla=(clave,titulo)=>[[titulo,'Solicitudes','Enviadas','Sin fecha de envío','Días prom.','Cumplidas','No cumplidas','Anuladas','Cumplimiento (%)'],
+    ...solRepAgrupar(d.filas,clave).map(c=>[c.k,c.n,c.env,c.pend,c.dias===null?'':Math.round(c.dias*10)/10,c.c,c.nc,c.an,c.cum??''])];
+  hoja('Por categoría',tabla('categoria','Categoría'));
+  hoja('Por licitador',tabla('licitador','Licitador'));
+  hoja('Por comercial',tabla('comercial','Comercial'));
+  hoja('Por cliente',tabla('cliente','Cliente'));
+  hoja('Detalle',[['Fila','Ítem','Registro','Categoría','Cliente','Licitador','Comercial','Asignación','Entrega','Enviada','Días','Estado','Detenciones','Observaciones'],
+    ...d.filas.map(x=>[x.fila,x.item??'',x.registro,x.categoria,x.cliente,x.licitador,x.comercial,x.asignacion,x.entrega,x.enviada,x.dias??'',x.estado,x.det.map(y=>`${y.m} (${y.dias} d${y.abierta?', sigue':''})`).join('; '),x.obs])]);
+  const arr=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Reporte solicitudes ${REP_M[mes]} ${year}.xlsx`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast('Reporte descargado','ok');
 }
 
 function repMensualHTML(){
@@ -7351,6 +7648,7 @@ function vAjustes(){
     </div>
   </div>
   ${isAdmin?`<div id="respWrap">${respTarjetaHTML()}</div>`:''}
+  ${isAdmin?`<div id="espWrap">${espTarjetaHTML()}</div>`:''}
 
   <!-- API Key — solo visible cuando IA está activada -->
   ${App.iaVisible?`
@@ -7723,6 +8021,7 @@ function vCargaEquipo(){
     <button class="btn btn-sm" id="ceExport" style="min-height:40px">⭳ Exportar</button></div>
     <div class="ce-seg">
       <button class="ce-seg-btn${tab==='carga'?' on':''}" data-cetab="carga">📊 Carga</button>
+      <button class="ce-seg-btn${tab==='revision'?' on':''}" data-cetab="revision">👁 Revisión <span class="cg-vista-n">${cgEnRevision().length}</span></button>
       <button class="ce-seg-btn${tab==='actividad'?' on':''}" data-cetab="actividad">⚡ Actividad</button>
     </div>`;
 
@@ -7807,6 +8106,23 @@ function vCargaEquipo(){
         <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:7px">${ests.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink3)"><span class="k-dot" style="background:${ESTADO_COLORS[x.s]||'#52606e'}"></span>${e(x.s)} ${x.n}</span>`).join('')}</div>`:''}
         ${(venc||urg)?`<div style="display:flex;gap:7px;margin-top:11px">${venc?`<span class="ce-alert red">⚠ ${venc} vencida${venc!==1?'s':''}</span>`:''}${urg?`<span class="ce-alert amber">⏰ ${urg} urge${urg!==1?'n':''} 48h</span>`:''}</div>`:''}
       </div>`}).join('')}`;
+  }
+
+  else if(tab==='revision'){
+    const list=cgEnRevision(),g=cgRevisionGrupos(list);
+    const card=o=>`<div class="mcard" data-oid="${o.id}">
+      <div class="mcard-top">
+        <span class="mcard-num">${o.link?`<a href="#" class="offer-link" data-link="${e(o.link)}" style="color:var(--blue);text-decoration:none;font-weight:700">${e(o.numero||'SIN Nº')} 🔗</a>`:e(o.numero||'SIN Nº')}</span>
+        <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
+      </div>
+      <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
+      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+      <div class="mcard-meta"><span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2)"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:20px;height:20px;font-size:8.5px"></span>${e(o.responsable||'Sin licitador')}</span>${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
+    </div>`;
+    const sec=(ic,t,arr,col)=>arr.length?`<div class="cg-off-sep"><span style="color:${col}">${ic} ${t}</span><span class="cg-off-n">${arr.length}</span></div><div class="mlist">${arr.map(card).join('')}</div>`:'';
+    body=list.length
+      ?sec('⚠','Vencidas',g.venc,'var(--red)')+sec('🔥','Vencen en 48 h',g.prox,'var(--amber)')+sec('✓','Al día',g.dia,'var(--green)')
+      :`<div class="ce-mcard" style="text-align:center;color:var(--ink3);border-left-color:var(--border2)">No hay ofertas esperando revisión 🎉</div>`;
   }
 
   else { // actividad
@@ -7942,15 +8258,50 @@ function vCargaDesktop(){
     </div>`;
   }).join('');
 
+  const enRev=cgEnRevision();
+  const vista=App.cgVista==='revision'?'revision':'licitador';
+  const tabs=`<div class="ce-seg cg-vistas" role="tablist">
+    <button class="ce-seg-btn${vista==='licitador'?' on':''}" data-cgvista="licitador" role="tab" aria-selected="${vista==='licitador'}">👥 Por licitador</button>
+    <button class="ce-seg-btn${vista==='revision'?' on':''}" data-cgvista="revision" role="tab" aria-selected="${vista==='revision'}">👁 En revisión <span class="cg-vista-n">${enRev.length}</span></button>
+  </div>`;
+
   return `
-  <div class="ph"><div><div class="ph-title">Carga de trabajo</div><div class="ph-sub">Quién tiene qué, y quién necesita ayuda</div></div>
+  <div class="ph"><div><div class="ph-title">Carga de trabajo</div><div class="ph-sub">${vista==='revision'?'Todas las ofertas que esperan revisión':'Quién tiene qué, y quién necesita ayuda'}</div></div>
     <button class="btn btn-sm" id="cgExport" style="min-height:38px">⬇ Exportar</button>
   </div>
-  ${summary}
+  ${tabs}
+  ${vista==='revision'?cgRevisionResumen(enRev):summary}
   <div class="cg-md2">
-    <div class="cg-acc-list">${rows}</div>
+    <div class="cg-acc-list">${vista==='revision'?cgRevisionLista(enRev):rows}</div>
     <aside class="cg-detail cg-detail-md">${odDetailHTML()}</aside>
   </div>`;
+}
+
+// Ofertas en estado Revisión de todo el equipo (vista de administradores), las más urgentes primero
+function cgEnRevision(){
+  const urg=o=>{const d=daysUntil(o.fechaLimite);return d===null?9999:d};
+  return App.offers.filter(o=>o.estado==='Revisión').sort((a,b)=>urg(a)-urg(b)||String(a.numero||'').localeCompare(String(b.numero||'')));
+}
+function cgRevisionGrupos(list){
+  const g={venc:[],prox:[],dia:[]};
+  list.forEach(o=>{const d=daysUntil(o.fechaLimite);if(d!==null&&d<0)g.venc.push(o);else if(d!==null&&d<=2)g.prox.push(o);else g.dia.push(o);});
+  return g;
+}
+function cgRevisionResumen(list){
+  const g=cgRevisionGrupos(list);
+  const lic=new Set(list.map(o=>o.responsable||'')).size;
+  return `<div class="cg-summary">
+    <div class="cg-sum-fig"><div class="cg-sum-n">${list.length}</div><div class="cg-sum-l">En revisión</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n" style="color:var(--red)">${g.venc.length}</div><div class="cg-sum-l">Vencida${g.venc.length!==1?'s':''}</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n" style="color:var(--amber)">${g.prox.length}</div><div class="cg-sum-l">Vencen en 48 h</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n">${lic}</div><div class="cg-sum-l">Licitador${lic!==1?'es':''}</div></div>
+  </div>`;
+}
+function cgRevisionLista(list){
+  if(!list.length)return `<div class="hc-empty" style="padding:28px 12px">No hay ofertas esperando revisión 🎉</div>`;
+  const g=cgRevisionGrupos(list);
+  const sec=(ic,t,arr,col)=>arr.length?`<div class="cg-off-sep"><span style="color:${col}">${ic} ${t}</span><span class="cg-off-n">${arr.length}</span></div>${arr.map(o=>cgOfferCard(o,{resp:true})).join('')}`:'';
+  return `<div class="cg-rev-list">${sec('⚠','Vencidas',g.venc,'var(--red)')}${sec('🔥','Vencen en 48 h',g.prox,'var(--amber)')}${sec('✓','Al día',g.dia,'var(--green)')}</div>`;
 }
 
 function vCargaPersonal(){
@@ -7995,13 +8346,17 @@ function vCargaPersonal(){
   </div>`;
 }
 
-function cgOfferCard(o){
+function cgOfferCard(o,opt){
   const[vc,vl]=odVence(o);
   const sc=cgStageColor(o.estado), sic=cgStageIcon(o.estado);
+  const conResp=opt&&typeof opt==='object'&&opt.resp;
   return `<div class="cg-off" data-oid="${o.id}" style="border-left:5px solid ${sc}">
     <div class="cg-off-top">
       <span class="cg-off-stage" style="background:${sc}">${sic} ${e(o.estado)}</span>
-      <span class="od-id">${e(o.numero||'SIN Nº')}</span>
+      ${o.link
+        ?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link)}" title="Abrir hipervínculo: ${e(o.link)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">🔗</span></a>`
+        :`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}
+      ${conResp?`<span class="cg-off-resp" title="Licitador"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:20px;height:20px;font-size:8.5px"></span>${e(o.responsable||'Sin licitador')}</span>`:''}
       <span style="flex:1"></span>
       ${vl!=='—'?`<span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:700;color:${vc};flex-shrink:0">${vl}</span>`:''}
     </div>
@@ -8115,7 +8470,7 @@ function vCarga(){
     </div>`})()}
     <div class="mlist">${list.map(o=>`<div class="mcard" data-oid="${o.id}">
       <div class="mcard-top">
-        <span class="mcard-num">${o.numero==='SIN OFERTA'?'<span style="color:#9333ea;font-weight:700">SIN OFERTA</span>':e(o.numero||'')}</span>
+        <span class="mcard-num">${o.numero==='SIN OFERTA'?'<span style="color:#9333ea;font-weight:700">SIN OFERTA</span>':o.link?`<a href="#" class="offer-link" data-link="${e(o.link)}" style="color:var(--blue);text-decoration:none;font-weight:700">${e(o.numero||'')} 🔗</a>`:e(o.numero||'')}</span>
         <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
       </div>
       <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
@@ -8614,8 +8969,15 @@ function vForm(offer){
 
   <div class="fsec">Identificación</div>
   <div class="fgrid">
-    <div class="fgroup"><label class="flabel">Comercial *</label><input type="text" name="comercial" id="comercialInput" class="finput" required list="comercialList" autocomplete="off" value="${v('comercial')||(App.currentUser.rol==='com'?e(App.currentUser.nombre):'')}">
-      <datalist id="comercialList">${(()=>{const s=new Set(App.offers.map(o=>(o.comercial||'').trim()).filter(Boolean));App.users.filter(u=>u.rol==='com').forEach(u=>s.add(u.nombre));return [...s].sort((a,b)=>a.localeCompare(b))})().map(cm=>`<option value="${e(cm)}">`).join('')}</datalist>
+    <div class="fgroup"><label class="flabel">Comercial *</label>${(()=>{
+      // Lista cerrada: la oferta guardada con otra escritura se muestra ya con el nombre correcto de la lista
+      const raw=String(offer?.comercial??'').trim();
+      const sel=raw?comercialCanonico(raw):(App.currentUser.rol==='com'?comercialCanonico(App.currentUser.nombre):'');
+      const desconocido=raw&&!sel;
+      return `<select name="comercial" id="comercialInput" class="fselect" required>
+        <option value="" ${sel?'':'selected'} disabled>${desconocido?`Elige uno (hoy dice «${e(raw)}»)`:'Elige el comercial'}</option>
+        ${COMERCIALES.map(cm=>`<option value="${e(cm)}" ${sel===cm?'selected':''}>${e(cm)}</option>`).join('')}
+      </select>`})()}
     </div>
     <div class="fgroup"><label class="flabel">Responsable *</label><input type="text" name="responsable" class="finput" required value="${v('responsable')||e(App.currentUser.nombre)}"></div>
     <div class="fgroup fspan">
@@ -8986,6 +9348,9 @@ function attachReporteDesktop(){
     repSetGoal(n);toast('Meta anual actualizada','ok');render();
   });
   document.getElementById('repPDF')?.addEventListener('click',()=>repPrint());
+  document.getElementById('solRepXlsx')?.addEventListener('click',()=>solRepExcel());
+  document.getElementById('solRepRecargar')?.addEventListener('click',()=>{const {mes,year}=solRepMes();const pm=mes===0?11:mes-1,py=mes===0?year-1:year;App._solRep=App._solRep||{};delete App._solRep[solRepClave(year,mes)];delete App._solRep[solRepClave(py,pm)];render();});
+  if(App.repTab==='sol')fillAvatars(document.querySelector('.rp-wrap')||undefined);
   bindDetail();
 }
 
@@ -8996,9 +9361,10 @@ function repPrint(){
   const year=App.reporteMes?.year??new Date().getFullYear();
   const mes=App.reporteMes?.mes??new Date().getMonth();
   const esAnual=App.repTab==='anio';
-  const titulo=esAnual?`Dashboard anual`:`Reporte mensual`;
+  const esSol=App.repTab==='sol';
+  const titulo=esSol?`Control de solicitudes`:esAnual?`Dashboard anual`:`Reporte mensual`;
   const periodo=esAnual?`${year}`:`${REP_M[mes]} ${year}`;
-  const quien=App.currentUser.rol==='administrador'?'Consolidado · todos los responsables':e(App.currentUser.nombre);
+  const quien=esSol?'Consolidado · todos los licitadores':App.currentUser.rol==='administrador'?'Consolidado · todos los responsables':e(App.currentUser.nombre);
   const hoy=new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
   const hora=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
   const logo=document.getElementById('ph-logo-gim')?.src||'';
@@ -9006,7 +9372,14 @@ function repPrint(){
 
   // Resumen ejecutivo
   let kpis=[],extra='';
-  if(esAnual){
+  if(esSol){
+    const R=(App._solRep||{})[solRepClave(year,mes)];
+    if(!R||R.estado!=='ok'){toast('Primero espera a que se lea el archivo del mes','err');return;}
+    const s=solRepStats(R.datos);
+    kpis=[['Solicitudes',s.total,'#2B2420'],['Enviadas',s.enviadas,'#2563eb'],['Cumplidas',s.cumplidas,'#0f7a3d'],
+      ['No cumplidas',s.noCumplidas,'#c2280f'],['Cumplimiento',s.cumplimiento===null?'—':s.cumplimiento+'%','#0f7a3d'],['Días promedio',solRepNum(s.diasProm),'#b45309']];
+    extra=`<div class="pr-note"><b>Sin fecha de envío:</b> ${s.pendientes.length} (${s.vencidas.length} con la entrega vencida) · <b>Anuladas:</b> ${s.anuladas} · <b>Archivo:</b> ${e(R.archivo||'')}</div>`;
+  }else if(esAnual){
     const ms=Array.from({length:12},(_,m)=>repStats(`${year}-${String(m+1).padStart(2,'0')}`,pool));
     const sum=k=>ms.reduce((a,s)=>a+(typeof s[k]==='number'?s[k]:s[k].length),0);
     const montoEq=ms.reduce((a,s)=>a+s.montoEq,0);
@@ -9123,6 +9496,7 @@ function attachCargaDesktop(){
   const openCgOffer=id=>{App.selOffer=id;const a=document.querySelector('.cg-detail');if(a)a.innerHTML=odDetailHTML();document.querySelectorAll('.cg-off.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll(`.cg-off[data-oid="${id}"]`).forEach(x=>x.classList.add('sel'));fillAvatars(document.querySelector('.cg-detail')||undefined);bindDet();};
   document.querySelectorAll('.cg-off[data-oid]').forEach(c=>c.addEventListener('click',ev=>{ev.stopPropagation();App.selOffer=c.dataset.oid;const a=document.querySelector('.cg-detail');if(a)a.innerHTML=odDetailHTML();document.querySelectorAll('.cg-off.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');fillAvatars(document.querySelector('.cg-detail')||undefined);bindDet();}));
   document.getElementById('cgExport')?.addEventListener('click',()=>{if(typeof saveXLSX==='function')saveXLSX();else toast('Exportando…','ok');});
+  document.querySelectorAll('[data-cgvista]').forEach(b=>b.addEventListener('click',()=>{if(App.cgVista===b.dataset.cgvista)return;App.cgVista=b.dataset.cgvista;render();}));
   bindDet();
 }
 function cgBindDetail(upd){
@@ -9158,6 +9532,8 @@ function attachOfertasDesktop(){
     const el=document.getElementById(id);if(el)el.addEventListener('change',ev=>{App.filters[key]=ev.target.value;render();});
   });
   document.getElementById('odClear')?.addEventListener('click',()=>{App.filters={query:'',estado:'All',prioridad:'All',comercial:'All',cliente:'All',responsable:'All',descripcion:''};render();});
+  document.getElementById('odClearAll')?.addEventListener('click',()=>{App.filters={query:'',estado:'All',prioridad:'All',comercial:'All',cliente:'All',responsable:'All',descripcion:''};render();});
+  document.querySelectorAll('[data-fclear]').forEach(x=>x.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();App.filters[x.dataset.fclear]='All';render();}));
   // Toggle tabla/proyectos
   document.querySelectorAll('[data-lm2]').forEach(b=>b.addEventListener('click',()=>{App.listMode2=b.dataset.lm2;render();}));
   // Vista Proyectos: expandir/colapsar, seleccionar versión, nueva ACT
@@ -10327,7 +10703,7 @@ function attachEvents(){
       });
       const patch={
         numero,
-        comercial:formData.comercial?.trim()||'',
+        comercial:comercialCanonico(formData.comercial)||formData.comercial?.trim()||'',
         cliente:formData.cliente?.trim()||'',
         asunto:formData.asunto?.trim()||'',
         descripcion:formData.descripcion?.trim()||'',
@@ -10563,6 +10939,7 @@ function attachEvents(){
   document.getElementById('fbSyncBtn')?.addEventListener('click',()=>fbSync(false));
   // Respaldo en la red (solo app de escritorio, administrador)
   if(typeof attachRespaldo==='function')attachRespaldo();
+  if(typeof attachEspejo==='function')attachEspejo();
   document.getElementById('fbToggleBtn')?.addEventListener('click',()=>{
     if(!FB_ENABLED&&!db)fbInit();
     FB_ENABLED=!FB_ENABLED;
@@ -10856,7 +11233,7 @@ function asgUsuarioPorNombre(nombre,roles){
 }
 function asgLicitadores(){const s=new Map();App.users.filter(u=>u.rol==='usuario'||u.rol==='administrador').forEach(u=>{if(!s.has(asgNorm(u.nombre)))s.set(asgNorm(u.nombre),u.nombre)});return [...s.values()].sort((a,b)=>a.localeCompare(b))}
 function asgComerciales(){
-  const s=new Set(App.users.filter(u=>u.rol==='com').map(u=>u.nombre));
+  const s=new Set(COMERCIALES); // la misma lista cerrada del formulario de ofertas
   if(App.asg&&App.asg.info&&App.asg.info.prueba&&App.currentUser)s.add(App.currentUser.nombre); // modo prueba: uno mismo como comercial
   return [...s].sort((a,b)=>a.localeCompare(b));
 }
@@ -10890,7 +11267,7 @@ async function asgCargarCorreo(fuente){
       f.descripcion=p.asunto;f.contacto=asgContacto(p.original.nombre);
       f.cliente=asgSugerirCliente(p.original.correo,A.control&&!A.control.error?A.control:null);
       const com=p.comercial?asgUsuarioPorNombre(p.comercial.nombre,['com']):null;
-      f.comercial=com?com.nombre:(p.comercial?p.comercial.nombre:'');
+      f.comercial=comercialCanonico(com?com.nombre:(p.comercial?p.comercial.nombre:''))||(com?com.nombre:(p.comercial?p.comercial.nombre:''));
       if(!f.fechaManual)f.fechaLimite=asgFechaLimite(f.categoria);
       toast('Correo leído: revisa y completa los datos','ok');
     }
@@ -11548,14 +11925,990 @@ function attachRespaldo(){
 }
 
 // ══════════════════════════════════════════════════════
+//  CARPETA EN VIVO (pasos 2 y 3 de la base de datos propia) — solo en la app de escritorio
+//  Las ofertas quedan también en la carpeta de red, a pocos segundos de cada cambio. Firebase sigue funcionando igual.
+//  - 3A: cada app escribe en la carpeta, en su propio archivo y campo por campo, lo mismo que guarda en Firebase.
+//    Cuando Firebase lo recibe, lo anota ("confirmado"): así se sabe qué cambios de la carpeta le faltan a Firebase.
+//  - Un PC de administrador hace de "puente": copia a la carpeta lo que llega de Firebase y no vino por la carpeta.
+//  - 3B: cada app lee la carpeta cada 5 s. Si la carpeta tiene algo más nuevo que lo que llegó de Firebase
+//    (por ejemplo, porque Firebase no responde), eso es lo que se muestra en pantalla.
+//  - 3C: si un cambio de oferta se queda solo en la carpeta (por ejemplo, ese PC no tenía internet y se cerró), el puente
+//    lo sube a Firebase a los 2 minutos: solo los campos que faltan, revisando que nadie los haya cambiado. Nunca borra.
+//  - 3D: usuarios (sin contraseñas), clientes, metas y tasa también quedan en la carpeta. De la carpeta solo se muestran
+//    clientes, metas, tasa y la hora de entrada y salida de los usuarios: nunca permisos, contraseñas ni el ingreso.
+//  - Gana el cambio más reciente de cada campo. Nunca redibuja mientras alguien está llenando un formulario.
+// ══════════════════════════════════════════════════════
+const ESP_KEYS={activo:'gim_esp_activo',pend:'gim_esp_pend',cachet:'gim_esp_cachet'};
+const ESP_CICLO=5000,ESP_LATIDO=30000,ESP_TOMAR=30000,ESP_EN_CAMINO=60000,ESP_FOTO_DIAS=7,ESP_MAX_PEND=5000,ESP_LOTE_BYTES=1500000,ESP_COL='ofertas';
+const ESP_GRACIA=8000,ESP_SIN_CONF=15000,ESP_TODO_CADA=5*60e3;
+// 3C (subir a Firebase) y 3D (otros datos)
+const ESP_OTRAS=['usuarios','clientes','config','tasaHist','claves'],ESP_CONFIG=['metas','tasa'];
+// B1: huellas de contraseña (solo existen en la carpeta, nunca en Firebase). Nunca la contraseña, solo su huella PBKDF2.
+const ESP_HUELLA={a:'pbkdf2-sha256',i:600000,bytes:32};
+// Colecciones completas que escucha el espejo (además de config/metas y config/tasa). tasaHist: solo se copia, no se muestra
+const ESP_COLS_O=['usuarios','clientes','tasaHist'];
+const ESP_SUBIR_ESPERA=120000,ESP_SUBIR_MAX=20,ESP_SUBIR_CADA=60000,ESP_SUBIR_VIEJO=3*864e5,ESP_SUBIR_TIEMPO=20000;
+const ESP_ERR={SIN_CARPETA:'No hay carpeta configurada',SIN_ACCESO:'No hay acceso a la carpeta (¿estás en la red de la empresa?)',TIMEOUT:'El servidor no responde',
+  ERROR_ESCRITURA:'No se pudo escribir en la carpeta',VERIFICACION:'Lo escrito no coincidió al volver a leerlo',JSON_INVALIDO:'Datos mal armados',MUY_GRANDE:'Demasiado grande',
+  PARAMETRO:'Datos no válidos',NO_PERMITIDO:'No permitido',NO_EXISTE:'La carpeta todavía no existe',ERROR:'Error'};
+// Lo que dice Firebase ahora (se mantiene con cada aviso de la escucha en vivo; solo en la app de escritorio)
+// _espFbT: cuándo vio este PC cambiar cada campo en Firebase (lo de la primera lectura no tiene hora)
+// _espFbT0: hora de la primera lectura completa de Firebase en esta sesión
+const _espFb=new Map(),_espFbCambiados=new Set(),_espFbT=new Map(),_espFbVisto=new Map(),_espSinConf=new Map();
+let _espFbServidor=false,_espFbTodo=true,_espFbInicial=true,_espFbT0=null;
+// 3D: lo mismo para usuarios (sin contraseñas), clientes, metas y tasa, con llave "colección/id".
+// _espOSt: por cada escucha (usuarios, clientes, config/metas, config/tasa), si ya respondió el servidor y a qué hora
+const _espFbO=new Map(),_espFbTO=new Map(),_espFbCambiadosO=new Set(),_espFbVistoO=new Map(),_espOSt=new Map();
+let _espOUnsub=[],_espFbTodoO=true;
+let ESP=null;
+function espApi(){return window.gimEscritorio&&window.gimEscritorio.espejo}
+function espEsAdmin(){return App.currentUser?.rol==='administrador'}
+// Corre para todos los que tienen la app de escritorio; la tarjeta y el puente son solo de administradores
+function espDisponible(){return !!espApi()&&!!App.currentUser}
+function espActivo(){return espDisponible()&&localStorage.getItem(ESP_KEYS.activo)!=='0'}
+function espNuevo(){return {inst:(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,''),
+  fase:'inicio',error:'',pc:'',w:'',carpeta:'',prueba:false,est:new Map(),pos:{},foto:null,fotoMtime:0,offset:0,
+  puente:false,puenteInfo:null,cola:[],env:new Map(),envId:new Map(),seq:0,dif:new Map(),difN:0,adelante:0,camino:0,archivos:[],
+  sup:new Set(),tocados:new Set(),todo:true,ultTodo:0,base:null,baseT:0,
+  otras:new Map(),envIdO:new Map(),tocadosO:new Set(),todoO:true,supO:new Set(),agregadosO:new Set(),baseO:new Map(),
+  difO:new Map(),difON:0,adelO:0,caminoO:0,confirmadas:new Set(),
+  subiendo:false,ultSubir:0,porSubir:0,subirEspera:0,subirViejas:0,subirPermiso:false,
+  st:{leidas:0,malas:0,escritas:0,ultLinea:0,ultLectura:0,retraso:null,fallo:'',freno:'',frenoO:'',subidas:0,ultSubida:0,subirFreno:'',subirError:''},t:null,ocupado:false,
+  ultLatido:0,ultTomar:0,ultReloj:0,ultArranque:0,ultComparar:0,cambio:true,html:''}}
+function espAhora(){return Date.now()+(ESP?ESP.offset:0)}
+// JSON estable (mismas llaves en el mismo orden) para comparar valores
+function espJ(v){
+  if(v===undefined)return 'u';
+  if(v===null||typeof v!=='object')return JSON.stringify(v);
+  if(Array.isArray(v))return '['+v.map(espJ).join(',')+']';
+  return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+espJ(v[k])).join(',')+'}';
+}
+// Cada cambio lleva su hora y una firma; gana el más reciente (a igual hora, la firma desempata)
+function espFirma(L){return `${L.w}|${L.s}|${String(L.n).padStart(9,'0')}`}
+function espMayor(t,k,t2,k2){return t>t2||(t===t2&&k>k2)}
+function espAplicarDoc(d,L,k){
+  if(L.op==='ok'){ // Firebase ya recibió ese cambio: deja de contar como "solo en la carpeta"
+    // (el puente también anota cambios de otro PC: rw y rs dicen de quién era)
+    const fk=`${L.rw!=null?L.rw:L.w}|${L.rs!=null?L.rs:L.s}|${String(L.r).padStart(9,'0')}`;
+    for(const c of Object.keys(d.f)){const a=d.f[c];if(a.o&&a.k===fk){const {o,...r}=a;d.f[c]=r}}
+    return;
+  }
+  if(L.op==='del'){if(espMayor(L.t,k,d.d,d.dk)){d.d=L.t;d.dk=k}return}
+  const app=L.o==='app'; // escrito por una app y todavía sin confirmar en Firebase
+  for(const c of Object.keys(L.f||{})){const a=d.f[c];if(!a||espMayor(L.t,k,a.t,a.k))d.f[c]=app?{v:L.f[c],t:L.t,k,o:'app'}:{v:L.f[c],t:L.t,k}}
+  for(const c of (Array.isArray(L.x)?L.x:[])){const a=d.f[c];if(!a||espMayor(L.t,k,a.t,a.k))d.f[c]=app?{x:1,t:L.t,k,o:'app'}:{x:1,t:L.t,k}}
+}
+function espValida(L){
+  return L&&L.v===1&&(L.c===ESP_COL||(ESP_OTRAS.includes(L.c)&&(L.c!=='config'||ESP_CONFIG.includes(L.id))))&&
+    typeof L.id==='string'&&L.id&&typeof L.t==='number'&&typeof L.w==='string'&&
+    (L.op==='del'||(L.op==='ok'&&typeof L.r==='number'&&(L.rw==null||typeof L.rw==='string')&&(L.rs==null||typeof L.rs==='string'))||
+     (L.op==='set'&&L.f&&typeof L.f==='object'&&!Array.isArray(L.f)))&&L.t<espAhora()+3600e3; // nada "del futuro"
+}
+function espAplicar(est,L){
+  let d=est.get(L.id);if(!d){d={f:{},d:0,dk:''};est.set(L.id,d)}
+  espAplicarDoc(d,L,espFirma(L));
+}
+// La oferta tal como queda en la carpeta (null si no existe o está borrada)
+function espDoc(d){
+  if(!d)return null;
+  const o={};let hay=false;
+  for(const c of Object.keys(d.f)){const a=d.f[c];if(a.x||!espMayor(a.t,a.k,d.d,d.dk))continue;o[c]=a.v;hay=true}
+  return hay?o:null;
+}
+// Lo que la carpeta sabe de una oferta, contando lo que este PC ya mandó y todavía no ha vuelto a leer
+function espMeta(id){
+  const d=ESP.est.get(id),pend=ESP.envId.get(id);
+  if(!pend||!pend.length)return d||null;
+  const c={f:d?{...d.f}:{},d:d?d.d:0,dk:d?d.dk:''};
+  pend.forEach(L=>espAplicarDoc(c,L,espFirma(L)));
+  return c;
+}
+function espDocCon(id){return espDoc(espMeta(id))}
+function espVivo(M,a){return !!a&&espMayor(a.t,a.k,M.d,M.dk)}
+function espMasNuevo(M){let t=0;for(const a of Object.values(M.f))if(espVivo(M,a)&&a.t>t)t=a.t;return t}
+function espSinConfirmar(M){return Object.values(M.f).some(a=>a.o==='app'&&espVivo(M,a))}
+function espObs(id){let o=_espFbT.get(id);if(!o){o={};_espFbT.set(id,o)}return o}
+function espObsDoc(obs){if(!obs)return null;let t=null;for(const [k,v] of Object.entries(obs))if(k!=='_d'&&(t==null||v>t))t=v;return t}
+// ¿Gana la carpeta en este campo? tF: cuándo vio este PC cambiar ese campo en Firebase (null si no lo vio cambiar).
+// Sin esa hora, gana la carpeta si su cambio es posterior a la lectura de Firebase o si Firebase nunca lo confirmó.
+function espGanaCarpeta(a,tF,T0){return tF!=null?a.t>tF:(a.t>T0||a.o==='app')}
+// Lo que este PC sabe de Firebase para una oferta (sin Firebase en esta sesión: lo último guardado en este PC)
+function espFbLado(id){
+  if(_espFbServidor)return {F:_espFb.get(id),obs:_espFbT.get(id)||null,T0:_espFbT0||0};
+  return {F:ESP.base?ESP.base.get(id):undefined,obs:null,T0:ESP.baseT||0};
+}
+// Qué se muestra de una oferta. raw: los datos (null = no se muestra); carpeta: si algo viene de la carpeta
+function espResolver(id){return espResolverCon(espFbLado(id),espMeta(id))}
+// Lo mismo, dado lo que se sabe de Firebase ({F,obs,T0}) y lo que tiene la carpeta (M). Sirve para ofertas y para lo demás.
+function espResolverCon({F,obs,T0},M){
+  const D=espDoc(M);
+  if(!D){
+    if(F&&F._deleted!==true&&M&&M.d){const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))return {raw:null,carpeta:true}} // la carpeta la borró después
+    return {raw:F||null,carpeta:false};
+  }
+  if(!F){
+    const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+    return (tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))?{raw:D,carpeta:true}:{raw:null,carpeta:false};
+  }
+  const R={...F};let carpeta=false;
+  for(const k of Object.keys(M.f)){
+    const a=M.f[k];if(!espVivo(M,a))continue;
+    const cv=a.x?undefined:a.v;if(espJ(cv)===espJ(F[k]))continue;
+    if(espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0)){if(a.x)delete R[k];else R[k]=a.v;carpeta=true}
+  }
+  return {raw:R,carpeta};
+}
+// Datos crudos → oferta tal como la usa la app (misma conversión que lo que llega de Firebase)
+function espNormal(raw){if(!raw)return null;try{return fbSnapToOffers({docs:[{data:()=>raw}]})[0]||null}catch(_){return null}}
+function espLlave(L){return L.s+'.'+L.n}
+// Lo que este PC mandó y todavía no ha vuelto a leer, por documento (ofertas en envId; lo demás en envIdO, llave "colección/id")
+function espEnv(L,agregar){
+  const k=espLlave(L),m=L.c===ESP_COL?ESP.envId:ESP.envIdO,d=L.c===ESP_COL?L.id:L.c+'/'+L.id;
+  if(agregar){ESP.env.set(k,L);const a=m.get(d)||[];a.push(L);m.set(d,a);return}
+  if(!ESP.env.has(k))return;
+  ESP.env.delete(k);const a=(m.get(d)||[]).filter(x=>espLlave(x)!==k);if(a.length)m.set(d,a);else m.delete(d);
+}
+function espGuardarPend(){try{localStorage.setItem(ESP_KEYS.pend,JSON.stringify(ESP.cola.slice(0,ESP_MAX_PEND)))}catch(_){}}
+
+// ── 3A: lo que esta app guarda en Firebase queda también en la carpeta ──
+function espRenglon(id,op,c=ESP_COL){const E=ESP;return {v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u:App.currentUser?.nombre||'',o:'app',c,id,op}}
+function espEncolar(L){
+  const E=ESP;E.cola.push(L);espEnv(L,true);if(L.c===ESP_COL)E.tocados.add(L.id);else E.tocadosO.add(L.c+'/'+L.id);E.cambio=true;espGuardarPend();
+  if(E.fase==='listo'&&!E.ocupado)setTimeout(espCiclo,0); // se escribe ya, sin esperar la vuelta de 5 s
+}
+// Lo llama fbSaveOffer con exactamente lo que manda a Firebase. Anota solo los campos que cambian.
+function espPropio(id,datos){
+  try{
+    if(!espActivo())return null;
+    espProgramar();const E=ESP;if(!E)return null;
+    const raw=JSON.parse(JSON.stringify(datos)),M=E.fase==='listo'?espMeta(id):null,cur=espDoc(M),f={},x=[];
+    // También van los campos iguales que la carpeta tiene sin confirmar: con este guardado Firebase los recibe
+    for(const k of Object.keys(raw))if(!cur||espJ(raw[k])!==espJ(cur[k])||(M&&M.f[k]&&M.f[k].o==='app'))f[k]=raw[k];
+    if(cur)for(const k of Object.keys(cur))if(!(k in raw))x.push(k);
+    if(!Object.keys(f).length&&!x.length)return null;
+    const L=espRenglon(id,'set');L.f=f;if(x.length)L.x=x;
+    espEncolar(L);_espSinConf.set(espLlave(L),{id,t:Date.now()});
+    return L;
+  }catch(err){console.warn('Espejo (guardar):',err);return null}
+}
+// Firebase recibió el cambio: se anota en la carpeta
+function espConfirmado(L){
+  try{_espSinConf.delete(espLlave(L));if(!ESP||ESP.inst!==L.s)return;const K=espRenglon(L.id,'ok',L.c);K.r=L.n;espEncolar(K)}catch(_){}
+}
+// Firebase rechazó el cambio: la carpeta vuelve a lo que Firebase tiene
+function espRechazado(L){
+  try{
+    _espSinConf.delete(espLlave(L));
+    setTimeout(()=>{try{
+      if(!ESP||ESP.inst!==L.s)return;
+      const lado=L.c===ESP_COL?(_espFbServidor?{F:_espFb.get(L.id)}:null):espFbServidorO(L.c+'/'+L.id);
+      if(!lado)return;
+      const F=lado.F;let K;
+      if(!F)K=espRenglon(L.id,'del',L.c);
+      else{const f={},x=[];for(const k of [...Object.keys(L.f||{}),...(L.x||[])])if(k in F)f[k]=F[k];else x.push(k);K=espRenglon(L.id,'set',L.c);K.f=f;if(x.length)K.x=x}
+      K.o='fb';espEncolar(K);
+    }catch(_){}},2000);
+  }catch(_){}
+}
+// La oferta se borró en Firebase desde esta app
+function espPropioBaja(id){
+  try{
+    if(!espActivo())return;
+    espProgramar();const E=ESP;if(!E)return;
+    if(E.fase==='listo'&&!espDocCon(id))return;
+    espEncolar(espRenglon(id,'del'));
+  }catch(err){console.warn('Espejo (borrar):',err)}
+}
+// ── 3D: lo mismo para usuarios, clientes, metas y tasa. Las contraseñas y claves nunca van a la carpeta. ──
+function espPropioO(c,id,datos){
+  try{
+    if(!espActivo())return null;
+    espProgramar();const E=ESP;if(!E)return null;
+    const key=c+'/'+id,raw=respSinSecretos(JSON.parse(JSON.stringify(respPlano(datos)))),M=E.fase==='listo'?espMetaO(key):null,cur=espDoc(M),f={},x=[];
+    for(const k of Object.keys(raw))if(!cur||espJ(raw[k])!==espJ(cur[k])||(M&&M.f[k]&&M.f[k].o==='app'))f[k]=raw[k];
+    if(cur)for(const k of Object.keys(cur))if(!(k in raw))x.push(k);
+    if(!Object.keys(f).length&&!x.length)return null;
+    const L=espRenglon(id,'set',c);L.f=f;if(x.length)L.x=x;
+    espEncolar(L);_espSinConf.set(espLlave(L),{id:key,t:Date.now()});
+    return L;
+  }catch(err){console.warn('Espejo (guardar):',err);return null}
+}
+function espPropioBajaO(c,id){
+  try{
+    if(!espActivo())return;
+    espProgramar();const E=ESP;if(!E)return;
+    if(E.fase==='listo'&&!espDoc(espMetaO(c+'/'+id)))return;
+    espEncolar(espRenglon(id,'del',c));
+  }catch(err){console.warn('Espejo (borrar):',err)}
+}
+
+// ── 3B: lo que la carpeta tiene más nuevo que Firebase se pone en la lista de ofertas ──
+// No escribe en Firebase ni redibuja: devuelve true si cambió algo (quien la llama decide cuándo redibujar).
+function espSuperponer(){
+  const E=ESP;
+  if(!E||E.fase!=='listo'||!espActivo())return false;
+  try{
+    if(_espFbServidor){if(E.base){E.base=null;E.todo=true}}
+    else if(!E.base){
+      // Sin Firebase en esta sesión: se compara con lo último que este PC guardó de Firebase
+      E.base=new Map(App.offers.map(o=>[String(o.id),o]));E.baseT=Number(localStorage.getItem(ESP_KEYS.cachet))||0;
+      const enCarpeta=[...E.est.values()].filter(d=>espDoc(d)).length;
+      if(E.base.size<enCarpeta*0.5)E.baseT=0; // copia local incompleta: no sirve para dar ofertas por borradas
+      E.todo=true;
+    }
+    const completo=E.todo||!_espFbServidor;
+    const ids=completo?new Set([...(_espFbServidor?_espFb.keys():E.base.keys()),...E.est.keys(),...E.envId.keys()]):new Set([...E.sup,...E.tocados]);
+    E.tocados.clear();E.todo=false;
+    const pos=new Map();App.offers.forEach((o,i)=>pos.set(String(o.id),i));
+    const poner=new Map(),quitar=new Set(),agregar=[],sup=new Set();
+    for(const id of ids){
+      const r=espResolver(id);
+      if(_espFbServidor&&!r.carpeta&&!E.sup.has(id))continue; // coincide con Firebase y no estaba puesta desde la carpeta
+      const fbVista=_espFbServidor?espNormal(_espFb.get(id)):(E.base.get(id)||null);
+      let quiero=fbVista;
+      if(r.carpeta){const v=espNormal(r.raw);if(espJ(v)!==espJ(fbVista)){quiero=v;sup.add(id)}}
+      const llave=String((quiero||fbVista||{id}).id),i=pos.get(llave),cur=i!=null?App.offers[i]:null;
+      if(quiero){if(!cur)agregar.push(quiero);else if(espJ(espNormal(cur))!==espJ(quiero))poner.set(i,quiero)}
+      else if(cur)quitar.add(i);
+    }
+    // Freno de seguridad: nunca se cambian de golpe muchas ofertas en pantalla
+    const graves=poner.size+quitar.size;
+    if(graves>20&&graves>App.offers.length*0.2){E.st.freno=`Se frenó: la carpeta cambiaría ${graves} ofertas de golpe en pantalla`;return false}
+    E.st.freno='';E.sup=sup;
+    if(!poner.size&&!quitar.size&&!agregar.length)return false;
+    let lista=App.offers.map((o,i)=>poner.has(i)?poner.get(i):o);
+    if(quitar.size)lista=lista.filter((o,i)=>!quitar.has(i));
+    App.offers=agregar.length?[...agregar,...lista]:lista;
+    return true;
+  }catch(err){console.warn('Espejo (pantalla):',err);return false}
+}
+
+// ── 3D: usuarios, clientes, metas y tasa (llave "colección/id") ──
+function espPartes(key){const i=key.indexOf('/');return {c:key.slice(0,i),id:key.slice(i+1)}}
+function espFuente(key){return key.startsWith('config/')?key:key.slice(0,key.indexOf('/'))}
+function espMetaO(key){
+  const d=ESP.otras.get(key),pend=ESP.envIdO.get(key);
+  if(!pend||!pend.length)return d||null;
+  const c={f:d?{...d.f}:{},d:d?d.d:0,dk:d?d.dk:''};
+  pend.forEach(L=>espAplicarDoc(c,L,espFirma(L)));
+  return c;
+}
+function espObsO(key){let o=_espFbTO.get(key);if(!o){o={};_espFbTO.set(key,o)}return o}
+function espFbServidorO(key){const S=_espOSt.get(espFuente(key));return S&&S.servidor?{F:_espFbO.get(key)}:null}
+// Lo que tiene la app en este momento (sin contraseñas), para cuando Firebase no ha respondido en esta sesión
+function espAppLeer(key){
+  try{
+    const {c,id}=espPartes(key);let v;
+    if(c==='usuarios')v=(App.users||[]).find(u=>String(u.id)===id);
+    else if(c==='clientes')v=(App.clients||[]).find(x=>String(x.id||x.nombre)===id);
+    else if(id==='metas')v=App.metas;else if(id==='tasa')v=App.tasa;
+    return v?respSinSecretos(JSON.parse(JSON.stringify(v))):undefined;
+  }catch(_){return undefined}
+}
+// Lo que este PC sabe de Firebase. Sin Firebase en esta sesión: lo que la app tenía guardado (y gana la carpeta,
+// que trae lo que el puente copió de Firebase más lo que guardaron las apps)
+function espFbLadoO(key){
+  const S=_espOSt.get(espFuente(key));
+  if(S&&S.servidor)return {F:_espFbO.get(key),obs:_espFbTO.get(key)||null,T0:S.T0||0,servidor:true};
+  if(!ESP.baseO.has(key))ESP.baseO.set(key,espAppLeer(key));
+  return {F:ESP.baseO.get(key),obs:null,T0:0,servidor:false};
+}
+// Pone en la app lo que se debe mostrar. Usuarios: solo la hora de entrada y salida (nunca permisos ni contraseñas,
+// y nunca se agrega un usuario desde la carpeta). Nunca borra nada. Devuelve true si cambió algo.
+function espAplicarApp(key,raw){
+  const {c,id}=espPartes(key);
+  if(!raw||typeof raw!=='object')return false;
+  if(c==='usuarios'){
+    const u=(App.users||[]).find(x=>String(x.id)===id);if(!u)return false;
+    let cambio=false;
+    for(const k of ['lastLogin','lastLogout'])if(k in raw&&espJ(raw[k])!==espJ(u[k])){u[k]=raw[k];cambio=true}
+    return cambio;
+  }
+  if(c==='clientes'){
+    if(!raw.nombre)return false;
+    const lista=App.clients||[],j=lista.findIndex(x=>String(x.id||x.nombre)===id),nuevo={...raw};
+    if(j<0){App.clients=[...lista,nuevo];if(ESP)ESP.agregadosO.add(key);return true}
+    if(espJ(respSinSecretos(lista[j]))===espJ(nuevo))return false;
+    App.clients=lista.map((x,n)=>n===j?nuevo:x);return true;
+  }
+  if(id==='metas'){
+    const m={anual:Number(raw.anual)||0,meses:raw.meses||{}};
+    if(espJ(m)===espJ({anual:Number(App.metas&&App.metas.anual)||0,meses:(App.metas&&App.metas.meses)||{}}))return false;
+    App.metas=m;return true;
+  }
+  if(id==='tasa'){if(espJ(raw)===espJ(App.tasa))return false;App.tasa={...raw};return true}
+  return false;
+}
+// Quita de la lista un cliente que solo se estaba mostrando por la carpeta
+function espQuitarAgregado(key){
+  if(!ESP||!ESP.agregadosO.has(key))return false;
+  ESP.agregadosO.delete(key);
+  const {c,id}=espPartes(key);if(c!=='clientes')return false;
+  App.clients=(App.clients||[]).filter(x=>String(x.id||x.nombre)!==id);return true;
+}
+// Como espSuperponer, para lo demás: no escribe en Firebase ni redibuja (devuelve true si cambió algo)
+function espSuperponerO(){
+  const E=ESP;
+  if(!E||E.fase!=='listo'||!espActivo())return false;
+  try{
+    // Si la app volvió a leer de Firebase (por ejemplo, al sincronizar), se revisa todo otra vez
+    if(E.refsO&&[App.users,App.clients,App.metas,App.tasa].some((r,i)=>r!==E.refsO[i]))E.todoO=true;
+    const keys=E.todoO?new Set([...E.otras.keys(),...E.envIdO.keys(),...E.supO]):new Set(E.tocadosO);
+    E.tocadosO.clear();E.todoO=false;
+    const poner=[],volver=[];
+    for(const key of keys){
+      if(!E.otras.has(key)&&!E.envIdO.has(key)&&!E.supO.has(key))continue;
+      if(key.startsWith('tasaHist/')||key.startsWith('claves/'))continue; // historial de tasas y huellas: solo en la carpeta; no cambian la pantalla
+      const lado=espFbLadoO(key),r=espResolverCon(lado,espMetaO(key));
+      if(r.carpeta&&r.raw)poner.push([key,r.raw]);
+      else if(E.supO.has(key))volver.push([key,lado.F]); // ya no hace falta lo de la carpeta: vuelve lo de Firebase
+    }
+    // Freno de seguridad: nunca se cambian de golpe muchos datos en pantalla
+    const total=(App.users||[]).length+(App.clients||[]).length+2;
+    if(poner.length>20&&poner.length>total*0.2){E.st.frenoO=`Se frenó: la carpeta cambiaría ${poner.length} usuarios o clientes de golpe en pantalla`;return false}
+    E.st.frenoO='';
+    let cambio=false;
+    for(const [key,raw] of poner){if(espAplicarApp(key,raw))cambio=true;E.supO.add(key)}
+    for(const [key,F] of volver){
+      E.supO.delete(key);
+      if(F){if(espAplicarApp(key,F))cambio=true;E.agregadosO.delete(key)}
+      else if(espQuitarAgregado(key))cambio=true;
+    }
+    E.refsO=[App.users,App.clients,App.metas,App.tasa];
+    return cambio;
+  }catch(err){console.warn('Espejo (pantalla, otros datos):',err);return false}
+}
+
+// Aviso de la escucha en vivo de Firebase (lo llama fbStartLive). Anota lo que llegó y cuándo; no escribe nada.
+function espAviso(snap){
+  try{
+    if(!espApi())return;
+    const servidor=!snap.metadata.fromCache,ahora=Math.round(espAhora()),inicial=_espFbInicial;
+    if(servidor&&_espFbT0==null)_espFbT0=ahora;
+    snap.docChanges().forEach(ch=>{
+      const id=ch.doc.id,antes=_espFb.get(id);
+      if(ch.type==='removed'){_espFb.delete(id);if(!inicial||antes)espObs(id)._d=ahora}
+      else{
+        const nuevo=respPlano(ch.doc.data());_espFb.set(id,nuevo);
+        if(!inicial||antes){const o=espObs(id);delete o._d;
+          for(const k of new Set([...Object.keys(nuevo),...Object.keys(antes||{})]))if(!antes||espJ(nuevo[k])!==espJ(antes[k]))o[k]=ahora}
+      }
+      _espFbCambiados.add(id);_espFbVisto.set(id,Date.now());if(ESP)ESP.tocados.add(id);
+    });
+    if(servidor){_espFbServidor=true;_espFbInicial=false;try{localStorage.setItem(ESP_KEYS.cachet,String(ahora))}catch(_){}}
+    if(ESP)ESP.cambio=true;
+    espProgramar();
+    espSuperponer(); // Firebase acaba de rehacer la lista: se vuelve a poner lo que la carpeta tiene más nuevo
+  }catch(e){console.error('espAviso',e)}
+}
+// 3D: aviso de las escuchas de usuarios, clientes, metas y tasa. Anota lo que llegó y cuándo (sin contraseñas).
+// No cambia lo que la app ya tiene, salvo lo que la carpeta tenga más nuevo que Firebase.
+function espAvisoO(S,c,cambios,servidor){
+  try{
+    const ahora=Math.round(espAhora()),inicial=S.inicial;
+    if(servidor&&S.T0==null)S.T0=ahora;
+    for(const ch of cambios){
+      const key=c+'/'+ch.id,antes=_espFbO.get(key);
+      if(ch.tipo==='removed'){
+        if(!antes&&inicial)continue;
+        _espFbO.delete(key);if(!inicial||antes)espObsO(key)._d=ahora;
+      }else{
+        const nuevo=respSinSecretos(respPlano(ch.datos||{}));_espFbO.set(key,nuevo);
+        if(!inicial||antes){const o=espObsO(key);delete o._d;
+          for(const k of new Set([...Object.keys(nuevo),...Object.keys(antes||{})]))if(!antes||espJ(nuevo[k])!==espJ(antes[k]))o[k]=ahora}
+      }
+      _espFbCambiadosO.add(key);_espFbVistoO.set(key,Date.now());if(ESP)ESP.tocadosO.add(key);
+    }
+    if(servidor){S.servidor=true;S.inicial=false}
+    if(ESP){ESP.cambio=true;if(espSuperponerO())_liveRender()}
+  }catch(e){console.error('espAvisoO',e)}
+}
+// Escuchas en vivo (solo lectura) de usuarios, clientes, metas y tasa, mientras el espejo esté prendido en este PC
+function espEscucharO(){
+  if(_espOUnsub.length||!espApi())return;
+  try{
+    if(!db)fbInit();if(!db)return;
+    // includeMetadataChanges: si la app ya había leído estos datos (al sincronizar), el primer aviso sale de la copia
+    // de este PC; así llega también el aviso de "ya es lo del servidor" aunque nada haya cambiado
+    const oir=(fu,c,q,esDoc)=>{
+      const S={servidor:false,T0:null,inicial:true};_espOSt.set(fu,S);
+      _espOUnsub.push(q.onSnapshot({includeMetadataChanges:true},snap=>{
+        try{
+          const cambios=esDoc?[{id:snap.id,tipo:snap.exists?'cambio':'removed',datos:snap.exists?snap.data():null}]
+            :snap.docChanges().map(ch=>({id:ch.doc.id,tipo:ch.type,datos:ch.type==='removed'?null:ch.doc.data()}));
+          espAvisoO(S,c,cambios,!snap.metadata.fromCache);
+        }catch(e){console.warn('Espejo (aviso '+fu+'):',e)}
+      },err=>console.warn('Espejo (escucha '+fu+'):',err)));
+    };
+    ESP_COLS_O.forEach(c=>oir(c,c,db.collection(c),false));
+    ESP_CONFIG.forEach(id=>oir('config/'+id,'config',db.collection('config').doc(id),true));
+  }catch(e){console.warn('Espejo (escuchar):',e)}
+}
+function espCallarO(){
+  _espOUnsub.forEach(f=>{try{f()}catch(_){}});_espOUnsub=[];
+  _espFbO.clear();_espFbTO.clear();_espFbCambiadosO.clear();_espFbVistoO.clear();_espOSt.clear();_espFbTodoO=true;
+}
+function espProgramar(){
+  if(!espActivo())return;
+  if(!ESP)ESP=espNuevo();
+  if(!ESP.t){ESP.t=setInterval(espCiclo,ESP_CICLO);setTimeout(espCiclo,3000)}
+  espEscucharO();
+}
+function espParar(){
+  if(!ESP)return;
+  const E=ESP;clearInterval(E.t);
+  if(E.puente&&espApi())espApi().puente('soltar',{instancia:E.inst}).catch(()=>{});
+  // Lo que se estaba mostrando desde la carpeta vuelve a ser lo de Firebase
+  let redibujar=false;
+  if(E.sup.size){
+    if(_espFbServidor)App.offers=fbSnapToOffers({docs:[..._espFb.values()].map(d=>({data:()=>d}))});
+    else if(E.base)App.offers=[...E.base.values()];
+    redibujar=true;
+  }
+  try{
+    for(const key of E.supO){
+      const lado=espFbServidorO(key),F=lado?lado.F:E.baseO.get(key);
+      if(F){if(espAplicarApp(key,F))redibujar=true}else if(espQuitarAgregado(key))redibujar=true;
+    }
+  }catch(_){}
+  ESP=null;espCallarO();
+  if(redibujar)_liveRender();
+  espPintar(true);
+}
+window.addEventListener('beforeunload',()=>{try{if(ESP&&ESP.puente&&espApi())espApi().puente('soltar',{instancia:ESP.inst})}catch(_){}});
+// En la app de escritorio arranca sola con la sesión (no espera a que Firebase avise)
+if(espApi())setInterval(()=>{try{if(espActivo()&&(!ESP||!ESP.t))espProgramar()}catch(_){}},5000);
+
+function espFalla(r){return (ESP_ERR[r&&r.codigo]||(r&&r.codigo)||'Error')+(r&&r.detalle&&r.codigo!=='OCUPADO'?' · '+r.detalle:'')}
+async function espCiclo(){
+  if(!espActivo()){espParar();return}
+  if(!ESP||ESP.ocupado)return;
+  const E=ESP;E.ocupado=true;
+  try{
+    if(E.fase!=='listo'){
+      if(Date.now()-E.ultArranque<30000&&E.fase!=='inicio')return; // sin acceso: reintenta cada 30 s
+      await espArrancar();if(ESP!==E||E.fase!=='listo')return;
+    }
+    if(Date.now()-E.ultReloj>10*60e3)await espReloj();
+    await espLeerCambios();
+    if(Date.now()-E.ultTodo>ESP_TODO_CADA){E.todo=true;E.todoO=true;E.ultTodo=Date.now()}
+    if(ESP===E){const a=espSuperponer(),b=espSuperponerO();if(a||b)_liveRender()} // redibuja solo si nadie está escribiendo
+    await espTurno();
+    if(E.puente&&_espFbServidor&&_espFb.size){espCopiar();}
+    if(E.puente)espCopiarO();
+    if(E.puente&&!E.subiendo)espSubir(false); // 3C: corre aparte, sin frenar la vuelta de 5 s
+    if(E.cola.length)await espEscribir();
+    if(E.huellaDe!==App.currentUser?.id)espHuella(); // B1: corre aparte
+    if(E.cambio||Date.now()-E.ultComparar>30000){espComparar();espCompararO()}
+    if(E.puente)await espFotoSemanal();
+    E.error='';
+  }catch(err){const m=String((err&&err.message)||err);if(m!==E.error)console.warn('Espejo:',m);E.error=m} // se avisa una vez, no cada 5 s
+  finally{E.ocupado=false;espPintar()}
+}
+async function espReloj(){
+  const r=await espApi().reloj();
+  if(r&&r.ok){const o=r.servidor-r.local;ESP.offset=Math.abs(o)<864e5?o:0;ESP.ultReloj=Date.now()}
+}
+async function espArrancar(){
+  const E=ESP,G=espApi();E.ultArranque=Date.now();
+  const st=await G.estado();
+  if(!st||!st.ok){if(st&&st.codigo==='OCUPADO')return;E.fase='sin-carpeta';E.error=espFalla(st);return}
+  E.pc=st.pc;E.carpeta=st.carpeta;E.prueba=!!st.prueba;E.w=String(st.archivoPropio||'').replace(/^cambios-/,'').replace(/-\d{4}-\d{2}\.jsonl$/,'');
+  E.cola.forEach(L=>{if(!L.w)L.w=E.w}); // cambios guardados antes de saber el nombre de este PC
+  await espReloj();
+  E.fase='leyendo';espPintar();
+  const f=await G.leerFoto();
+  if(!f||!f.ok){E.fase='sin-carpeta';E.error=espFalla(f);return}
+  if(f.existe){
+    // Si la foto estuviera dañada se arranca sin ella: se leen todos los cambios y el puente completa lo que falte
+    try{espCargarFoto(JSON.parse(f.texto),f.mtime)}catch(_){E.st.fallo='La foto de la carpeta está dañada; se trabaja con los archivos de cambios';E.fotoMtime=f.mtime}
+  }
+  // Lo que quedó sin escribir la última vez (por ejemplo, si se cayó la red)
+  try{const p=JSON.parse(localStorage.getItem(ESP_KEYS.pend)||'[]');if(Array.isArray(p))p.filter(espValida).forEach(L=>{if(!E.env.has(espLlave(L))){E.cola.push(L);espEnv(L,true)}})}catch(_){}
+  E.fase='listo';E.cambio=true;E.todo=true;E.todoO=true;_espFbTodo=true;_espFbTodoO=true;
+}
+function espCargarFoto(o,mtime){
+  const E=ESP,doc=d=>({f:(d&&d.f)||{},d:(d&&d.d)||0,dk:(d&&d.dk)||''});
+  E.est=new Map(Object.entries(o.docs||{}).map(([id,d])=>[id,doc(d)]));
+  E.otras=new Map(Object.entries(o.otras||{}).filter(([k])=>k.includes('/')&&ESP_OTRAS.includes(espPartes(k).c)).map(([k,d])=>[k,doc(d)]));
+  E.pos={...(o.pos||{})};E.foto={id:o.id,creada:o.creada,por:o.por,hasta:o.hasta};E.fotoMtime=mtime||0;E.cambio=true;E.todo=true;E.todoO=true;
+}
+async function espLeerCambios(){
+  const E=ESP,G=espApi();
+  for(let vuelta=0;vuelta<30;vuelta++){
+    const r=await G.leer(E.pos);
+    if(!r||!r.ok){if(r&&r.codigo==='OCUPADO')return;throw new Error(espFalla(r))}
+    E.archivos=r.lista||[];E.st.ultLectura=Date.now();
+    // Otro PC armó una foto nueva: se carga y se sigue leyendo desde donde ella quedó
+    if(r.foto&&r.foto.existe&&r.foto.mtime!==E.fotoMtime){
+      const f=await G.leerFoto();
+      if(f&&f.ok&&f.existe){espCargarFoto(JSON.parse(f.texto),f.mtime);continue}
+      return;
+    }
+    for(const [nom,a] of Object.entries(r.archivos||{})){
+      if(a.texto){
+        for(const reng of a.texto.split('\n')){
+          if(!reng)continue;
+          let L;try{L=JSON.parse(reng)}catch(_){E.st.malas++;continue}
+          if(!espValida(L)){if(!(L&&L.v===1&&typeof L.c==='string'&&!ESP_OTRAS.includes(L.c)&&L.c!==ESP_COL))E.st.malas++;continue} // de una versión más nueva: se ignora
+          if(L.c===ESP_COL){espAplicar(E.est,L);E.tocados.add(L.id)}
+          else{const key=L.c+'/'+L.id;let d=E.otras.get(key);if(!d){d={f:{},d:0,dk:''};E.otras.set(key,d)}espAplicarDoc(d,L,espFirma(L));E.tocadosO.add(key)}
+          E.st.leidas++;E.cambio=true;
+          if(L.t>E.st.ultLinea)E.st.ultLinea=L.t;
+          if(E.env.has(espLlave(L)))espEnv(L,false); // ya quedó en la carpeta y se volvió a leer
+          else if(L.s!==E.inst)E.st.retraso=Math.max(0,espAhora()-L.t);
+        }
+      }
+      E.pos[nom]=a.hasta;
+    }
+    if(!r.mas)return;
+  }
+}
+// Turno de puente (solo administradores): si nadie lo tiene (o el que lo tenía dejó de dar señales), lo toma este PC
+async function espTurno(){
+  const E=ESP,G=espApi(),ahora=Date.now();
+  if(!espEsAdmin()){if(E.puente){E.puente=false;await G.puente('soltar',{instancia:E.inst}).catch(()=>{})}return}
+  if(E.puente){
+    if(ahora-E.ultLatido<ESP_LATIDO)return;
+    const r=await G.puente('latido',{instancia:E.inst});
+    if(r&&r.ok){E.ultLatido=ahora;if(!r.mio){E.puente=false;E.puenteInfo=r.puente||null}}
+  }else if(ahora-E.ultTomar>=ESP_TOMAR){
+    E.ultTomar=ahora;
+    const r=await G.puente('tomar',{instancia:E.inst,usuario:App.currentUser?.nombre||''});
+    if(r&&r.ok){E.puente=!!r.mio;E.puenteInfo=r.puente||null;if(r.mio){E.ultLatido=ahora;_espFbTodo=true;_espFbTodoO=true}}
+  }
+}
+// Puente: copia a la carpeta lo que Firebase tiene más nuevo, campo por campo. Lo que llegó por la carpeta
+// (o que Firebase todavía no tiene) no se toca. Espera unos segundos a que llegue el renglón de la app que lo cambió.
+function espCopiar(){
+  const E=ESP,ahora=Date.now(),T0=_espFbT0||0;
+  const ids=_espFbTodo?new Set([..._espFb.keys(),...E.est.keys()]):new Set(_espFbCambiados);
+  const nuevas=[],listos=[];let borrar=0;
+  for(const id of ids){
+    if(!_espFbTodo&&ahora-(_espFbVisto.get(id)||0)<ESP_GRACIA)continue;
+    listos.push(id);
+    const F=_espFb.get(id),M=espMeta(id),D=espDoc(M),obs=_espFbT.get(id)||null;
+    if(!F){
+      if(!D)continue;
+      const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+      if(!(tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))){nuevas.push({id,op:'del'});borrar++}
+      continue;
+    }
+    if(!D){
+      if(M&&M.d){if(F._deleted===true)continue;const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))continue} // la carpeta la borró después
+      nuevas.push({id,op:'set',f:{...F},x:[]});continue;
+    }
+    const f={},x=[];
+    for(const k of new Set([...Object.keys(F),...Object.keys(M.f)])){
+      const a=M.f[k],vivo=espVivo(M,a),cv=vivo&&!a.x?a.v:undefined;
+      if(espJ(F[k])===espJ(cv))continue;
+      if(vivo&&espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+      if(k in F)f[k]=F[k];else x.push(k);
+    }
+    if(Object.keys(f).length||x.length)nuevas.push({id,op:'set',f,x});
+  }
+  // Freno de seguridad: nunca se copian borrados masivos (por ejemplo, si Firebase llegara vacío o incompleto)
+  const total=[...E.est.values()].filter(d=>espDoc(d)).length;
+  if(borrar>20&&borrar>total*0.2){E.st.fallo=`Se frenó la copia: Firebase mostraría ${borrar} ofertas borradas de golpe`;return}
+  listos.forEach(id=>_espFbCambiados.delete(id));_espFbTodo=false;
+  const u=App.currentUser?.nombre||'';
+  for(const n of nuevas){
+    const L={v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u,o:'fb',c:ESP_COL,id:n.id,op:n.op};
+    if(n.op==='set'){L.f=n.f;if(n.x.length)L.x=n.x}
+    E.cola.push(L);espEnv(L,true);E.tocados.add(n.id);
+  }
+  if(nuevas.length){E.cambio=true;espGuardarPend()}
+}
+// Puente (3D): lo mismo para usuarios (sin contraseñas), clientes, metas y tasa
+function espCopiarO(){
+  const E=ESP,ahora=Date.now();
+  const listas=[..._espOSt.values()].every(S=>S.servidor)&&_espOSt.size===ESP_COLS_O.length+ESP_CONFIG.length;
+  const ids=_espFbTodoO?new Set([..._espFbO.keys(),...E.otras.keys()]):new Set(_espFbCambiadosO);
+  const nuevas=[],listos=[],borrar={};
+  for(const key of ids){
+    const S=_espOSt.get(espFuente(key));if(!S||!S.servidor)continue; // esa escucha todavía no ha respondido
+    if(!_espFbTodoO&&ahora-(_espFbVistoO.get(key)||0)<ESP_GRACIA)continue;
+    listos.push(key);
+    const T0=S.T0||0,F=_espFbO.get(key),M=espMetaO(key),D=espDoc(M),obs=_espFbTO.get(key)||null;
+    if(!F){
+      if(!D)continue;
+      const tDel=obs&&obs._d!=null?obs._d:null,nuevo=espMasNuevo(M);
+      if(!(tDel!=null?nuevo>tDel:(nuevo>T0||espSinConfirmar(M)))){nuevas.push({key,op:'del'});const c=espPartes(key).c;borrar[c]=(borrar[c]||0)+1}
+      continue;
+    }
+    if(!D){
+      if(M&&M.d){const tObs=espObsDoc(obs);if(M.d>(tObs!=null?tObs:T0))continue} // la carpeta lo borró después
+      nuevas.push({key,op:'set',f:{...F},x:[]});continue;
+    }
+    const f={},x=[];
+    for(const k of new Set([...Object.keys(F),...Object.keys(M.f)])){
+      const a=M.f[k],vivo=espVivo(M,a),cv=vivo&&!a.x?a.v:undefined;
+      if(espJ(F[k])===espJ(cv))continue;
+      if(vivo&&espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+      if(k in F)f[k]=F[k];else x.push(k);
+    }
+    if(Object.keys(f).length||x.length)nuevas.push({key,op:'set',f,x});
+  }
+  // Freno de seguridad: nunca se copian borrados masivos
+  for(const [c,n] of Object.entries(borrar)){
+    const total=[...E.otras.entries()].filter(([k,d])=>k.startsWith(c+'/')&&espDoc(d)).length;
+    if(n>20&&n>total*0.2){E.st.fallo=`Se frenó la copia: Firebase mostraría ${n} ${c} borrados de golpe`;return}
+  }
+  listos.forEach(k=>_espFbCambiadosO.delete(k));if(listas)_espFbTodoO=false;
+  const u=App.currentUser?.nombre||'';
+  for(const n of nuevas){
+    const {c,id}=espPartes(n.key);
+    const L={v:1,t:Math.round(espAhora()),w:E.w,s:E.inst,n:++E.seq,u,o:'fb',c,id,op:n.op};
+    if(n.op==='set'){L.f=n.f;if(n.x.length)L.x=n.x}
+    E.cola.push(L);espEnv(L,true);E.tocadosO.add(n.key);
+  }
+  if(nuevas.length){E.cambio=true;espGuardarPend()}
+}
+// Puente: un cambio de una app que Firebase ya tiene igual, campo por campo, pero que quedó sin anotar como recibido
+// (por ejemplo, porque la app se cerró justo después de guardar), se anota como recibido. Antes espera 2 minutos
+// a que lo anote la propia app. No lo hace mientras este PC tenga cambios propios que Firebase no ha confirmado.
+function espConfirmarIguales(){
+  const E=ESP,ahora=espAhora();let n=0;
+  if(_espSinConf.size)return;
+  const revisar=(col,mapa,fbDe)=>{
+    for(const [key,d] of mapa){
+      if(n>=200)return;
+      const F=fbDe(key);if(!F)continue;
+      const g=new Map();
+      for(const k of Object.keys(d.f)){
+        const a=d.f[k];if(a.o!=='app'||!espVivo(d,a))continue;
+        const x=g.get(a.k)||{t:a.t,igual:true};if(espJ(a.x?undefined:a.v)!==espJ(F[k]))x.igual=false;g.set(a.k,x);
+      }
+      for(const [fk,x] of g){
+        if(!x.igual||ahora-x.t<ESP_SUBIR_ESPERA||E.confirmadas.has(fk))continue;
+        const p=fk.split('|'),r=Number(p.pop()),rs=p.pop(),rw=p.join('|');
+        const {c,id}=col?{c:col,id:key}:espPartes(key);
+        const K=espRenglon(id,'ok',c);K.r=r;K.rw=rw;K.rs=rs;espEncolar(K);E.confirmadas.add(fk);n++;
+      }
+    }
+  };
+  if(_espFbServidor)revisar(ESP_COL,E.est,id=>_espFb.get(id));
+  revisar(null,E.otras,key=>{const l=espFbServidorO(key);return l?l.F:undefined});
+}
+
+// ── 3C: el puente sube a Firebase lo que le falte ──
+// Solo ofertas. Solo cambios de apps que Firebase nunca confirmó, con más de 2 minutos (antes, la app que los hizo
+// puede estar mandándolos todavía) y menos de 3 días. Solo los campos que faltan, revisando justo antes de escribir
+// que nadie los haya cambiado en Firebase. Nunca borra ofertas. Si son más de 20 a la vez, se frena y espera el botón.
+function espPorSubir(id,ahora){
+  const E=ESP,M=espMeta(id);if(!M||!espSinConfirmar(M))return null; // solo sube cambios de apps que Firebase nunca confirmó
+  const D=espDoc(M);if(!D)return null; // borrada en la carpeta: el puente nunca borra en Firebase
+  const lado=espFbLado(id),r=espResolverCon(lado,M);if(!r.carpeta||!r.raw)return null;
+  const {F,obs,T0}=lado,f={},x=[],esperado={};let espera=false,viejo=false,hay=false,todoApp=true;
+  for(const k of Object.keys(M.f)){
+    const a=M.f[k];if(!espVivo(M,a))continue;
+    if(a.o!=='app'){todoApp=false;continue}
+    if(k==='id'||k==='_deleted'||k.includes('.'))continue;
+    if(F&&espJ(a.x?undefined:a.v)===espJ(F[k]))continue;
+    if(F&&!espGanaCarpeta(a,obs&&obs[k]!=null?obs[k]:null,T0))continue;
+    const p=a.k.split('|');if(_espSinConf.has(p[p.length-2]+'.'+Number(p[p.length-1])))continue; // de este PC: Firebase ya lo tiene en camino
+    if(ahora-a.t<ESP_SUBIR_ESPERA){espera=true;continue}
+    if(ahora-a.t>ESP_SUBIR_VIEJO){viejo=true;continue}
+    hay=true;if(a.x)x.push(k);else f[k]=a.v;if(F)esperado[k]=F[k];
+  }
+  if(!F){
+    // Oferta que Firebase no tiene: se crea solo si nació en una app sin internet (nada de ella llegó nunca a Firebase),
+    // está completa, nada espera ni es viejo, y Firebase no la borró en esta sesión
+    if(!hay&&!espera&&!viejo)return null;
+    if(espera||viejo||!todoApp||(obs&&obs._d!=null))return {id,espera,viejo,incompleta:!espera&&!viejo};
+    if(D.id==null||String(D.id)!==id||!D.estado||!('numero' in D)||!('responsable' in D))return {id,incompleta:true};
+    const datos={...D};delete datos._deleted;
+    return {id,crear:true,f:datos,x:[],esperado:{}};
+  }
+  if(!hay)return (espera||viejo)?{id,espera,viejo}:null;
+  return {id,f,x,esperado,espera,viejo};
+}
+async function espSubir(manual){
+  const E=ESP;
+  if(!E||!E.puente||!_espFbServidor||E.subiendo)return;
+  if(!manual&&!E.subirPermiso&&Date.now()-E.ultSubir<ESP_SUBIR_CADA)return;
+  E.subiendo=true;E.ultSubir=Date.now();
+  try{
+    if(!db)fbInit();
+    espConfirmarIguales();
+    const ahora=espAhora(),lista=[];let espera=0,viejas=0;
+    for(const id of new Set([...E.est.keys(),...E.envId.keys()])){
+      const p=espPorSubir(id,ahora);if(!p)continue;
+      if(p.espera)espera++;if(p.viejo||p.incompleta)viejas++;
+      if(p.f)lista.push(p);
+    }
+    E.porSubir=lista.length;E.subirEspera=espera;E.subirViejas=viejas;
+    if(!lista.length){E.subirPermiso=false;E.st.subirFreno='';return}
+    if(lista.length>ESP_SUBIR_MAX&&!E.subirPermiso){
+      E.st.subirFreno=`${lista.length} ofertas tienen cambios que Firebase no tiene. Son muchas para subirlas solas: revisa la lista y pulsa «Subir a Firebase».`;return}
+    E.st.subirFreno='';
+    for(const p of lista.slice(0,ESP_SUBIR_MAX)){
+      if(ESP!==E||!E.puente)return;
+      const r=await espSubirUna(E,p);
+      if(r==='ok'){E.st.subidas++;E.st.ultSubida=Date.now();E.st.subirError='';E.tocados.add(p.id)}
+      else if(r==='error')break; // Firebase no responde: se reintenta en la próxima vuelta
+      else console.info('Espejo: no se subió',p.id,'·',r);
+    }
+  }catch(err){E.st.subirError='No se pudo subir a Firebase: '+String((err&&err.message)||err)}
+  finally{E.subiendo=false;E.cambio=true}
+}
+// Una oferta: lee lo que tiene Firebase en ese momento (del servidor, no de la copia de este PC), revisa que lo que va
+// a cambiar siga como este PC lo vio y solo entonces escribe esos campos (update: nada más esos campos, y solo si la
+// oferta sigue existiendo). No se usan transacciones porque este proyecto de Firebase las rechaza ("Quota exceeded").
+async function espSubirUna(E,p){
+  const ref=db.collection(FB_COLLECTION).doc(p.id);let reloj=null;
+  try{
+    const tarea=(async()=>{
+      const s=await ref.get({source:'server'});
+      if(p.crear){if(s.exists)return 'ya existe en Firebase';await ref.set(p.f);return 'ok'}
+      if(!s.exists)return 'ya no existe en Firebase';
+      const cur=respPlano(s.data());
+      for(const k of Object.keys(p.esperado))if(espJ(cur[k])!==espJ(p.esperado[k]))return 'alguien la cambió en Firebase';
+      const datos={...p.f};p.x.forEach(k=>{datos[k]=firebase.firestore.FieldValue.delete()});
+      await ref.update(datos);return 'ok';
+    })();
+    return await Promise.race([tarea,new Promise((_,no)=>{reloj=setTimeout(()=>no(new Error('Firebase no respondió a tiempo')),ESP_SUBIR_TIEMPO)})]);
+  }catch(err){E.st.subirError='No se pudo subir a Firebase: '+String((err&&err.message)||err);return 'error'}
+  finally{if(reloj)clearTimeout(reloj)}
+}
+async function espEscribir(){
+  const E=ESP,G=espApi();
+  E.cola.forEach(L=>{if(!L.w)L.w=E.w});
+  while(E.cola.length){
+    const lote=[];let bytes=0;
+    for(const L of E.cola){const s=JSON.stringify(L);if(lote.length&&bytes+s.length>ESP_LOTE_BYTES)break;lote.push(s);bytes+=s.length+1}
+    const r=await G.agregar(lote.join('\n')+'\n');
+    if(!r||!r.ok){if(!(r&&r.codigo==='OCUPADO'))E.st.fallo=espFalla(r);espGuardarPend();return}
+    E.cola.splice(0,lote.length);E.st.escritas+=lote.length;E.st.fallo='';
+  }
+  espGuardarPend();
+}
+// Compara la carpeta con Firebase. Una diferencia de menos de 1 minuto (o que este PC ya mandó) está "en camino".
+// lado 'carpeta': Firebase todavía no tiene ese cambio; lado 'firebase': a la carpeta le falta lo de Firebase.
+function espComparar(){
+  const E=ESP;E.cambio=false;E.ultComparar=Date.now();
+  if(!_espFbServidor){E.difN=0;E.adelante=0;E.camino=0;return}
+  const ahora=Date.now(),vistos=new Set();let n=0,adel=0,camino=0;
+  for(const id of new Set([..._espFb.keys(),...E.est.keys()])){
+    const fb=_espFb.get(id),cur=espDoc(E.est.get(id));
+    if(!fb&&!cur)continue;
+    if((!cur&&fb&&fb._deleted===true)||(!fb&&cur&&cur._deleted===true))continue; // borrada en los dos lados
+    const campos=[];
+    if(!fb)campos.push('no está en Firebase');
+    else if(!cur)campos.push('falta en la carpeta');
+    else for(const k of new Set([...Object.keys(fb),...Object.keys(cur)]))if(espJ(fb[k])!==espJ(cur[k]))campos.push(k);
+    if(!campos.length)continue;
+    vistos.add(id);
+    const lado=espResolver(id).carpeta?'carpeta':'firebase';
+    const prev=E.dif.get(id),desde=prev&&prev.lado===lado?prev.desde:ahora;E.dif.set(id,{desde,campos,lado});
+    if(ahora-desde<ESP_EN_CAMINO||E.envId.has(id))camino++;else if(lado==='carpeta')adel++;else n++;
+  }
+  for(const id of [...E.dif.keys()])if(!vistos.has(id))E.dif.delete(id);
+  E.difN=n;E.adelante=adel;E.camino=camino;
+}
+// Lo mismo para usuarios, clientes, metas y tasa (solo lo que ya respondió Firebase en esta sesión)
+function espCompararO(){
+  const E=ESP,ahora=Date.now(),vistos=new Set();let n=0,adel=0,camino=0;
+  for(const key of new Set([..._espFbO.keys(),...E.otras.keys()])){
+    if(!espFbServidorO(key))continue;
+    const fb=_espFbO.get(key),cur=espDoc(E.otras.get(key));
+    if(!fb&&!cur)continue;
+    const campos=[];
+    if(!fb)campos.push('no está en Firebase');
+    else if(!cur)campos.push('falta en la carpeta');
+    else for(const k of new Set([...Object.keys(fb),...Object.keys(cur)]))if(espJ(fb[k])!==espJ(cur[k]))campos.push(k);
+    if(!campos.length)continue;
+    vistos.add(key);
+    const lado=espResolverCon(espFbLadoO(key),espMetaO(key)).carpeta?'carpeta':'firebase';
+    const prev=E.difO.get(key),desde=prev&&prev.lado===lado?prev.desde:ahora;E.difO.set(key,{desde,campos,lado});
+    if(ahora-desde<ESP_EN_CAMINO||E.envIdO.has(key))camino++;else if(lado==='carpeta')adel++;else n++;
+  }
+  for(const key of [...E.difO.keys()])if(!vistos.has(key))E.difO.delete(key);
+  E.difON=n;E.adelO=adel;E.caminoO=camino;
+}
+// ── B1: huella de la contraseña de quien tiene la sesión abierta, para poder entrar sin Firebase más adelante ──
+// La contraseña sale de Firebase (del servidor, nunca de la copia local) y a la carpeta solo va su huella con sal propia.
+// No cambia cómo se entra. Si algo falla, no pasa nada: se vuelve a intentar en 10 minutos.
+function espB64(buf){let t='';new Uint8Array(buf).forEach(b=>t+=String.fromCharCode(b));return btoa(t)}
+function espDeB64(t){const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function espHuellaCalc(pw,sal,iter){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return espB64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:iter},k,ESP_HUELLA.bytes*8));
+}
+async function espHuella(){
+  const E=ESP,u=App.currentUser;
+  if(!E||E.fase!=='listo'||!u||E.huellaCorre||!espActivo())return;
+  if(E.huellaFallo&&Date.now()-E.huellaFallo<10*60e3)return;
+  if(!(window.crypto&&crypto.subtle)){E.huellaDe=u.id;return}
+  E.huellaCorre=true;
+  try{
+    if(!db)fbInit();
+    const snap=await db.collection('usuarios').doc(String(u.id)).get({source:'server'});
+    if(ESP!==E||App.currentUser!==u)return;
+    let pw='';try{pw=snap.exists?atob(snap.data().password||''):''}catch(_){pw=''}
+    if(!pw){E.huellaDe=u.id;return} // sin contraseña en Firebase: no hay nada que guardar
+    const key='claves/'+u.id,cur=espDoc(espMetaO(key));
+    if(cur&&cur.a===ESP_HUELLA.a&&cur.i>=ESP_HUELLA.i&&cur.s&&cur.h){
+      if(await espHuellaCalc(pw,espDeB64(cur.s),cur.i)===cur.h){E.huellaDe=u.id;return} // ya está al día
+    }
+    const sal=crypto.getRandomValues(new Uint8Array(16)),h=await espHuellaCalc(pw,sal,ESP_HUELLA.i);
+    pw='';
+    if(ESP!==E||App.currentUser!==u||!espActivo())return;
+    const L=espRenglon(String(u.id),'set','claves');delete L.o; // la carpeta es la única dueña: no espera a Firebase
+    L.f={a:ESP_HUELLA.a,i:ESP_HUELLA.i,s:espB64(sal),h,fecha:new Date().toISOString()};
+    espEncolar(L);E.huellaDe=u.id;
+  }catch(err){E.huellaFallo=Date.now();console.warn('Espejo (huella):',err&&err.message||err)}
+  finally{E.huellaCorre=false}
+}
+// Una vez por semana el puente junta todo en una foto nueva y archiva los cambios viejos que ya quedaron en ella
+async function espFotoSemanal(){
+  const E=ESP,G=espApi();
+  if(E.cola.length||E.env.size||E.camino||E.difN||E.caminoO||E.difON||!_espFbServidor)return;
+  const edad=E.foto&&E.foto.creada?Date.now()-new Date(E.foto.creada).getTime():Infinity;
+  if(edad<ESP_FOTO_DIAS*864e5)return;
+  if(!E.est.size)return;
+  const docs={},otras={};E.est.forEach((d,id)=>{docs[id]=d});E.otras.forEach((d,k)=>{otras[k]=d});
+  const foto={v:1,id:E.inst+'-'+Date.now().toString(36),creada:new Date().toISOString(),por:{pc:E.pc,usuario:App.currentUser?.nombre||''},
+    hasta:Math.round(espAhora()),c:ESP_COL,pos:{...E.pos},docs,otras};
+  const r=await G.guardarFoto(JSON.stringify(foto));
+  if(!r||!r.ok){if(!(r&&r.codigo==='OCUPADO'))E.st.fallo='No se pudo guardar la foto: '+espFalla(r);return}
+  E.foto={id:foto.id,creada:foto.creada,por:foto.por,hasta:foto.hasta};E.fotoMtime=r.mtime||0;
+  // Archivar: archivos de meses anteriores que la foto ya incluye completos
+  const mes=new Date().toISOString().slice(0,7);
+  const viejos=E.archivos.filter(a=>{const m=a.nombre.match(/-(\d{4}-\d{2})\.jsonl$/);return m&&m[1]<mes&&E.pos[a.nombre]===a.bytes}).map(a=>a.nombre);
+  if(viejos.length)await G.archivar(viejos);
+}
+// Tarjeta en Ajustes (solo administradores)
+function espPintar(forzar){
+  if(App.view!=='ajustes')return;const w=document.getElementById('espWrap');if(!w)return;
+  const h=espTarjetaHTML();if(!forzar&&ESP&&h===ESP.html)return;if(ESP)ESP.html=h;w.innerHTML=h;
+}
+function espHace(ms){
+  if(!ms)return '—';const s=Math.max(0,Math.round((espAhora()-ms)/1000));
+  if(s<60)return `hace ${s} s`;if(s<3600)return `hace ${Math.round(s/60)} min`;
+  return new Date(ms).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'});
+}
+function espTarjetaHTML(){
+  if(!espDisponible()||!espEsAdmin())return '';
+  const act=localStorage.getItem(ESP_KEYS.activo)!=='0',E=ESP;
+  const fila=(k,v)=>`<div class="asg-k" style="margin-top:10px">${k}</div><div style="font-size:12.5px;color:var(--ink2);line-height:1.5">${v}</div>`;
+  const pl=(n,s,p)=>`${n} ${n===1?s:p}`;
+  let cuerpo;
+  if(!act)cuerpo='<div style="font-size:12.5px;color:var(--ink3)">El espejo está apagado en este PC. Prendido, este PC escribe sus cambios en la carpeta, muestra los de los demás aunque Firebase no responda y, si nadie más lo está haciendo, copia los cambios de Firebase.</div>';
+  else if(!E||E.fase==='inicio'||E.fase==='leyendo')cuerpo='<div style="font-size:12.5px;color:var(--ink2)"><span class="badge b-blue">Conectando…</span> Leyendo la carpeta de la red</div>';
+  else if(E.fase==='sin-carpeta')cuerpo=`<div style="font-size:12.5px"><span class="badge b-red">Sin acceso</span> <span style="color:var(--red)">${e(E.error)}</span></div><div class="asg-hint">Se reintenta cada 30 segundos. Firebase sigue funcionando normal.</div>`;
+  else{
+    const enCarpeta=[...E.est.values()].filter(d=>espDoc(d)).length;
+    const sinConf=[..._espSinConf.values()].filter(x=>Date.now()-x.t>ESP_SIN_CONF).length;
+    const insignias=[];
+    if(!_espFbServidor)insignias.push('<span class="badge b-amber">Sin Firebase: se muestra lo de la carpeta</span>');
+    if(E.difN)insignias.push(`<span class="badge b-red">${pl(E.difN,'diferencia','diferencias')}</span>`);
+    if(E.adelante)insignias.push(`<span class="badge b-amber">${pl(E.adelante,'oferta','ofertas')} con cambios que Firebase no tiene</span>`);
+    if(E.difON)insignias.push(`<span class="badge b-red">${pl(E.difON,'diferencia','diferencias')} en usuarios, clientes, metas o tasa</span>`);
+    if(E.adelO)insignias.push(`<span class="badge b-amber">${pl(E.adelO,'dato','datos')} de usuarios, clientes, metas o tasa que Firebase no tiene</span>`);
+    const camino=E.camino+E.caminoO;
+    if(!insignias.length)insignias.push((camino||E.cola.length)?'<span class="badge b-blue">Poniéndose al día</span>':'<span class="badge b-green">Al día</span>');
+    if(camino)insignias.push(`<span class="badge b-blue">${pl(camino,'cambio','cambios')} en camino</span>`);
+    const pi=E.puenteInfo;
+    const rol=!espEsAdmin()?'Escribe sus cambios y lee los de los demás.':E.puente?'<b>Este PC es el puente</b>: copia a la carpeta los cambios que llegan de Firebase y sube a Firebase los cambios de ofertas que le falten.'
+      :pi?`Solo comparando. El puente es <b>${e(pi.usuario||'')}</b> en ${e(pi.pc||'')}.`:'Solo comparando. <span style="color:var(--red)">Ahora nadie está copiando los cambios de Firebase.</span>';
+    const difs=[...E.dif.entries()].filter(([id,x])=>Date.now()-x.desde>=ESP_EN_CAMINO&&!E.envId.has(id)).slice(0,8)
+      .map(([id,x])=>{const o=_espFb.get(id)||espDoc(E.est.get(id))||{};
+        return `<div>• <b>${e(o.numero||id)}</b> (${e(id)}): ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
+    const difsO=[...E.difO.entries()].filter(([k,x])=>Date.now()-x.desde>=ESP_EN_CAMINO&&!E.envIdO.has(k)).slice(0,8)
+      .map(([k,x])=>{const {c,id}=espPartes(k),o=_espFbO.get(k)||espDoc(E.otras.get(k))||{};
+        const nom=c==='usuarios'?'Usuario '+(o.nombre||id):c==='clientes'?'Cliente '+(o.nombre||id):c==='tasaHist'?'Historial de tasa '+id:id==='metas'?'Metas':'Tasa';
+        return `<div>• <b>${e(nom)}</b>: ${x.lado==='carpeta'?'cambio que Firebase todavía no tiene (no se sube solo: guárdalo de nuevo cuando Firebase responda)':'a la carpeta le falta lo de Firebase'} · ${e(x.campos.slice(0,6).join(', '))}</div>`}).join('');
+    const nU=[...E.otras.entries()].filter(([k,d])=>k.startsWith('usuarios/')&&espDoc(d)).length,nC=[...E.otras.entries()].filter(([k,d])=>k.startsWith('clientes/')&&espDoc(d)).length;
+    const conf=ESP_CONFIG.filter(id=>espDoc(E.otras.get('config/'+id))).map(id=>id==='metas'?'metas':'tasa');
+    const nTH=[...E.otras.entries()].filter(([k,d])=>k.startsWith('tasaHist/')&&espDoc(d)).length;
+    if(nTH)conf.push(pl(nTH,'tasa del historial','tasas del historial'));
+    const nHu=[...E.otras.entries()].filter(([k,d])=>k.startsWith('claves/')&&espDoc(d)).length;
+    if(nHu)conf.push(pl(nHu,'huella de contraseña','huellas de contraseña'));
+    const supO=[...E.supO].filter(k=>!k.startsWith('usuarios/')).length;
+    let subir='';
+    if(E.puente){
+      const partes=[];
+      if(E.porSubir&&!E.st.subirFreno)partes.push(`${pl(E.porSubir,'oferta','ofertas')} subiéndose`);
+      if(E.subirEspera)partes.push(`${pl(E.subirEspera,'oferta espera','ofertas esperan')} 2 minutos por si la app que la cambió la manda primero`);
+      if(E.st.subidas)partes.push(`${pl(E.st.subidas,'oferta subida','ofertas subidas')} a Firebase en esta sesión (la última ${espHace(E.st.ultSubida+E.offset)})`);
+      subir=fila('Subir a Firebase',(partes.length?partes.join(' · '):'Nada pendiente.')
+        +(E.st.subirFreno?`<div style="color:var(--red)">⚠ ${e(E.st.subirFreno)}</div><button type="button" class="btn btn-outline btn-sm" id="espSubir" style="margin-top:6px">⬆ Subir a Firebase</button>`:'')
+        +(E.subirViejas?`<div style="color:var(--amber)">${pl(E.subirViejas,'oferta tiene','ofertas tienen')} cambios de hace más de 3 días (o que borrarían o reviverían una oferta) que Firebase no tiene: esos no se suben solos. Si son correctos, abre la oferta y guárdala.</div>`:'')
+        +(E.st.subirError?`<div style="color:var(--red)">⚠ ${e(E.st.subirError)}</div>`:''));
+    }
+    cuerpo=`<div style="font-size:12.5px;line-height:1.9">${insignias.join(' ')} · ${enCarpeta} ofertas en la carpeta · ${_espFb.size} en Firebase</div>
+      ${difs||difsO?`<div class="asg-hint" style="color:var(--ink2);margin-top:6px">${difs}${difsO}</div>`:''}
+      ${E.st.freno?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.freno)}</div>`:''}
+      ${E.st.frenoO?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.frenoO)}</div>`:''}
+      ${E.st.fallo?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.st.fallo)}</div>`:''}
+      ${E.error?`<div class="asg-hint" style="color:var(--red);margin-top:6px">⚠ ${e(E.error)}</div>`:''}
+      ${fila('Este PC',rol)}
+      ${fila('En pantalla',E.sup.size?`<b>${pl(E.sup.size,'oferta se muestra','ofertas se muestran')}</b> con datos de la carpeta, porque Firebase todavía no los tiene.`:'Todo lo que se ve coincide con Firebase.')}
+      ${subir}
+      ${fila('Usuarios, clientes, metas y tasa',`${pl(nU,'usuario','usuarios')} (sin contraseñas) · ${pl(nC,'cliente','clientes')}${conf.length?' · '+(conf.length>1?conf.slice(0,-1).join(', ')+' y '+conf[conf.length-1]:conf[0]):''} en la carpeta${supO?` · <b>${pl(supO,'dato se muestra','datos se muestran')}</b> desde la carpeta`:''}`)}
+      ${sinConf?fila('Firebase',`<span style="color:var(--red)">${pl(sinConf,'cambio','cambios')} de este PC sin confirmar en Firebase</span> (¿sin internet?). Ya quedaron guardados en la carpeta.`):''}
+      ${fila('Último cambio en la carpeta',`${espHace(E.st.ultLinea)}${E.st.retraso!=null?` · llegó en ${Math.round(E.st.retraso/1000)} s`:''} · revisada ${espHace(E.st.ultLectura+E.offset)}`)}
+      ${E.cola.length?fila('Pendientes por escribir',`<span style="color:var(--red)">${E.cola.length}</span> · se escriben solos cuando la carpeta responda`):''}
+      ${fila('Archivos',`${pl(E.archivos.length,'archivo','archivos')} de cambios · ${E.foto?'foto del '+new Date(E.foto.creada).toLocaleDateString('es-CO'):'todavía sin foto'} · ${E.st.leidas} cambios leídos${E.st.malas?` · ${E.st.malas} renglones dañados ignorados`:''}`)}
+      ${fila('Carpeta',`<span class="asg-file-s" style="font-size:11px">${e(E.carpeta)}</span>`)}`;
+  }
+  return `<div class="card" style="margin-top:14px">
+    <div class="card-hd" style="gap:12px;flex-wrap:wrap">
+      <span class="card-title">🔄 Espejo en la red</span>
+      <label class="asg-sw"><input type="checkbox" id="espActivo" ${act?'checked':''}><i></i>${act?'Espejo activo en este PC':'Espejo apagado en este PC'}</label>
+    </div>
+    <div class="card-bd">
+      ${cuerpo}
+      <div class="asg-acts" style="margin-top:14px">
+        <button type="button" class="btn btn-outline btn-sm" id="espRevisar" ${E&&E.fase==='listo'?'':'disabled'}>🔍 Revisar ahora</button>
+        <button type="button" class="btn btn-outline btn-sm" id="espAbrir" ${E&&E.carpeta?'':'disabled'}>📂 Abrir carpeta</button>
+      </div>
+      <div class="asg-hint" style="margin-top:12px">Las ofertas, los clientes, las metas, la tasa y los usuarios (sin contraseñas) quedan también en la carpeta de la red, a pocos segundos de cada cambio. Cada app de escritorio escribe ahí lo que guarda y lee lo que guardan los demás: <b>si Firebase no responde, igual ves los cambios de tus compañeros</b>. Si un cambio de oferta se queda solo en la carpeta (por ejemplo, ese PC no tenía internet y se cerró), el puente lo sube a Firebase a los 2 minutos: solo los campos que faltan y nunca borra nada. Si la tarjeta dice <b>Al día</b>, la carpeta y Firebase tienen exactamente lo mismo.</div>
+    </div></div>`;
+}
+function attachEspejo(){
+  const w=document.getElementById('espWrap');if(!w||!espDisponible()||!espEsAdmin())return;
+  w.addEventListener('click',async ev=>{
+    if(ev.target.closest('#espRevisar')){if(ESP){_espFbTodo=true;_espFbTodoO=true;ESP.todo=true;ESP.todoO=true;ESP.cambio=true;ESP.ultComparar=0;ESP.ultSubir=0;espCiclo();toast('Revisando la carpeta…','info')}}
+    else if(ev.target.closest('#espSubir')){
+      if(!ESP||!ESP.puente)return;
+      if(!confirm(`¿Subir a Firebase los cambios de ${ESP.porSubir} ofertas que solo están en la carpeta?\n\nSolo se suben los campos que le faltan a Firebase, de a 20 ofertas, revisando justo antes que nadie los haya cambiado. Nunca se borra nada.`))return;
+      ESP.subirPermiso=true;ESP.st.subirFreno='';espSubir(true);toast('Subiendo a Firebase…','info');espPintar(true);
+    }
+    else if(ev.target.closest('#espAbrir')){const r=await espApi().abrirCarpeta();if(!r||!r.ok)toast('No se pudo abrir la carpeta','err')}
+  });
+  w.addEventListener('change',ev=>{
+    if(ev.target.id!=='espActivo')return;
+    const on=ev.target.checked;localStorage.setItem(ESP_KEYS.activo,on?'1':'0');
+    toast(on?'Espejo activado en este PC':'Espejo apagado en este PC','info');
+    if(on)espProgramar();else espParar();espPintar(true);
+  });
+  espProgramar();espPintar(true);
+}
+
+// ══════════════════════════════════════════════════════
 //  DELEGACIÓN GLOBAL — registrada UNA sola vez
 // ══════════════════════════════════════════════════════
+// En las tarjetas de Carga de trabajo el número con hipervínculo abre la carpeta y no el detalle:
+// se atiende aquí, antes de que el clic llegue a la tarjeta
+document.addEventListener('click', ev=>{
+  const a=ev.target.closest&&ev.target.closest('.cg-off .offer-link');
+  if(!a)return;
+  ev.preventDefault();ev.stopPropagation();
+  abrirLinkOferta(a.dataset.link);
+}, true);
 document.addEventListener('click', ev=>{
   // Hipervínculo de oferta
   const a=ev.target.closest('.offer-link');
   if(a){
     ev.preventDefault();
-    const link=a.dataset.link;
+    abrirLinkOferta(a.dataset.link);
+    return;
+  }
+  _clicGlobal(ev);
+});
+function abrirLinkOferta(link){
     if(!link)return;
     if(link.startsWith('http')||link.startsWith('ftp')){
       window.open(link,'_blank');
@@ -11574,10 +12927,8 @@ document.addEventListener('click', ev=>{
         toast('Ruta: '+link,'info');
       }
     }
-    return;
-  }
-
-
+}
+function _clicGlobal(ev){
   // Fila del Gantt (click en etiqueta izquierda) — solo si no es viz
   const growOffer=ev.target.closest('.gantt-offer-row');
   if(growOffer&&ev.target.closest('.gantt-label-col')){
@@ -11588,7 +12939,7 @@ document.addEventListener('click', ev=>{
     if(!App.editingOffer)return;
     App.view='editar';render();return;
   }
-});
+}
 
 
 
@@ -11653,16 +13004,22 @@ async function fbSaveUsers(users){
   }catch(e){console.error('fbSaveUsers:',e);return false;}
 }
 async function fbSaveUser(u){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('usuarios').doc(String(u.id)).set(u);
+    const _p=db.collection('usuarios').doc(String(u.id)).set(u);
+    // App de escritorio: también queda en la carpeta de red, SIN la contraseña
+    if(typeof espPropioO==='function')_esp=espPropioO('usuarios',String(u.id),u);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveUser:',e);return false;}
+  }catch(e){console.error('fbSaveUser:',e);if(_esp)espRechazado(_esp);return false;}
 }
 async function fbDeleteUser(id){
   try{
     if(!db)fbInit();
     await db.collection('usuarios').doc(String(id)).delete();
+    if(typeof espPropioBajaO==='function')espPropioBajaO('usuarios',String(id));
     return true;
   }catch(e){console.error('fbDeleteUser:',e);return false;}
 }
@@ -11689,11 +13046,15 @@ async function fbSaveClients(clients){
   }catch(e){console.error('fbSaveClients:',e);return false;}
 }
 async function fbSaveClient(cl){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('clientes').doc(String(cl.id||cl.nombre)).set(cl);
+    const _id=String(cl.id||cl.nombre),_p=db.collection('clientes').doc(_id).set(cl);
+    if(typeof espPropioO==='function')_esp=espPropioO('clientes',_id,cl);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveClient:',e);return false;}
+  }catch(e){console.error('fbSaveClient:',e);if(_esp)espRechazado(_esp);return false;}
 }
 
 // ── Tasa de conversión en Firebase ────────────────────────────────────────
@@ -11715,28 +13076,42 @@ async function fbReadMetas(){
   }catch(e){console.error('fbReadMetas:',e);return null;}
 }
 async function fbSaveMetas(m){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('config').doc('metas').set({anual:Number(m.anual)||0,meses:m.meses||{},updatedAt:new Date().toISOString()});
+    const _datos={anual:Number(m.anual)||0,meses:m.meses||{},updatedAt:new Date().toISOString()};
+    const _p=db.collection('config').doc('metas').set(_datos);
+    if(typeof espPropioO==='function')_esp=espPropioO('config','metas',_datos);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveMetas:',e);return false;}
+  }catch(e){console.error('fbSaveMetas:',e);if(_esp)espRechazado(_esp);return false;}
 }
 
 async function fbSaveTasa(tasa){
+  let _esp=null;
   try{
     if(!db)fbInit();
-    await db.collection('config').doc('tasa').set(tasa);
+    const _p=db.collection('config').doc('tasa').set(tasa);
+    if(typeof espPropioO==='function')_esp=espPropioO('config','tasa',tasa);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveTasa:',e);return false;}
+  }catch(e){console.error('fbSaveTasa:',e);if(_esp)espRechazado(_esp);return false;}
 }
 // Historial de tasas — colección aparte (append, nunca borra la tasa vigente)
 async function fbSaveTasaHist(tasa){
+  let _esp=null;
   try{
     if(!db)fbInit();
     const id=(tasa.updatedAt||new Date().toISOString().slice(0,10))+'_'+Date.now();
-    await db.collection('tasaHist').doc(id).set(tasa);
+    const _p=db.collection('tasaHist').doc(id).set(tasa);
+    // App de escritorio: también queda en la carpeta de red
+    if(typeof espPropioO==='function')_esp=espPropioO('tasaHist',id,tasa);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){console.error('fbSaveTasaHist:',e);return false;}
+  }catch(e){console.error('fbSaveTasaHist:',e);if(_esp)espRechazado(_esp);return false;}
 }
 async function fbReadTasaHist(){
   try{
@@ -11824,6 +13199,8 @@ function fbStartLive(){
       if(typeof asgEnvProgramar==='function')asgEnvProgramar();
       // Respaldo diario en la red: solo en la app de escritorio del administrador que lo activó
       if(typeof respProgramar==='function')respProgramar();
+      // Espejo en la red: solo anota lo que llegó (no escribe en Firebase ni redibuja)
+      if(typeof espAviso==='function')espAviso(snap);
       if(first){first=false;resolveReady(offers);return}
       _liveRender();
     },err=>{
@@ -11839,9 +13216,10 @@ function fbStartLive(){
 }
 
 async function fbSaveOffer(o){
+  let _esp=null;
   try{
     if(!db) fbInit();
-    await db.collection(FB_COLLECTION).doc(String(o.id)).set({
+    const _datos={
       id:o.id, numero:o.numero, comercial:o.comercial,
       cliente:o.cliente, asunto:o.asunto, descripcion:o.descripcion,
       estado:o.estado, prioridad:o.prioridad,
@@ -11856,9 +13234,14 @@ async function fbSaveOffer(o){
       historial_estados:o.historial_estados||[],
       created:o.created||'', updated:o.updated||'',
       ...fbCamposOpcionales(o),
-    });
+    };
+    const _p=db.collection(FB_COLLECTION).doc(String(o.id)).set(_datos);
+    // App de escritorio: lo mismo queda en la carpeta de red, por si Firebase no responde
+    if(typeof espPropio==='function')_esp=espPropio(String(o.id),_datos);
+    await _p;
+    if(_esp)espConfirmado(_esp);
     return true;
-  }catch(e){ console.error('fbSaveOffer:',e); return false; }
+  }catch(e){ console.error('fbSaveOffer:',e); if(_esp)espRechazado(_esp); return false; }
 }
 // Campos nuevos y opcionales: solo se guardan si la oferta los tiene (las antiguas quedan igual)
 function fbCamposOpcionales(o){
@@ -11890,7 +13273,7 @@ async function fbDeleteOffer(id){
     const d1=await c.doc(String(id)).get();
     const q1=await c.where('id','==',Number(id)).get();
     const q2=await c.where('id','==',String(id)).get();
-    if(!d1.exists&&q1.empty&&q2.empty)return {ok:true,modo:'borrada'};
+    if(!d1.exists&&q1.empty&&q2.empty){if(typeof espPropioBaja==='function')espPropioBaja(String(id));return {ok:true,modo:'borrada'};}
   }catch(e){lastErr=e;}
   // ── Intento 2: marcar como eliminada (usa 'update', que sí está permitido) ──
   try{
@@ -11908,7 +13291,7 @@ async function fbDeleteOffer(id){
     const check=await c.where('id','==',Number(id)).get();
     let todasMarcadas=true;
     check.forEach(d=>{if(d.data()._deleted!==true)todasMarcadas=false;});
-    if(refs.length&&todasMarcadas)return {ok:true,modo:'marcada'};
+    if(refs.length&&todasMarcadas){if(typeof espPropioBaja==='function')espPropioBaja(String(id));return {ok:true,modo:'marcada'};}
   }catch(e){lastErr=e;console.error('fbDelete (soft):',e&&e.code,e&&e.message);}
   return {ok:false,error:lastErr&&(lastErr.code||lastErr.message)};
 }

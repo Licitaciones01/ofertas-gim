@@ -1068,6 +1068,30 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .od-search input{border:none;background:none;outline:none;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;color:var(--ink);width:100%}
 .od-div{width:1px;height:22px;background:var(--border2)}
 .od-fsel{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 10px;font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+/* Filtros de Ofertas (PC): una tarjeta con búsqueda arriba y píldoras de filtro abajo */
+.od-filtros{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:9px}
+.od-frow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.od-filtros .od-search{background:var(--surface2);border-color:transparent;padding:7px 12px;min-width:220px;transition:border-color .12s,background .12s}
+.od-filtros .od-search:focus-within{border-color:var(--macc);background:var(--surface)}
+.od-filtros .od-search-desc{flex:0 1 320px;min-width:190px}
+.od-flbl{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-right:3px}
+.od-fchip{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 26px 0 12px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:border-color .12s,background .12s;max-width:280px;min-width:0}
+.od-fchip:hover{border-color:var(--border2)}
+.od-fchip:focus-within{outline:2px solid var(--macc);outline-offset:1px}
+.od-fchip::after{content:'';position:absolute;right:12px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.od-fchip-l{font-size:11.5px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.od-fchip-v{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.od-fchip-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;font-family:'Bricolage Grotesque',sans-serif;font-size:13px}
+.od-fchip-sel option{background:var(--surface);color:var(--ink)}
+.od-fchip.on{background:var(--macc-soft);border-color:var(--macc);padding-right:6px}
+.od-fchip.on::after{display:none}
+.od-fchip.on .od-fchip-l{color:var(--macc-ink)}
+.od-fchip.on .od-fchip-v{color:var(--macc-ink)}
+.od-fchip-x{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0;border-radius:50%;font-size:10px;font-weight:700;color:var(--macc-ink);cursor:pointer}
+.od-fchip-x:hover{background:var(--macc);color:#fff}
+.od-fres{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);white-space:nowrap}
+.od-fclear{border:none;background:none;font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;color:var(--macc-ink);cursor:pointer;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.od-fclear:hover{background:var(--macc-soft)}
 .od-wrap{display:block}
 .od-detail{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;overflow:hidden;background:var(--surface);border-left:1px solid var(--border);border-radius:0;display:flex;flex-direction:column;z-index:60;box-shadow:-10px 0 40px rgba(0,0,0,.16);transform:translateX(0);animation:odDrawer .28s cubic-bezier(.34,1.4,.6,1)}
 @keyframes odDrawer{from{transform:translateX(30px);opacity:.4}to{transform:translateX(0);opacity:1}}
@@ -1317,6 +1341,14 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .rp-wr-bar{display:block;flex:1;height:7px;background:var(--surface3);border-radius:4px;overflow:hidden}
 .rp-wr-bar>span{display:block;height:100%;border-radius:4px}
 .rp-wr-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;width:30px;text-align:right}
+/* Reporte del control de solicitudes */
+.sol-fuente{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);margin:-4px 0 12px}
+.sol-aviso{background:var(--surface2);border-left:3px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.sol-tabla tbody tr{cursor:default}
+.sol-fn .rp-fn-l{width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sol-item{background:var(--surface2);border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:3px solid transparent}
+.sol-item.venc{border-left-color:var(--red)}
+.sol-cat{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:700;background:var(--surface3);color:var(--ink2);padding:1px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .rp-trend-x{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--ink3)}
 .rp-rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
 .rp-rank-row:last-child{border-bottom:none}
@@ -1528,6 +1560,10 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .cg-stagechips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .cg-schip{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 11px;font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
 .cg-schip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cg-vistas{max-width:440px}
+.cg-vista-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;background:var(--surface3);color:var(--ink2);padding:0 7px;border-radius:20px}
+.ce-seg-btn.on .cg-vista-n{background:var(--amber-bg);color:var(--amber)}
+.cg-off-resp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hd-meta{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--ink2);font-weight:600;white-space:nowrap}
 .hd-right{position:sticky;top:0;max-height:calc(100dvh - 120px);overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding-right:2px}
 .hd-right::-webkit-scrollbar{width:5px}
@@ -1928,6 +1964,17 @@ const ACTIVE_ST = ['En elaboración','Revisión','Pausada','Pendiente'];
 const SIN_CREAR = 'Sin crear';
 const MONEDAS = ['COP','USD','EUR','Otros'];
 const PRIORIDADES = [9,8,7,6,5,4,3];
+// Los únicos comerciales que se pueden elegir en una oferta (escritos siempre igual para que los filtros no oculten ofertas)
+const COMERCIALES = ['Javier ROLDAN','Yesica RAMOS','Yeisson BUITRAGO','Jairo RAMIREZ','Dayana MELO','Jorge FERRO','Jefferson MORALES','Yeimy MUÑOZ'];
+// Convierte cualquier forma de escribir un comercial (tildes, mayúsculas, espacios, solo el nombre) al nombre de la lista; '' si no es ninguno
+function comercialCanonico(v){
+  const n=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const x=n(v);if(!x)return '';
+  let c=COMERCIALES.find(k=>n(k)===x);if(c)return c;
+  const p=x.split(' '),nom=p[0].replace(/^[jy][ae]?s+ica$/,'yesica'),ape=p.length>1?p[p.length-1]:'';
+  const cand=COMERCIALES.filter(k=>{const q=n(k).split(' ');return q[0]===nom&&(!ape||q[q.length-1]===ape)});
+  return cand.length===1?cand[0]:'';
+}
 const TIERS = ['A','AA','AAA'];
 const MONTHS_ES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
@@ -1963,7 +2010,7 @@ const seedUsers = [
   {id:8, nombre:'Omar Beltrán',     username:'OmarB',       password:btoa('L07.'),    rol:'usuario',       idStart:1900, idEnd:2199},
   {id:9, nombre:'Yésica Ramos',     username:'YesicaR',     password:btoa('L08.'),    rol:'usuario',       idStart:2200, idEnd:2499},
   {id:10,nombre:'Jairo RAMIREZ',    username:'JairoR',      password:btoa('C04.'),    rol:'com',       idStart:2500, idEnd:2799},
-  {id:11,nombre:'Yeimy MUNOZ',      username:'YeimyM',      password:btoa('C03.'),    rol:'com',       idStart:2800, idEnd:3099},
+  {id:11,nombre:'Yeimy MUÑOZ',      username:'YeimyM',      password:btoa('C03.'),    rol:'com',       idStart:2800, idEnd:3099},
   {id:12,nombre:'Yeisson BUITRAGO', username:'YeissonB',    password:btoa('C02.'),    rol:'com',       idStart:3100, idEnd:3399},
   {id:13,nombre:'Javier ROLDAN',    username:'JavierR',     password:btoa('C01.'),    rol:'com',       idStart:3400, idEnd:3699},
 ];
@@ -2590,7 +2637,8 @@ function filtered(){
     if(estado==='Vendida'){if(!o.vendida)return false;}
     else if(estado!=='All'&&o.estado!==estado)return false;
     if(prioridad!=='All'&&String(o.prioridad)!==String(prioridad))return false;
-    if(comercial&&comercial!=='All'&&o.comercial!==comercial)return false;
+    // Comercial: se compara con el nombre oficial, así una tilde o mayúscula distinta no esconde la oferta
+    if(comercial&&comercial!=='All'&&(comercialCanonico(o.comercial)||o.comercial)!==comercial)return false;
     if(cliente&&cliente!=='All'&&o.cliente!==cliente)return false;
     if(responsable&&responsable!=='All'&&o.responsable!==responsable)return false;
     if(descQ){
@@ -4103,21 +4151,37 @@ function vListDesktop(offers){
   const isOfertas=App.currentUser.rol==='ofertas';
   const total=App.offers.length;
   const activas=App.offers.filter(o=>!['Enviada','Cancelada'].includes(o.estado)&&!o.vendida).length;
-  const comercials=[...new Set(App.offers.map(o=>o.comercial).filter(Boolean))].sort();
+  const comercials=[...new Set(App.offers.map(o=>comercialCanonico(o.comercial)||o.comercial).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const clientes=[...new Set(App.offers.map(o=>o.cliente).filter(Boolean))].sort();
   const responsables=[...new Set(App.offers.map(o=>o.responsable).filter(Boolean))].sort();
   const sel=App.selRows||(App.selRows=[]);
   const mode=App.listMode2==='proyectos'?'proyectos':'table';
 
-  const toolbar=`<div class="od-toolbar">
-    <div class="od-search"><span style="color:var(--ink3)">⌕</span><input type="text" id="searchInput" placeholder="Buscar en esta vista…" value="${e(App.filters.query)}"></div>
-    <span class="od-div"></span>
-    <select class="od-fsel" id="estadoFilter"><option value="All" ${App.filters.estado==='All'?'selected':''}>Estado</option>${ESTADOS.map(s=>`<option value="${s}" ${App.filters.estado===s?'selected':''}>${s}</option>`).join('')}<option value="Vendida" ${App.filters.estado==='Vendida'?'selected':''}>✓ Vendidas</option></select>
-    <select class="od-fsel" id="prioridadFilter"><option value="All" ${App.filters.prioridad==='All'?'selected':''}>Prioridad</option>${PRIORIDADES.map(p=>`<option value="${p}" ${App.filters.prioridad==p?'selected':''}>P${p}</option>`).join('')}</select>
-    <select class="od-fsel" id="responsableFilter"><option value="All" ${(App.filters.responsable||'All')==='All'?'selected':''}>Responsable</option>${responsables.map(r=>`<option value="${e(r)}" ${App.filters.responsable===r?'selected':''}>${e(r)}</option>`).join('')}</select>
-    <select class="od-fsel" id="clienteFilter"><option value="All" ${(App.filters.cliente||'All')==='All'?'selected':''}>Cliente</option>${clientes.map(c=>`<option value="${e(c)}" ${App.filters.cliente===c?'selected':''}>${e(c)}</option>`).join('')}</select>
-    <div class="od-search" style="max-width:190px;flex:0 1 190px"><span style="color:var(--ink3)">📄</span><input type="text" id="descFilter" placeholder="Descripción…" value="${e(App.filters.descripcion||'')}"></div>
-    <select class="od-fsel" id="comercialFilter"><option value="All" ${(App.filters.comercial||'All')==='All'?'selected':''}>Comercial</option>${comercials.map(c=>`<option value="${e(c)}" ${App.filters.comercial===c?'selected':''}>${e(c)}</option>`).join('')}</select>
+  // Filtros: los mismos de siempre (mismos id y eventos), en una sola tarjeta. Cada filtro es una "píldora":
+  // muestra lo elegido, se pinta con el color del tema cuando está activo y tiene ✕ para quitarlo.
+  const F=App.filters;
+  const pill=(key,etq,id,todos,opciones,valor,texto)=>{
+    const on=valor&&valor!=='All';
+    return `<label class="od-fchip${on?' on':''}" title="Filtrar por ${etq.toLowerCase()}"><span class="od-fchip-l">${etq}</span><span class="od-fchip-v">${e(on?texto:todos)}</span>
+      <select id="${id}" class="od-fchip-sel" aria-label="Filtrar por ${etq.toLowerCase()}"><option value="All" ${on?'':'selected'}>${todos}</option>${opciones.map(([v,l])=>`<option value="${e(v)}" ${String(valor)===String(v)?'selected':''}>${e(l)}</option>`).join('')}</select>
+      ${on?`<span class="od-fchip-x" data-fclear="${key}" role="button" aria-label="Quitar el filtro ${etq.toLowerCase()}">✕</span>`:''}</label>`;
+  };
+  const nFil=['estado','prioridad','responsable','comercial','cliente'].filter(k=>F[k]&&F[k]!=='All').length+(F.descripcion?1:0)+(F.query?1:0);
+  const toolbar=`<div class="od-filtros">
+    <div class="od-frow">
+      <div class="od-search"><span style="color:var(--ink3)">⌕</span><input type="text" id="searchInput" placeholder="Buscar número, cliente, asunto…" value="${e(F.query)}"></div>
+      <div class="od-search od-search-desc"><span style="color:var(--ink3)">📄</span><input type="text" id="descFilter" placeholder="Buscar en la descripción…" value="${e(F.descripcion||'')}"></div>
+    </div>
+    <div class="od-frow">
+      <span class="od-flbl">Filtrar</span>
+      ${pill('estado','Estado','estadoFilter','Todos',[...ESTADOS.map(s=>[s,s]),['Vendida','✓ Vendidas']],F.estado,F.estado==='Vendida'?'✓ Vendidas':F.estado)}
+      ${pill('prioridad','Prioridad','prioridadFilter','Todas',PRIORIDADES.map(p=>[p,'P'+p]),F.prioridad,'P'+F.prioridad)}
+      ${pill('responsable','Responsable','responsableFilter','Todos',responsables.map(r=>[r,r]),F.responsable,F.responsable)}
+      ${pill('comercial','Comercial','comercialFilter','Todos',comercials.map(c=>[c,c]),F.comercial,F.comercial)}
+      ${pill('cliente','Cliente','clienteFilter','Todos',clientes.map(c=>[c,c]),F.cliente,F.cliente)}
+      <span style="flex:1"></span>
+      ${nFil?`<span class="od-fres">${offers.length} resultado${offers.length!==1?'s':''}</span><button class="od-fclear" id="odClearAll" type="button">✕ Limpiar filtros</button>`:''}
+    </div>
   </div>`;
 
   const row=o=>{
@@ -4542,7 +4606,7 @@ function vList(offers){
   const isViz=App.currentUser.rol==='visualizacion';
   const isOfertas=App.currentUser.rol==='ofertas';
   const mode=App.listMode||'ofertas';
-  const comercials=[...new Set(App.offers.map(o=>o.comercial).filter(Boolean))].sort();
+  const comercials=[...new Set(App.offers.map(o=>comercialCanonico(o.comercial)||o.comercial).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const clientes=[...new Set(App.offers.map(o=>o.cliente).filter(Boolean))].sort();
 
   // ── Filtros y toggle de vista ────────────────────────────────────────────
@@ -5507,7 +5571,7 @@ function vProyCom(){
 
   return `
   <div class="ph"><div style="display:flex;align-items:center;gap:12px"><div class="ph-title">Proyectos comerciales</div><span class="od-count">${all.length} proyecto${all.length!==1?'s':''} · ${year}</span></div>
-    <div style="display:flex;gap:8px">${anios.length>1?`<select class="od-fsel" id="pcYear" style="min-height:38px">${anios.map(y=>`<option value="${y}" ${y===year?'selected':''}>Año ${y}</option>`).join('')}</select>`:''}${repCanEditMetas()?`<button class="btn btn-sm" id="pcMetaBtn" style="min-height:38px">🎯 Metas</button>`:''}${App._pcRaw?`<button class="btn btn-sm" id="pcMapBtn" style="min-height:38px">🧱 Revisar columnas</button>`:''}<button class="btn btn-primary btn-sm" id="pcImportBtn" style="min-height:38px">⬆ Importar Excel</button></div>
+    <div style="display:flex;gap:8px">${anios.length>1?`<select class="od-fsel" id="pcYear" style="min-height:38px">${anios.map(y=>`<option value="${y}" ${y===year?'selected':''}>Año ${y}</option>`).join('')}</select>`:''}${repCanEditMetas()?`<button class="btn btn-sm" id="pcMetaBtn" style="min-height:38px">🎯 Metas</button>`:''}${App._pcRaw?`<button class="btn btn-sm" id="pcMapBtn" style="min-height:38px">🧱 Revisar columnas</button>`:''}${pcomDesdeW()?`<button class="btn btn-sm" id="pcImportBtn" style="min-height:38px" title="Subir un archivo de Excel desde el PC">⬆ Importar Excel</button><button class="btn btn-primary btn-sm" id="pcActualizarBtn" style="min-height:38px" title="Lee W:\\SUBSISTEMAS\\PROYECTOS Y COMERCIAL.xlsx con las fórmulas al día, sin abrir Excel">↻ Actualizar desde W:</button>`:`<button class="btn btn-primary btn-sm" id="pcImportBtn" style="min-height:38px">⬆ Importar Excel</button>`}</div>
   </div>
   ${todos.length&&!all.length?`<div class="pc-rule" style="background:var(--amber-bg);color:var(--amber)">⚠ Tienes <b>${todos.length}</b> proyectos importados, pero ninguno es del año <b>${year}</b>. ${anios.length?`Cambia el año arriba (disponibles: ${anios.join(', ')}).`:'Revisa la columna de fecha en tu Excel.'}</div>`:''}
   <input type="file" id="pcFile" accept=".xlsx,.xls" style="display:none">
@@ -5561,6 +5625,28 @@ function pcomDetailHTML(){
   </div>`;
 }
 
+// App de escritorio: Excel abre PROYECTOS Y COMERCIAL.xlsx en solo lectura, actualiza los vínculos y entrega
+// una copia al día (así nadie tiene que abrir el Excel y darle "Actualizar"). Luego sigue la importación de siempre.
+function pcomDesdeW(){return !!(window.gimEscritorio&&window.gimEscritorio.pcom&&typeof window.gimEscritorio.pcom.actualizar==='function')}
+async function pcomActualizarDesdeW(){
+  if(!pcomDesdeW()||App._pcActualizando)return;
+  App._pcActualizando=true;
+  const b=document.getElementById('pcActualizarBtn'),txt=b?b.textContent:'';
+  if(b){b.disabled=true;b.textContent='⏳ Actualizando…'}
+  let r;try{r=await window.gimEscritorio.pcom.actualizar()}catch(_){r={ok:false,codigo:'ERROR'}}
+  App._pcActualizando=false;
+  const b2=document.getElementById('pcActualizarBtn');if(b2){b2.disabled=false;b2.textContent=txt||'↻ Actualizar desde W:'}
+  if(!r||!r.ok){
+    const msg={NO_EXISTE:'No encontré W:\\SUBSISTEMAS\\PROYECTOS Y COMERCIAL.xlsx',SIN_ACCESO:'No se pudo abrir el archivo: revisa que W: esté disponible',
+      OCUPADO:'Ya se está actualizando, espera un momento',EXCEL_OCUPADO:'Excel está ocupado: cierra los cuadros de diálogo que tenga abiertos y vuelve a intentar',
+      TIEMPO:'Excel tardó demasiado. Intenta de nuevo',SIN_RUTA:'Falta la ruta del archivo en la configuración de la app'}[r&&r.codigo]||'No se pudo actualizar el archivo';
+    toast(msg,'err');return;
+  }
+  const fallidos=(r.enlaces||[]).filter(x=>!x.ok);
+  if(fallidos.length&&!confirm(`No se pudieron traer los datos de:\n\n${fallidos.map(x=>'• '+x.nombre).join('\n')}\n\nEsa parte queda como estaba la última vez que se guardó el Excel. ¿Seguir con la importación?`))return;
+  const bin=atob(r.base64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  pcomImport(new Blob([u8]));
+}
 function pcomImport(file){
   if(!file)return;
   if(typeof XLSX==='undefined'){toast('SheetJS no disponible','err');return}
@@ -5826,6 +5912,7 @@ function attachPcom(){
   document.getElementById('pcYear')?.addEventListener('change',ev=>{App.pcomYear=ev.target.value;App.pcomMes=null;render();});
   document.getElementById('pcImportBtn')?.addEventListener('click',()=>document.getElementById('pcFile')?.click());
   document.getElementById('pcFile')?.addEventListener('change',ev=>{pcomImport(ev.target.files[0]);ev.target.value=''});
+  document.getElementById('pcActualizarBtn')?.addEventListener('click',()=>pcomActualizarDesdeW());
   document.getElementById('pcSearch')?.addEventListener('input',ev=>{
     App.pcomQuery=ev.target.value;clearTimeout(App._pcT);
     App._pcT=setTimeout(()=>{const q=App.pcomQuery;render();const i=document.getElementById('pcSearch');if(i){i.focus();i.value=q;try{i.setSelectionRange(q.length,q.length)}catch{}}},300);
@@ -5955,15 +6042,225 @@ function repCard(ic,icBg,icColor,lbl,val,chip,valColor,chipTone){
 
 function vReporteDesktop(){
   if(!App.repTab)App.repTab='mes';
+  const conSol=solRepDisponible();
+  if(App.repTab==='sol'&&!conSol)App.repTab='mes';
   const tabs=`<div class="od-toggle" style="margin-bottom:16px">
     <button class="od-tg${App.repTab==='mes'?' on':''}" data-reptab="mes">📅 Reporte mensual</button>
     <button class="od-tg${App.repTab==='anio'?' on':''}" data-reptab="anio">📈 Dashboard anual</button>
+    ${conSol?`<button class="od-tg${App.repTab==='sol'?' on':''}" data-reptab="sol">📋 Solicitudes</button>`:''}
   </div>`;
-  const body=App.repTab==='mes'?repMensualHTML():repAnualHTML();
-  return `<div class="ph"><div><div class="ph-title">Reportes</div><div class="ph-sub">Proyectos abiertos · Actualizaciones · Ofertas</div></div>
-    <button class="btn btn-sm" id="repPDF" style="min-height:38px">🖨 PDF</button></div>
+  const esSol=App.repTab==='sol';
+  const body=esSol?solRepHTML():App.repTab==='mes'?repMensualHTML():repAnualHTML();
+  return `<div class="ph"><div><div class="ph-title">Reportes</div><div class="ph-sub">${esSol?'Control de solicitudes del mes · leído del Excel de W:':'Proyectos abiertos · Actualizaciones · Ofertas'}</div></div>
+    <div style="display:flex;gap:8px">${esSol?`<button class="btn btn-sm" id="solRepXlsx" style="min-height:38px">⬇ Excel</button>`:''}<button class="btn btn-sm" id="repPDF" style="min-height:38px">🖨 PDF</button></div></div>
     ${tabs}
-    <div class="rp-wrap"><div class="rp-main">${body}</div><aside class="rp-detail">${repDetailHTML()}</aside></div>`;
+    <div class="rp-wrap"><div class="rp-main">${body}</div><aside class="rp-detail">${esSol?solRepDetalleHTML():repDetailHTML()}</aside></div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  REPORTE MENSUAL DEL CONTROL DE SOLICITUDES (app de escritorio)
+//  Lee el Excel del mes en W: (solo lectura, nunca lo modifica) y calcula todo desde las filas.
+// ══════════════════════════════════════════════════════
+const SOL_DETENCIONES=[[9,10,'Falta información comercial'],[11,12,'Falta cotización de proveedor'],[13,14,'Revisión'],[15,16,'Otra']];
+// Solo administradores: el reporte muestra el cumplimiento de todos los licitadores
+function solRepDisponible(){return App.currentUser?.rol==='administrador'&&!!(window.gimEscritorio&&window.gimEscritorio.asignar&&typeof window.gimEscritorio.asignar.leerSolicitudes==='function')}
+function solRepMes(){return {mes:App.reporteMes?.mes??new Date().getMonth(),year:App.reporteMes?.year??new Date().getFullYear()}}
+function solRepClave(year,mes){return `${year}-${mes}`}
+function solRepCargar(year,mes,forzar){
+  App._solRep=App._solRep||{};const k=solRepClave(year,mes);
+  if(!forzar&&App._solRep[k])return;
+  App._solRep[k]={estado:'cargando'};
+  window.gimEscritorio.asignar.leerSolicitudes(year,mes+1).then(r=>{
+    if(!r||!r.ok){App._solRep[k]={estado:'error',codigo:r&&r.codigo,ruta:r&&r.ruta};}
+    else{try{App._solRep[k]={estado:'ok',archivo:r.nombre,modificado:r.modificado,datos:solRepParse(asgWb(r.base64))};}
+      catch(err){console.error(err);App._solRep[k]={estado:'error',codigo:'FORMATO'};}}
+    if(App.view==='reporte'&&App.repTab==='sol')render();
+  }).catch(()=>{App._solRep[k]={estado:'error',codigo:'ERROR'};if(App.view==='reporte'&&App.repTab==='sol')render();});
+}
+function solRepTitulo(s){
+  if(typeof s==='number')return ''; // una fecha o número digitado en la columna del nombre
+  const t=String(s||'').replace(/\s+/g,' ').trim();if(!t)return '';
+  const u=asgUsuarioPorNombre(t,['usuario','administrador']);if(u)return u.nombre;
+  return t.toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+}
+function solRepFecha(v){
+  if(typeof v==='number')return asgSerialIso(v);
+  const m=/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/.exec(String(v||'').trim());
+  if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  return '';
+}
+function solRepDias(a,b){if(!a||!b)return null;return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+function solRepParse(wb){
+  const ws=wb.Sheets[wb.SheetNames[0]],fin=asgUltimaFila(ws,1500),filas=[];
+  const g=(r,c)=>asgCelda(ws,r,c),txt=v=>String(v??'').replace(/\s+/g,' ').trim();
+  const hoy=asgIso(asgHoy());
+  for(let r=11;r<=fin;r++){
+    const cli=txt(g(r,4));if(!cli)continue;
+    // Debajo de la tabla hay un cuadrito de totales (CANT., 3, 126…): solo cuentan filas con fecha de registro o categoría
+    if(!solRepFecha(g(r,1))&&!txt(g(r,2)))continue;
+    const catRaw=asgMayus(g(r,2));
+    const cat=(ASG_CATEGORIAS.find(([k])=>asgNorm(k)===asgNorm(catRaw))||[catRaw||'Sin categoría'])[0];
+    const det=SOL_DETENCIONES.map(([a,b,m])=>{const desde=solRepFecha(g(r,a));if(!desde)return null;const hasta=solRepFecha(g(r,b));return {m,desde,hasta,dias:Math.max(0,solRepDias(desde,hasta||hoy)||0),abierta:!hasta}}).filter(Boolean);
+    const est=asgMayus(g(r,19));
+    const enviada=solRepFecha(g(r,17)),inicio=solRepFecha(g(r,8))||solRepFecha(g(r,5));
+    // La columna DÍAS del Excel es una fórmula: sin fecha de envío da números sin sentido (-46330), así que solo se usa si hay envío
+    const sx=g(r,18);let dias=enviada&&typeof sx==='number'&&sx>=0&&sx<=400?Math.round(sx):null;
+    if(dias===null&&enviada&&inicio)dias=Math.max(0,solRepDias(inicio,enviada)-det.reduce((s,d)=>s+(d.hasta?d.dias:0),0));
+    const estado=est==='CUMPLIDO'?'Cumplida':est==='NO CUMPLIDO'?'No cumplida':est.startsWith('ANULAD')?'Anulada':est.startsWith('DETENID')?'Detenida':enviada?'Enviada':'En proceso';
+    const comRaw=txt(g(r,7));
+    filas.push({fila:r+1,item:g(r,0),registro:solRepFecha(g(r,1)),categoria:cat,entrega:solRepFecha(g(r,3)),cliente:cli,
+      asignacion:solRepFecha(g(r,5)),licitador:solRepTitulo(g(r,6))||'Sin asignar',comercial:comercialCanonico(comRaw)||solRepTitulo(comRaw)||'Sin comercial',
+      inicio,det,enviada,dias,estado,obs:txt(g(r,20))});
+  }
+  // Lo que dice el cuadro de resumen del Excel (columnas AA–AD, filas de cada categoría), para compararlo con las filas
+  let cuadro=null;
+  for(let r=1;r<=9;r++){const n=g(r,26);if(typeof n==='number'&&asgMayus(g(r,22))){cuadro=cuadro||{cumplidas:0,noCumplidas:0};cuadro.cumplidas+=n;cuadro.noCumplidas+=Number(g(r,27))||0;}}
+  solRepUnificar(filas,'comercial',COMERCIALES);
+  solRepUnificar(filas,'licitador',(App.users||[]).map(u=>u.nombre));
+  return {filas,cuadro};
+}
+// En el Excel un mismo nombre se escribe de varias formas ("Yeison Buitrago", "Brian Triana", "Kilian Radila").
+// Solo para el reporte (el Excel no se toca): junta los que difieren en 1 o 2 letras; el nombre oficial gana, si no el más usado.
+function solRepUnificar(filas,campo,oficiales){
+  const n=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+  const dist=(a,b)=>{ // Levenshtein con transposición (a-b y b-a cuentan como 1)
+    const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+    for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+    return d[a.length][b.length]};
+  const ofi=new Set(oficiales),cuenta=new Map();
+  filas.forEach(x=>cuenta.set(x[campo],(cuenta.get(x[campo])||0)+1));
+  const orden=[...cuenta.keys()].sort((a,b)=>(ofi.has(b)-ofi.has(a))||cuenta.get(b)-cuenta.get(a));
+  // Los oficiales van primero aunque no salgan este mes (así "Kilian Radila" se junta con el usuario "Kilian Ardila")
+  const elegidos=[...ofi].filter(Boolean),destino=new Map();
+  orden.forEach(k=>{
+    if(k.startsWith('Sin ')){destino.set(k,k);return}
+    const nk=n(k);
+    const d=elegidos.find(c=>n(c)===nk)||(nk.length>=8?elegidos.find(c=>Math.abs(n(c).length-nk.length)<=2&&dist(n(c),nk)<=2):null);
+    destino.set(k,d||k);if(!d)elegidos.push(k);
+  });
+  filas.forEach(x=>{x[campo]=destino.get(x[campo])});
+}
+function solRepStats(d){
+  const f=d.filas,cuenta=p=>f.filter(p).length;
+  const cumplidas=cuenta(x=>x.estado==='Cumplida'),noCumplidas=cuenta(x=>x.estado==='No cumplida');
+  const conDias=f.filter(x=>x.dias!==null&&x.estado!=='Anulada');
+  const prom=a=>a.length?a.reduce((s,x)=>s+x.dias,0)/a.length:null;
+  const hoy=asgIso(asgHoy());
+  const pendientes=f.filter(x=>!x.enviada&&x.estado!=='Anulada'&&x.estado!=='Cumplida'&&x.estado!=='No cumplida');
+  return {total:f.length,cumplidas,noCumplidas,anuladas:cuenta(x=>x.estado==='Anulada'),detenidas:cuenta(x=>x.det.some(y=>y.abierta)||x.estado==='Detenida'),
+    enviadas:cuenta(x=>!!x.enviada),pendientes,vencidas:pendientes.filter(x=>x.entrega&&x.entrega<hoy),
+    cumplimiento:(cumplidas+noCumplidas)?Math.round(cumplidas/(cumplidas+noCumplidas)*100):null,diasProm:prom(conDias)};
+}
+function solRepAgrupar(f,clave){
+  const m=new Map();f.forEach(x=>{const k=x[clave];if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
+  return [...m].map(([k,arr])=>{const c=arr.filter(x=>x.estado==='Cumplida').length,nc=arr.filter(x=>x.estado==='No cumplida').length,d=arr.filter(x=>x.dias!==null&&x.estado!=='Anulada');
+    return {k,arr,n:arr.length,env:arr.filter(x=>x.enviada).length,c,nc,an:arr.filter(x=>x.estado==='Anulada').length,
+      pend:arr.filter(x=>!x.enviada&&!['Anulada','Cumplida','No cumplida'].includes(x.estado)).length,
+      dias:d.length?d.reduce((s,x)=>s+x.dias,0)/d.length:null,cum:(c+nc)?Math.round(c/(c+nc)*100):null}}).sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k));
+}
+function solRepNum(n,dec){return n===null||n===undefined?'—':Number(n).toLocaleString('es-CO',{maximumFractionDigits:dec??1,minimumFractionDigits:0})}
+function solRepBarra(p){if(p===null)return '<span style="color:var(--ink3)">—</span>';const c=p>=90?'var(--green)':p>=70?'var(--amber)':'var(--red)';return `<span class="rp-wr"><span class="rp-wr-bar"><span style="width:${p}%;background:${c}"></span></span><span class="rp-wr-n">${p}%</span></span>`}
+function solRepFmtF(iso){if(!iso)return '—';const[y,m,d]=iso.split('-');return `${Number(d)} ${REP_MS[Number(m)-1]}`}
+function solRepHTML(){
+  const {mes,year}=solRepMes();
+  const pm=mes===0?11:mes-1,py=mes===0?year-1:year,nm=mes===11?0:mes+1,ny=mes===11?year+1:year;
+  solRepCargar(year,mes);solRepCargar(py,pm);
+  const R=App._solRep[solRepClave(year,mes)],P=App._solRep[solRepClave(py,pm)];
+  const nav=`<div class="rp-nav">
+    <button class="rep-nav-btn" data-repmes="${pm}" data-repyear="${py}" style="min-width:42px;font-size:15px" aria-label="Mes anterior">‹</button>
+    <span class="rep-month-label">${REP_M[mes]} ${year}</span>
+    <button class="rep-nav-btn" data-repmes="${nm}" data-repyear="${ny}" style="min-width:42px;font-size:15px" aria-label="Mes siguiente">›</button>
+    <button class="rep-nav-btn" data-repmes="${new Date().getMonth()}" data-repyear="${new Date().getFullYear()}">Hoy</button>
+    <span style="flex:1"></span>
+    <button class="rep-nav-btn" id="solRepRecargar" title="Volver a leer el Excel">↻ Volver a leer</button>
+  </div>`;
+  if(!R||R.estado==='cargando')return nav+`<div class="rp-box"><div class="hc-empty">Leyendo el control de solicitudes de ${REP_M[mes]}…</div></div>`;
+  if(R.estado==='error'){
+    const msg={NO_EXISTE:`No hay archivo de CONTROL DE SOLICITUDES para ${REP_M[mes]} ${year}.`,SIN_ACCESO:'No se pudo abrir el archivo: revisa que la carpeta de W: esté disponible.',VARIOS:`Hay más de un archivo para ${REP_M[mes]}: deja solo uno con el número del mes.`,FORMATO:'El archivo no tiene el formato esperado.'}[R.codigo]||'No se pudo leer el archivo.';
+    return nav+`<div class="rp-box"><div class="hc-empty">${e(msg)}</div></div>`;
+  }
+  const d=R.datos,s=solRepStats(d),p=P&&P.estado==='ok'?solRepStats(P.datos):null;
+  if(!s.total)return nav+`<div class="rp-box"><div class="hc-empty">El archivo de ${REP_M[mes]} todavía no tiene solicitudes.</div></div>`;
+  const vs=(a,b,suf,inv)=>{if(b===null||b===undefined||a===null)return '';const df=Math.round((a-b)*10)/10;if(!df)return 'igual que el mes anterior';const bueno=inv?df<0:df>0;return `<span style="color:${bueno?'var(--green)':'var(--red)'}">${df>0?'▲':'▼'} ${solRepNum(Math.abs(df))}${suf||''}</span> vs ${REP_MS[pm]}`};
+  const cards=`<div class="rp-cards">
+    ${repCard('📋','#e6eefb','#2563eb','Solicitudes',s.total,p?vs(s.total,p.total):`${s.enviadas} enviadas`,'var(--ink)','info')}
+    ${repCard('✓','#e3f5ea','#0f7a3d','Cumplimiento',s.cumplimiento===null?'—':s.cumplimiento+'%',p&&p.cumplimiento!==null&&s.cumplimiento!==null?vs(s.cumplimiento,p.cumplimiento,' pts'):`${s.cumplidas} a tiempo · ${s.noCumplidas} tarde`,s.cumplimiento===null?'var(--ink)':s.cumplimiento>=90?'var(--green)':s.cumplimiento>=70?'var(--amber)':'var(--red)','ok')}
+    ${repCard('⏱','#fef3e2','#b45309','Días promedio',solRepNum(s.diasProm),p&&p.diasProm!==null&&s.diasProm!==null?vs(s.diasProm,p.diasProm,' d',true):'de inicio a envío','var(--ink)','warn')}
+    ${repCard('⏳','#fdecea','#c2280f','Sin fecha de envío',s.pendientes.length,s.vencidas.length?`${s.vencidas.length} con la entrega vencida`:'ninguna vencida',s.vencidas.length?'var(--red)':'var(--ink)','bad')}
+  </div>`;
+  const aviso=d.cuadro&&(d.cuadro.cumplidas!==s.cumplidas||d.cuadro.noCumplidas!==s.noCumplidas)
+    ?`<div class="sol-aviso">ℹ El cuadro de resumen del Excel (arriba a la derecha) no coincide con las filas: dice <b>${d.cuadro.cumplidas}</b> cumplidas y <b>${d.cuadro.noCumplidas}</b> no cumplidas, pero las filas tienen <b>${s.cumplidas}</b> y <b>${s.noCumplidas}</b>. Puede haber quedado copiado del mes anterior. Este reporte cuenta las filas.</div>`:'';
+  // Por categoría, con la meta de días
+  const cats=solRepAgrupar(d.filas,'categoria');
+  const metaDe=k=>{const c=ASG_CATEGORIAS.find(x=>x[0]===k);return c?(c[1]===null?'Sin fecha':c[1]+' días'):'—'};
+  const catHTML=`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Categoría</th><th>Solicitudes</th><th>Meta</th><th>Días prom.</th><th>Cumplidas</th><th>No cumplidas</th><th>Anuladas</th><th style="width:120px">Cumplimiento</th></tr></thead><tbody>
+    ${cats.map(c=>`<tr><td style="text-align:left;font-weight:700">${e(c.k)}</td><td style="font-weight:700">${c.n}</td><td>${metaDe(c.k)}</td><td class="mono">${solRepNum(c.dias)}</td><td style="color:var(--green);font-weight:700">${c.c}</td><td style="color:var(--red);font-weight:700">${c.nc}</td><td>${c.an}</td><td>${solRepBarra(c.cum)}</td></tr>`).join('')}</tbody></table></div>`;
+  // Por licitador
+  const lic=solRepAgrupar(d.filas,'licitador');
+  const licHTML=`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Licitador</th><th>Asignadas</th><th>Enviadas</th><th>Sin fecha de envío</th><th>Días prom.</th><th>Cumplidas</th><th>No cumplidas</th><th style="width:120px">Cumplimiento</th></tr></thead><tbody>
+    ${lic.map(c=>`<tr><td style="text-align:left"><span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap"><span class="mcard-ava2" data-name="${e(c.k)}" style="width:24px;height:24px;font-size:9px"></span>${e(c.k)}</span></td><td style="font-weight:700">${c.n}</td><td>${c.env}</td><td style="${c.pend?'color:var(--amber);font-weight:700':''}">${c.pend}</td><td class="mono">${solRepNum(c.dias)}</td><td style="color:var(--green);font-weight:700">${c.c}</td><td style="color:var(--red);font-weight:700">${c.nc}</td><td>${solRepBarra(c.cum)}</td></tr>`).join('')}</tbody></table></div>`;
+  // Por comercial y clientes (barras)
+  const barras=(lista,max)=>{const top=lista.slice(0,max),m=Math.max(1,...top.map(x=>x.n));return `<div class="sol-fn">`+top.map(x=>`<div class="rp-fn-row"><span class="rp-fn-l" title="${e(x.k)}">${e(x.k)}</span><span class="rp-fn-bar"><span style="width:${Math.max(x.n/m*100,8)}%;background:var(--macc)"><b>${x.n}</b></span></span><span class="rp-fn-n">${Math.round(x.n/s.total*100)}%</span></div>`).join('')+'</div>'};
+  const com=solRepAgrupar(d.filas,'comercial'),cli=solRepAgrupar(d.filas,'cliente');
+  // Detenciones
+  const det=SOL_DETENCIONES.map(([,,m])=>{const l=[];d.filas.forEach(x=>x.det.filter(y=>y.m===m).forEach(y=>l.push(y)));return {m,n:l.length,dias:l.reduce((a,y)=>a+y.dias,0),abiertas:l.filter(y=>y.abierta).length}}).filter(x=>x.n);
+  const detHTML=det.length?`<div class="rp-table-wrap"><table class="rp-table sol-tabla"><thead><tr><th style="text-align:left">Motivo</th><th>Veces</th><th>Días detenidas</th><th>Promedio</th><th>Siguen detenidas</th></tr></thead><tbody>
+    ${det.map(x=>`<tr><td style="text-align:left;font-weight:700">${e(x.m)}</td><td>${x.n}</td><td class="mono">${x.dias}</td><td class="mono">${solRepNum(x.dias/x.n)}</td><td style="${x.abiertas?'color:var(--amber);font-weight:700':''}">${x.abiertas}</td></tr>`).join('')}</tbody></table></div>`
+    :`<div class="hc-empty">Ninguna solicitud se detuvo este mes</div>`;
+  return `${nav}
+  <div class="sol-fuente">📄 ${e(R.archivo||'')} · leído ${new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})} · el archivo no se modifica</div>
+  ${aviso}${cards}
+  <div class="rp-box"><div class="rp-box-t">Por categoría</div><div class="rp-box-s">Meta de días según la categoría (S-S 2 · P.P 3 · P.G 15 · P.E sin fecha fija)</div>${catHTML}</div>
+  <div class="rp-box"><div class="rp-box-t">Por licitador</div><div class="rp-box-s">Solicitudes asignadas en el mes y cómo terminaron</div>${licHTML}</div>
+  <div class="rp-two">
+    <div class="rp-box"><div class="rp-box-t">Por comercial</div><div class="rp-box-s">Quién trajo las solicitudes</div>${barras(com,10)}</div>
+    <div class="rp-box"><div class="rp-box-t">Clientes con más solicitudes</div><div class="rp-box-s">Los 8 primeros de ${cli.length} clientes</div>${barras(cli,8)}</div>
+  </div>
+  <div class="rp-box"><div class="rp-box-t">Detenciones</div><div class="rp-box-s">Por qué se frenaron las cotizaciones y cuántos días se perdieron</div>${detHTML}</div>`;
+}
+// Panel derecho: lo que hay que mirar (sin enviar con fecha vencida, sin enviar y no cumplidas)
+function solRepDetalleHTML(){
+  const {mes,year}=solRepMes();const R=(App._solRep||{})[solRepClave(year,mes)];
+  if(!R||R.estado!=='ok')return `<div class="od-empty-detail"><div class="od-empty-ic">📋</div><div style="font-size:15px;font-weight:700;margin-top:12px">Control de solicitudes</div><div style="font-size:12.5px;color:var(--ink3);margin-top:5px">Aquí verás lo que necesita atención</div></div>`;
+  const s=solRepStats(R.datos),hoy=asgIso(asgHoy());
+  const item=x=>{const venc=x.entrega&&x.entrega<hoy&&!x.enviada;return `<div class="sol-item${venc?' venc':''}">
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e(x.cliente.toUpperCase())}</span><span class="sol-cat">${e(x.categoria)}</span></div>
+    <div style="display:flex;align-items:center;gap:7px;margin-top:5px;font-size:11px;color:var(--ink2)"><span class="mcard-ava2" data-name="${e(x.licitador)}" style="width:18px;height:18px;font-size:7.5px"></span>${e(x.licitador.split(' ')[0])}<span style="flex:1"></span><span class="mono" style="color:${venc?'var(--red)':'var(--ink3)'};font-weight:${venc?700:500}">${x.enviada?'Enviada '+solRepFmtF(x.enviada)+(x.dias!==null?' · '+x.dias+' d':''):'Entrega '+solRepFmtF(x.entrega)}</span></div>
+    ${x.obs?`<div style="font-size:11px;color:var(--ink3);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e(x.obs)}">${e(x.obs)}</div>`:''}
+  </div>`};
+  const pend=[...s.pendientes].sort((a,b)=>String(a.entrega||'9').localeCompare(String(b.entrega||'9')));
+  const nc=R.datos.filas.filter(x=>x.estado==='No cumplida');
+  return `<div class="cg-detail-body">
+    <div class="cg-sec-t" style="display:flex;justify-content:space-between"><span>⏳ Sin fecha de envío</span><span class="cg-off-total">${pend.length}</span></div>
+    ${pend.length?pend.map(item).join(''):'<div class="hc-empty">Todas las solicitudes del mes tienen fecha de envío</div>'}
+    <div class="cg-sec-t" style="display:flex;justify-content:space-between;margin-top:18px"><span>✕ No cumplidas</span><span class="cg-off-total">${nc.length}</span></div>
+    ${nc.length?nc.map(item).join(''):'<div class="hc-empty">Ninguna fuera de plazo</div>'}
+  </div>`;
+}
+// Descarga el reporte del mes en Excel: resumen, tablas y el detalle de cada solicitud
+function solRepExcel(){
+  const {mes,year}=solRepMes();const R=(App._solRep||{})[solRepClave(year,mes)];
+  if(!R||R.estado!=='ok'){toast('Primero espera a que se lea el archivo del mes','err');return}
+  const d=R.datos,s=solRepStats(d),wb=XLSX.utils.book_new();
+  const hoja=(nombre,filas)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(filas),nombre);
+  hoja('Resumen',[[`Reporte de solicitudes · ${REP_M[mes]} ${year}`],[`Archivo: ${R.archivo||''}`],[],
+    ['Solicitudes',s.total],['Enviadas',s.enviadas],['Cumplidas',s.cumplidas],['No cumplidas',s.noCumplidas],['Anuladas',s.anuladas],
+    ['Cumplimiento (%)',s.cumplimiento??''],['Días promedio (inicio a envío)',s.diasProm===null?'':Math.round(s.diasProm*10)/10],['Sin fecha de envío',s.pendientes.length],['Sin fecha de envío y con la entrega vencida',s.vencidas.length]]);
+  const tabla=(clave,titulo)=>[[titulo,'Solicitudes','Enviadas','Sin fecha de envío','Días prom.','Cumplidas','No cumplidas','Anuladas','Cumplimiento (%)'],
+    ...solRepAgrupar(d.filas,clave).map(c=>[c.k,c.n,c.env,c.pend,c.dias===null?'':Math.round(c.dias*10)/10,c.c,c.nc,c.an,c.cum??''])];
+  hoja('Por categoría',tabla('categoria','Categoría'));
+  hoja('Por licitador',tabla('licitador','Licitador'));
+  hoja('Por comercial',tabla('comercial','Comercial'));
+  hoja('Por cliente',tabla('cliente','Cliente'));
+  hoja('Detalle',[['Fila','Ítem','Registro','Categoría','Cliente','Licitador','Comercial','Asignación','Entrega','Enviada','Días','Estado','Detenciones','Observaciones'],
+    ...d.filas.map(x=>[x.fila,x.item??'',x.registro,x.categoria,x.cliente,x.licitador,x.comercial,x.asignacion,x.entrega,x.enviada,x.dias??'',x.estado,x.det.map(y=>`${y.m} (${y.dias} d${y.abierta?', sigue':''})`).join('; '),x.obs])]);
+  const arr=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const blob=new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Reporte solicitudes ${REP_M[mes]} ${year}.xlsx`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast('Reporte descargado','ok');
 }
 
 function repMensualHTML(){
@@ -7724,6 +8021,7 @@ function vCargaEquipo(){
     <button class="btn btn-sm" id="ceExport" style="min-height:40px">⭳ Exportar</button></div>
     <div class="ce-seg">
       <button class="ce-seg-btn${tab==='carga'?' on':''}" data-cetab="carga">📊 Carga</button>
+      <button class="ce-seg-btn${tab==='revision'?' on':''}" data-cetab="revision">👁 Revisión <span class="cg-vista-n">${cgEnRevision().length}</span></button>
       <button class="ce-seg-btn${tab==='actividad'?' on':''}" data-cetab="actividad">⚡ Actividad</button>
     </div>`;
 
@@ -7808,6 +8106,23 @@ function vCargaEquipo(){
         <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:7px">${ests.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink3)"><span class="k-dot" style="background:${ESTADO_COLORS[x.s]||'#52606e'}"></span>${e(x.s)} ${x.n}</span>`).join('')}</div>`:''}
         ${(venc||urg)?`<div style="display:flex;gap:7px;margin-top:11px">${venc?`<span class="ce-alert red">⚠ ${venc} vencida${venc!==1?'s':''}</span>`:''}${urg?`<span class="ce-alert amber">⏰ ${urg} urge${urg!==1?'n':''} 48h</span>`:''}</div>`:''}
       </div>`}).join('')}`;
+  }
+
+  else if(tab==='revision'){
+    const list=cgEnRevision(),g=cgRevisionGrupos(list);
+    const card=o=>`<div class="mcard" data-oid="${o.id}">
+      <div class="mcard-top">
+        <span class="mcard-num">${o.link?`<a href="#" class="offer-link" data-link="${e(o.link)}" style="color:var(--blue);text-decoration:none;font-weight:700">${e(o.numero||'SIN Nº')} 🔗</a>`:e(o.numero||'SIN Nº')}</span>
+        <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
+      </div>
+      <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
+      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+      <div class="mcard-meta"><span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2)"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:20px;height:20px;font-size:8.5px"></span>${e(o.responsable||'Sin licitador')}</span>${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
+    </div>`;
+    const sec=(ic,t,arr,col)=>arr.length?`<div class="cg-off-sep"><span style="color:${col}">${ic} ${t}</span><span class="cg-off-n">${arr.length}</span></div><div class="mlist">${arr.map(card).join('')}</div>`:'';
+    body=list.length
+      ?sec('⚠','Vencidas',g.venc,'var(--red)')+sec('🔥','Vencen en 48 h',g.prox,'var(--amber)')+sec('✓','Al día',g.dia,'var(--green)')
+      :`<div class="ce-mcard" style="text-align:center;color:var(--ink3);border-left-color:var(--border2)">No hay ofertas esperando revisión 🎉</div>`;
   }
 
   else { // actividad
@@ -7943,15 +8258,50 @@ function vCargaDesktop(){
     </div>`;
   }).join('');
 
+  const enRev=cgEnRevision();
+  const vista=App.cgVista==='revision'?'revision':'licitador';
+  const tabs=`<div class="ce-seg cg-vistas" role="tablist">
+    <button class="ce-seg-btn${vista==='licitador'?' on':''}" data-cgvista="licitador" role="tab" aria-selected="${vista==='licitador'}">👥 Por licitador</button>
+    <button class="ce-seg-btn${vista==='revision'?' on':''}" data-cgvista="revision" role="tab" aria-selected="${vista==='revision'}">👁 En revisión <span class="cg-vista-n">${enRev.length}</span></button>
+  </div>`;
+
   return `
-  <div class="ph"><div><div class="ph-title">Carga de trabajo</div><div class="ph-sub">Quién tiene qué, y quién necesita ayuda</div></div>
+  <div class="ph"><div><div class="ph-title">Carga de trabajo</div><div class="ph-sub">${vista==='revision'?'Todas las ofertas que esperan revisión':'Quién tiene qué, y quién necesita ayuda'}</div></div>
     <button class="btn btn-sm" id="cgExport" style="min-height:38px">⬇ Exportar</button>
   </div>
-  ${summary}
+  ${tabs}
+  ${vista==='revision'?cgRevisionResumen(enRev):summary}
   <div class="cg-md2">
-    <div class="cg-acc-list">${rows}</div>
+    <div class="cg-acc-list">${vista==='revision'?cgRevisionLista(enRev):rows}</div>
     <aside class="cg-detail cg-detail-md">${odDetailHTML()}</aside>
   </div>`;
+}
+
+// Ofertas en estado Revisión de todo el equipo (vista de administradores), las más urgentes primero
+function cgEnRevision(){
+  const urg=o=>{const d=daysUntil(o.fechaLimite);return d===null?9999:d};
+  return App.offers.filter(o=>o.estado==='Revisión').sort((a,b)=>urg(a)-urg(b)||String(a.numero||'').localeCompare(String(b.numero||'')));
+}
+function cgRevisionGrupos(list){
+  const g={venc:[],prox:[],dia:[]};
+  list.forEach(o=>{const d=daysUntil(o.fechaLimite);if(d!==null&&d<0)g.venc.push(o);else if(d!==null&&d<=2)g.prox.push(o);else g.dia.push(o);});
+  return g;
+}
+function cgRevisionResumen(list){
+  const g=cgRevisionGrupos(list);
+  const lic=new Set(list.map(o=>o.responsable||'')).size;
+  return `<div class="cg-summary">
+    <div class="cg-sum-fig"><div class="cg-sum-n">${list.length}</div><div class="cg-sum-l">En revisión</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n" style="color:var(--red)">${g.venc.length}</div><div class="cg-sum-l">Vencida${g.venc.length!==1?'s':''}</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n" style="color:var(--amber)">${g.prox.length}</div><div class="cg-sum-l">Vencen en 48 h</div></div>
+    <div class="cg-sum-fig"><div class="cg-sum-n">${lic}</div><div class="cg-sum-l">Licitador${lic!==1?'es':''}</div></div>
+  </div>`;
+}
+function cgRevisionLista(list){
+  if(!list.length)return `<div class="hc-empty" style="padding:28px 12px">No hay ofertas esperando revisión 🎉</div>`;
+  const g=cgRevisionGrupos(list);
+  const sec=(ic,t,arr,col)=>arr.length?`<div class="cg-off-sep"><span style="color:${col}">${ic} ${t}</span><span class="cg-off-n">${arr.length}</span></div>${arr.map(o=>cgOfferCard(o,{resp:true})).join('')}`:'';
+  return `<div class="cg-rev-list">${sec('⚠','Vencidas',g.venc,'var(--red)')}${sec('🔥','Vencen en 48 h',g.prox,'var(--amber)')}${sec('✓','Al día',g.dia,'var(--green)')}</div>`;
 }
 
 function vCargaPersonal(){
@@ -7996,13 +8346,17 @@ function vCargaPersonal(){
   </div>`;
 }
 
-function cgOfferCard(o){
+function cgOfferCard(o,opt){
   const[vc,vl]=odVence(o);
   const sc=cgStageColor(o.estado), sic=cgStageIcon(o.estado);
+  const conResp=opt&&typeof opt==='object'&&opt.resp;
   return `<div class="cg-off" data-oid="${o.id}" style="border-left:5px solid ${sc}">
     <div class="cg-off-top">
       <span class="cg-off-stage" style="background:${sc}">${sic} ${e(o.estado)}</span>
-      <span class="od-id">${e(o.numero||'SIN Nº')}</span>
+      ${o.link
+        ?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link)}" title="Abrir hipervínculo: ${e(o.link)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">🔗</span></a>`
+        :`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}
+      ${conResp?`<span class="cg-off-resp" title="Licitador"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:20px;height:20px;font-size:8.5px"></span>${e(o.responsable||'Sin licitador')}</span>`:''}
       <span style="flex:1"></span>
       ${vl!=='—'?`<span style="font-family:'DM Mono',monospace;font-size:10px;font-weight:700;color:${vc};flex-shrink:0">${vl}</span>`:''}
     </div>
@@ -8116,7 +8470,7 @@ function vCarga(){
     </div>`})()}
     <div class="mlist">${list.map(o=>`<div class="mcard" data-oid="${o.id}">
       <div class="mcard-top">
-        <span class="mcard-num">${o.numero==='SIN OFERTA'?'<span style="color:#9333ea;font-weight:700">SIN OFERTA</span>':e(o.numero||'')}</span>
+        <span class="mcard-num">${o.numero==='SIN OFERTA'?'<span style="color:#9333ea;font-weight:700">SIN OFERTA</span>':o.link?`<a href="#" class="offer-link" data-link="${e(o.link)}" style="color:var(--blue);text-decoration:none;font-weight:700">${e(o.numero||'')} 🔗</a>`:e(o.numero||'')}</span>
         <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
       </div>
       <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
@@ -8615,8 +8969,15 @@ function vForm(offer){
 
   <div class="fsec">Identificación</div>
   <div class="fgrid">
-    <div class="fgroup"><label class="flabel">Comercial *</label><input type="text" name="comercial" id="comercialInput" class="finput" required list="comercialList" autocomplete="off" value="${v('comercial')||(App.currentUser.rol==='com'?e(App.currentUser.nombre):'')}">
-      <datalist id="comercialList">${(()=>{const s=new Set(App.offers.map(o=>(o.comercial||'').trim()).filter(Boolean));App.users.filter(u=>u.rol==='com').forEach(u=>s.add(u.nombre));return [...s].sort((a,b)=>a.localeCompare(b))})().map(cm=>`<option value="${e(cm)}">`).join('')}</datalist>
+    <div class="fgroup"><label class="flabel">Comercial *</label>${(()=>{
+      // Lista cerrada: la oferta guardada con otra escritura se muestra ya con el nombre correcto de la lista
+      const raw=String(offer?.comercial??'').trim();
+      const sel=raw?comercialCanonico(raw):(App.currentUser.rol==='com'?comercialCanonico(App.currentUser.nombre):'');
+      const desconocido=raw&&!sel;
+      return `<select name="comercial" id="comercialInput" class="fselect" required>
+        <option value="" ${sel?'':'selected'} disabled>${desconocido?`Elige uno (hoy dice «${e(raw)}»)`:'Elige el comercial'}</option>
+        ${COMERCIALES.map(cm=>`<option value="${e(cm)}" ${sel===cm?'selected':''}>${e(cm)}</option>`).join('')}
+      </select>`})()}
     </div>
     <div class="fgroup"><label class="flabel">Responsable *</label><input type="text" name="responsable" class="finput" required value="${v('responsable')||e(App.currentUser.nombre)}"></div>
     <div class="fgroup fspan">
@@ -8987,6 +9348,9 @@ function attachReporteDesktop(){
     repSetGoal(n);toast('Meta anual actualizada','ok');render();
   });
   document.getElementById('repPDF')?.addEventListener('click',()=>repPrint());
+  document.getElementById('solRepXlsx')?.addEventListener('click',()=>solRepExcel());
+  document.getElementById('solRepRecargar')?.addEventListener('click',()=>{const {mes,year}=solRepMes();const pm=mes===0?11:mes-1,py=mes===0?year-1:year;App._solRep=App._solRep||{};delete App._solRep[solRepClave(year,mes)];delete App._solRep[solRepClave(py,pm)];render();});
+  if(App.repTab==='sol')fillAvatars(document.querySelector('.rp-wrap')||undefined);
   bindDetail();
 }
 
@@ -8997,9 +9361,10 @@ function repPrint(){
   const year=App.reporteMes?.year??new Date().getFullYear();
   const mes=App.reporteMes?.mes??new Date().getMonth();
   const esAnual=App.repTab==='anio';
-  const titulo=esAnual?`Dashboard anual`:`Reporte mensual`;
+  const esSol=App.repTab==='sol';
+  const titulo=esSol?`Control de solicitudes`:esAnual?`Dashboard anual`:`Reporte mensual`;
   const periodo=esAnual?`${year}`:`${REP_M[mes]} ${year}`;
-  const quien=App.currentUser.rol==='administrador'?'Consolidado · todos los responsables':e(App.currentUser.nombre);
+  const quien=esSol?'Consolidado · todos los licitadores':App.currentUser.rol==='administrador'?'Consolidado · todos los responsables':e(App.currentUser.nombre);
   const hoy=new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
   const hora=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
   const logo=document.getElementById('ph-logo-gim')?.src||'';
@@ -9007,7 +9372,14 @@ function repPrint(){
 
   // Resumen ejecutivo
   let kpis=[],extra='';
-  if(esAnual){
+  if(esSol){
+    const R=(App._solRep||{})[solRepClave(year,mes)];
+    if(!R||R.estado!=='ok'){toast('Primero espera a que se lea el archivo del mes','err');return;}
+    const s=solRepStats(R.datos);
+    kpis=[['Solicitudes',s.total,'#2B2420'],['Enviadas',s.enviadas,'#2563eb'],['Cumplidas',s.cumplidas,'#0f7a3d'],
+      ['No cumplidas',s.noCumplidas,'#c2280f'],['Cumplimiento',s.cumplimiento===null?'—':s.cumplimiento+'%','#0f7a3d'],['Días promedio',solRepNum(s.diasProm),'#b45309']];
+    extra=`<div class="pr-note"><b>Sin fecha de envío:</b> ${s.pendientes.length} (${s.vencidas.length} con la entrega vencida) · <b>Anuladas:</b> ${s.anuladas} · <b>Archivo:</b> ${e(R.archivo||'')}</div>`;
+  }else if(esAnual){
     const ms=Array.from({length:12},(_,m)=>repStats(`${year}-${String(m+1).padStart(2,'0')}`,pool));
     const sum=k=>ms.reduce((a,s)=>a+(typeof s[k]==='number'?s[k]:s[k].length),0);
     const montoEq=ms.reduce((a,s)=>a+s.montoEq,0);
@@ -9124,6 +9496,7 @@ function attachCargaDesktop(){
   const openCgOffer=id=>{App.selOffer=id;const a=document.querySelector('.cg-detail');if(a)a.innerHTML=odDetailHTML();document.querySelectorAll('.cg-off.sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll(`.cg-off[data-oid="${id}"]`).forEach(x=>x.classList.add('sel'));fillAvatars(document.querySelector('.cg-detail')||undefined);bindDet();};
   document.querySelectorAll('.cg-off[data-oid]').forEach(c=>c.addEventListener('click',ev=>{ev.stopPropagation();App.selOffer=c.dataset.oid;const a=document.querySelector('.cg-detail');if(a)a.innerHTML=odDetailHTML();document.querySelectorAll('.cg-off.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');fillAvatars(document.querySelector('.cg-detail')||undefined);bindDet();}));
   document.getElementById('cgExport')?.addEventListener('click',()=>{if(typeof saveXLSX==='function')saveXLSX();else toast('Exportando…','ok');});
+  document.querySelectorAll('[data-cgvista]').forEach(b=>b.addEventListener('click',()=>{if(App.cgVista===b.dataset.cgvista)return;App.cgVista=b.dataset.cgvista;render();}));
   bindDet();
 }
 function cgBindDetail(upd){
@@ -9159,6 +9532,8 @@ function attachOfertasDesktop(){
     const el=document.getElementById(id);if(el)el.addEventListener('change',ev=>{App.filters[key]=ev.target.value;render();});
   });
   document.getElementById('odClear')?.addEventListener('click',()=>{App.filters={query:'',estado:'All',prioridad:'All',comercial:'All',cliente:'All',responsable:'All',descripcion:''};render();});
+  document.getElementById('odClearAll')?.addEventListener('click',()=>{App.filters={query:'',estado:'All',prioridad:'All',comercial:'All',cliente:'All',responsable:'All',descripcion:''};render();});
+  document.querySelectorAll('[data-fclear]').forEach(x=>x.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();App.filters[x.dataset.fclear]='All';render();}));
   // Toggle tabla/proyectos
   document.querySelectorAll('[data-lm2]').forEach(b=>b.addEventListener('click',()=>{App.listMode2=b.dataset.lm2;render();}));
   // Vista Proyectos: expandir/colapsar, seleccionar versión, nueva ACT
@@ -10328,7 +10703,7 @@ function attachEvents(){
       });
       const patch={
         numero,
-        comercial:formData.comercial?.trim()||'',
+        comercial:comercialCanonico(formData.comercial)||formData.comercial?.trim()||'',
         cliente:formData.cliente?.trim()||'',
         asunto:formData.asunto?.trim()||'',
         descripcion:formData.descripcion?.trim()||'',
@@ -10858,7 +11233,7 @@ function asgUsuarioPorNombre(nombre,roles){
 }
 function asgLicitadores(){const s=new Map();App.users.filter(u=>u.rol==='usuario'||u.rol==='administrador').forEach(u=>{if(!s.has(asgNorm(u.nombre)))s.set(asgNorm(u.nombre),u.nombre)});return [...s.values()].sort((a,b)=>a.localeCompare(b))}
 function asgComerciales(){
-  const s=new Set(App.users.filter(u=>u.rol==='com').map(u=>u.nombre));
+  const s=new Set(COMERCIALES); // la misma lista cerrada del formulario de ofertas
   if(App.asg&&App.asg.info&&App.asg.info.prueba&&App.currentUser)s.add(App.currentUser.nombre); // modo prueba: uno mismo como comercial
   return [...s].sort((a,b)=>a.localeCompare(b));
 }
@@ -10892,7 +11267,7 @@ async function asgCargarCorreo(fuente){
       f.descripcion=p.asunto;f.contacto=asgContacto(p.original.nombre);
       f.cliente=asgSugerirCliente(p.original.correo,A.control&&!A.control.error?A.control:null);
       const com=p.comercial?asgUsuarioPorNombre(p.comercial.nombre,['com']):null;
-      f.comercial=com?com.nombre:(p.comercial?p.comercial.nombre:'');
+      f.comercial=comercialCanonico(com?com.nombre:(p.comercial?p.comercial.nombre:''))||(com?com.nombre:(p.comercial?p.comercial.nombre:''));
       if(!f.fechaManual)f.fechaLimite=asgFechaLimite(f.categoria);
       toast('Correo leído: revisa y completa los datos','ok');
     }
@@ -12515,12 +12890,25 @@ function attachEspejo(){
 // ══════════════════════════════════════════════════════
 //  DELEGACIÓN GLOBAL — registrada UNA sola vez
 // ══════════════════════════════════════════════════════
+// En las tarjetas de Carga de trabajo el número con hipervínculo abre la carpeta y no el detalle:
+// se atiende aquí, antes de que el clic llegue a la tarjeta
+document.addEventListener('click', ev=>{
+  const a=ev.target.closest&&ev.target.closest('.cg-off .offer-link');
+  if(!a)return;
+  ev.preventDefault();ev.stopPropagation();
+  abrirLinkOferta(a.dataset.link);
+}, true);
 document.addEventListener('click', ev=>{
   // Hipervínculo de oferta
   const a=ev.target.closest('.offer-link');
   if(a){
     ev.preventDefault();
-    const link=a.dataset.link;
+    abrirLinkOferta(a.dataset.link);
+    return;
+  }
+  _clicGlobal(ev);
+});
+function abrirLinkOferta(link){
     if(!link)return;
     if(link.startsWith('http')||link.startsWith('ftp')){
       window.open(link,'_blank');
@@ -12539,10 +12927,8 @@ document.addEventListener('click', ev=>{
         toast('Ruta: '+link,'info');
       }
     }
-    return;
-  }
-
-
+}
+function _clicGlobal(ev){
   // Fila del Gantt (click en etiqueta izquierda) — solo si no es viz
   const growOffer=ev.target.closest('.gantt-offer-row');
   if(growOffer&&ev.target.closest('.gantt-label-col')){
@@ -12553,7 +12939,7 @@ document.addEventListener('click', ev=>{
     if(!App.editingOffer)return;
     App.view='editar';render();return;
   }
-});
+}
 
 
 
