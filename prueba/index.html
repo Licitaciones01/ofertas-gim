@@ -2049,6 +2049,27 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .dz-est{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:13px;color:var(--ink)}
 .dz-est .et.pau{color:var(--amber)}.dz-est .et.can{color:var(--ink3);text-decoration:line-through}
 .dz-vend{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--green);border:1px solid currentColor;border-radius:3px;padding:0 5px}
+.dz-rev{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--green);background:var(--green-bg);border:1px solid currentColor;border-radius:3px;padding:0 5px;white-space:nowrap}
+.rv-btn{width:100%;margin-bottom:8px;background:var(--green)!important;color:#fff!important}
+.rv-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:8px 10px;border:1px solid var(--green);border-radius:5px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:600}
+.rv-info button{margin-left:auto;background:none;border:0;padding:0;color:var(--ink3);font:500 11.5px 'IBM Plex Sans',sans-serif;text-decoration:underline;cursor:pointer}
+#rvPanel{position:fixed;z-index:9000;width:min(340px,calc(100vw - 20px));max-height:min(420px,70vh);overflow:auto;background:var(--surface);border:1px solid var(--border2);border-radius:6px;box-shadow:0 12px 32px rgba(0,30,60,.18)}
+#rvPanel .rv-hd{padding:11px 14px;border-bottom:1px solid var(--border);font:600 13px 'IBM Plex Sans',sans-serif;color:var(--ink)}
+#rvPanel .rv-sec{padding:8px 14px 4px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+#rvPanel .rv-it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:9px 14px;cursor:pointer;font:400 12.5px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink2)}
+#rvPanel .rv-it:hover{background:var(--surface2)}
+#rvPanel .rv-it b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink)}
+#rvPanel .rv-vacio{padding:18px 14px;color:var(--ink3);font-size:12.5px}
+.tb-bell .tb-badge.v{background:#1f9d55}.tb-bell .tb-badge.a{background:#d97f00}.tb-bell .tb-badge.z{background:#2f7de1}
+#avMsg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:12px 14px 12px 16px;background:var(--surface);border:1px solid #2f7de1;border-left:4px solid #2f7de1;border-radius:6px;box-shadow:0 12px 32px rgba(0,30,60,.2);font:400 13px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink);animation:avMsgSube .35s cubic-bezier(.2,.7,.2,1)}
+#avMsg b{font-family:'IBM Plex Mono',monospace;font-weight:600}
+#avMsg .am-ver{background:#2f7de1;color:#fff;border:0;border-radius:4px;padding:7px 12px;font:600 12.5px 'IBM Plex Sans',sans-serif;cursor:pointer;white-space:nowrap}
+#avMsg .am-x{background:none;border:0;color:var(--ink3);font-size:16px;cursor:pointer;padding:2px 4px}
+@keyframes avMsgSube{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:768px){#avMsg{bottom:calc(86px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}}
+#avLuz{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+#avLuz.on{animation:avBrilla 4.2s ease-in-out}
+@keyframes avBrilla{0%,100%{box-shadow:inset 0 0 0 0 transparent}18%,50%,82%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}34%,66%{box-shadow:inset 0 0 0 2px var(--av-c),inset 0 0 26px 4px var(--av-c2)}}
 .dz-pr .pc{color:inherit;font-size:12.5px}
 .dz-pr:not(.alt):not(.cri) .pc{color:var(--ink3)}
 .dz-rot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
@@ -3018,6 +3039,7 @@ function buildTopBar(){
   return `<div class="tb-title">${e(_T[App.view]||'Ofertas GIM')}</div>
     <div style="flex:1"></div>
     ${rateBtn}
+    ${avCampanaHTML()}
     ${(()=>{try{const h=(getUserPrefs().hiddenViews||[]);return h.includes('consultas')?'':`<button class="tb-bell" id="consultasTopBtn" title="Consultas" style="font-size:16px">💬</button>`}catch{return `<button class="tb-bell" id="consultasTopBtn" title="Consultas" style="font-size:16px">💬</button>`}})()}
     <button class="tb-bell" id="calcTopBtn" title="Calculadora" style="font-size:16px">🧮</button>`;
 }
@@ -4274,7 +4296,7 @@ function dzPrio(o,lbl){const p=Number(o.prioridad||5);const c=lbl?(lbl==='Críti
 function dzEtapa(o){if(o.estado==='Cancelada')return '<span class="dz-mt can" title="Cancelada">'+'<i></i>'.repeat(5)+'</span>';
   const st=o.vendida?4:({'En elaboración':1,'Revisión':2,'Enviada':3}[o.estado]??0);
   return `<span class="dz-mt${o.vendida?' fin':''}" title="Etapa ${st+1} de 5">${[0,1,2,3,4].map(i=>`<i class="${o.vendida||i<st?'ok':i===st?'cur':''}"></i>`).join('')}</span>`}
-function dzEstado(o){const k=o.estado==='Pausada'?' pau':o.estado==='Cancelada'?' can':'';return `<span class="dz-est">${dzEtapa(o)}<span class="et${k}">${e(o.estado||'—')}</span>${o.vendida?'<span class="dz-vend">VENDIDA</span>':''}</span>`}
+function dzEstado(o){const k=o.estado==='Pausada'?' pau':o.estado==='Cancelada'?' can':'';return `<span class="dz-est">${dzEtapa(o)}<span class="et${k}">${e(o.estado||'—')}</span>${o.vendida?'<span class="dz-vend">VENDIDA</span>':''}${revVigente(o)?`<span class="dz-rev" title="Revisada por ${e(o.revisado.por||'')}">✓ REVISADA</span>`:''}</span>`}
 function dzDue(d){if(d===null||d===undefined||d===9999)return '<span class="dz-du mut">Sin fecha</span>';
   if(d<0)return `<span class="dz-du risk">Vencida ${-d} d</span>`;if(d===0)return '<span class="dz-du risk">Vence hoy</span>';
   if(d===1)return '<span class="dz-du warn">Mañana</span>';return `<span class="dz-du">En ${d} días</span>`}
@@ -4834,6 +4856,7 @@ function odProjectsHTML(offers,total){
 
 function odDetailHTML(){
   const o=App.offers.find(x=>sid(x.id)===sid(App.selOffer));
+  if(o&&typeof avVisto==='function')setTimeout(()=>avVisto(o.id),0);
   if(!o)return `<div class="od-empty-detail"><div class="od-empty-ic">📄</div><div style="font-size:15px;font-weight:700;margin-top:12px">Selecciona una oferta</div><div style="font-size:12.5px;color:var(--ink3);margin-top:6px;max-width:220px">Haz clic en una fila de la tabla para ver sus detalles y acciones rápidas aquí</div></div>`;
   const isAdmin=App.currentUser.rol==='administrador';
   const[pc,plbl]=odPrioMeta(o.prioridad);const[vc,vl]=odVence(o);
@@ -4879,7 +4902,7 @@ function odDetailHTML(){
     ${o.link?`<div class="od-sec-t" style="margin-top:18px">🔗 Hipervínculo</div><a href="#" data-link="${e(o.link)}" class="offer-link" title="${e(o.link)}" style="display:block;padding:9px 11px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface2);color:var(--blue);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;word-break:break-all;cursor:pointer">📁 ${e(o.link)}</a>`:''}
     ${o.comentarios?`<div class="od-sec-t" style="margin-top:18px">💬 Comentarios</div><div class="od-coment">${e(o.comentarios)}</div>`:''}
   </div>
-  <div class="od-detail-foot">${footer}${isAdmin?`<div style="display:flex;gap:8px;margin-top:8px"><button class="od-act-sec" id="odReasign">↻ Reasignar</button></div>`:''}</div>`;
+  <div class="od-detail-foot">${revFichaHTML(o,isAdmin)}${footer}${isAdmin?`<div style="display:flex;gap:8px;margin-top:8px"><button class="od-act-sec" id="odReasign">↻ Reasignar</button></div>`:''}</div>`;
 }
 
 // ══════════════════════════════════════════════════════
@@ -8773,7 +8796,7 @@ function cgOfferCard(o,opt){
   const conResp=opt&&typeof opt==='object'&&opt.resp;
   return `<div class="cg-off" data-oid="${o.id}" style="border-left:5px solid ${sc}">
     <div class="cg-off-top">
-      <span class="cg-off-stage" style="background:${sc}">${sic} ${e(o.estado)}</span>
+      <span class="cg-off-stage" style="background:${sc}">${sic} ${e(o.estado)}</span>${revVigente(o)?'<span class="dz-rev">✓ REVISADA</span>':''}
       ${o.link
         ?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link)}" title="Abrir hipervínculo: ${e(o.link)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">🔗</span></a>`
         :`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}
@@ -9560,6 +9583,156 @@ function bindPrecioFmt(inp){
 // Puntos de miles al escribir (1000000 → 1.000.000) en toda casilla de precio o valor.
 // Solo cambia lo que se ve: al guardar, parsePrecio quita los puntos y queda el mismo número.
 document.addEventListener('focusin',ev=>{const t=ev.target;if(t&&t.matches&&t.matches('.precio-fmt,.env-val'))bindPrecioFmt(t);});
+
+// ══ Revisión de ofertas: «Revisada» (solo administradores), campana y luz en los bordes ══
+// La marca vale solo para la vez actual en Revisión: «ciclo» = cuántas veces ha entrado a Revisión.
+// Si la oferta sale de Revisión y vuelve a entrar, la marca vieja ya no cuenta (hay que revisarla otra vez).
+// (sin historial cuenta el estado actual, igual que hace updateOffer al guardar)
+function revCiclo(o){const h=Array.isArray(o&&o.historial_estados)&&o.historial_estados.length?o.historial_estados:[{estado:o&&o.estado}];return h.filter(x=>x&&x.estado==='Revisión').length}
+function revVigente(o){const r=o&&o.revisado;return !!(r&&typeof r==='object'&&o.estado==='Revisión'&&Number(r.ciclo)===revCiclo(o))}
+function revPuedeMarcar(o){return App.currentUser?.rol==='administrador'&&!!o&&o.estado==='Revisión'&&!o.vendida&&!revVigente(o)}
+function revFecha(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function revFichaHTML(o,isAdmin){
+  if(revVigente(o))return `<div class="rv-info">✓ Revisada por ${e(o.revisado.por||'—')}${o.revisado.fecha?' · '+e(revFecha(o.revisado.fecha)):''}${isAdmin?`<button type="button" data-revquitar="${e(String(o.id))}">Quitar marca</button>`:''}</div>`;
+  return revPuedeMarcar(o)?`<button type="button" class="od-act-main rv-btn" data-revmarcar="${e(String(o.id))}">✓ Marcar como revisada</button>`:'';
+}
+function revMarcar(id){
+  const u=App.currentUser,o=App.offers.find(x=>sid(x.id)===sid(id));
+  if(!u||u.rol!=='administrador'||!revPuedeMarcar(o))return;
+  App.updateOffer(o.id,{revisado:{por:u.nombre,fecha:new Date().toISOString(),ciclo:revCiclo(o)}},true);
+  toast('✓ Marcada como revisada. '+(o.responsable?'Se le avisó a '+o.responsable+'.':''),'ok');
+  addLog('Oferta revisada: '+(o.numero||'#'+o.id),'ok');
+}
+function revQuitar(id){
+  const u=App.currentUser,o=App.offers.find(x=>sid(x.id)===sid(id));
+  if(!u||u.rol!=='administrador'||!o||!o.revisado)return;
+  if(!confirm('¿Quitar la marca «Revisada» de '+(o.numero||'esta oferta')+'?'))return;
+  App.updateOffer(o.id,{revisado:null},true);toast('Se quitó la marca «Revisada»','info');
+}
+
+// Avisos pendientes de la persona que tiene la sesión abierta
+//  · verde: sus ofertas ya revisadas que todavía no envía
+//  · ámbar: (solo administradores) ofertas que piden revisión y nadie ha revisado
+function avPendientes(){
+  const u=App.currentUser;if(!u)return{verde:[],ambar:[]};
+  const verde=App.offers.filter(o=>!o._deleted&&revVigente(o)&&o.responsable===u.nombre);
+  const ambar=u.rol==='administrador'?App.offers.filter(o=>!o._deleted&&o.estado==='Revisión'&&!o.vendida&&!revVigente(o)):[];
+  return{verde,ambar,azul:avAsignadas()};
+}
+// «Te asignaron una oferta»: se recuerda en este equipo qué ofertas suyas ya conoce la persona.
+// La primera vez solo se anotan las que ya tiene (no se avisa de lo viejo).
+// Se deja de avisar cuando la abre; si la creó ella misma, no hay aviso.
+function avAsgClave(){const u=App.currentUser;return u?'gim_avasg_'+(u.id??u.username):''}
+function avAsgLeer(){try{return JSON.parse(localStorage.getItem(avAsgClave())||'null')}catch(_){return null}}
+function avAsgGuardar(d){try{localStorage.setItem(avAsgClave(),JSON.stringify(d))}catch(_){}}
+function avAsgCreador(o){const h=Array.isArray(o.historial_estados)?o.historial_estados[0]:null;return h&&h.user&&h.user!=='Sistema'?h.user:''}
+function avAsignadas(){
+  const u=App.currentUser;if(!u||(u.rol!=='administrador'&&u.rol!=='usuario')||!App.offers.length)return[];
+  const mias=App.offers.filter(o=>!o._deleted&&o.responsable===u.nombre&&!o.vendida&&o.estado!=='Enviada'&&o.estado!=='Cancelada');
+  let d=avAsgLeer();
+  if(!d||!Array.isArray(d.ids)){d={ids:mias.map(o=>String(o.id))};avAsgGuardar(d);return[]}
+  const conoce=new Set(d.ids);let cambio=false;
+  const nuevas=mias.filter(o=>{if(conoce.has(String(o.id)))return false;if(avAsgCreador(o)===u.nombre){conoce.add(String(o.id));cambio=true;return false}return true});
+  if(cambio){d.ids=[...conoce];avAsgGuardar(d)}
+  return nuevas;
+}
+function avVisto(id){
+  const u=App.currentUser;if(!u)return;const d=avAsgLeer();if(!d||!Array.isArray(d.ids))return;
+  id=String(id);if(d.ids.includes(id))return;
+  const o=App.offers.find(x=>String(x.id)===id);if(!o||o.responsable!==u.nombre)return;
+  d.ids.push(id);avAsgGuardar(d);document.getElementById('avMsg')?.remove();setTimeout(()=>{try{avRevisar()}catch(_){}},0);
+}
+function avMsg(nuevas){
+  if(!nuevas.length)return;document.getElementById('avMsg')?.remove();
+  const o=nuevas[0],n=nuevas.length,quien=avAsgCreador(o);
+  const m=document.createElement('div');m.id='avMsg';m.setAttribute('role','status');
+  m.innerHTML=n>1?`<span>Te asignaron <b>${n} ofertas</b> nuevas.</span><button type="button" class="am-ver" data-avmsgver="">Ver</button><button type="button" class="am-x" aria-label="Cerrar">✕</button>`
+    :`<span>${quien?e(quien)+' te asignó':'Te asignaron'} la oferta <b>${e(o.numero||'SIN Nº')}</b>${o.cliente?' · '+e(o.cliente):''}</span><button type="button" class="am-ver" data-avmsgver="${e(String(o.id))}">Abrir</button><button type="button" class="am-x" aria-label="Cerrar">✕</button>`;
+  m.addEventListener('click',ev=>{const v=ev.target.closest('[data-avmsgver]');if(v){m.remove();if(v.dataset.avmsgver)avAbrir(v.dataset.avmsgver);else{const b=document.getElementById('rvBell');if(b)avPanel(b)}return}if(ev.target.closest('.am-x'))m.remove();});
+  document.body.appendChild(m);
+}
+function avQuienPidio(o){const h=(Array.isArray(o.historial_estados)?o.historial_estados:[]).filter(x=>x&&x.estado==='Revisión').pop();return (h&&h.user&&h.user!=='Sistema')?h.user:(o.responsable||'Alguien')}
+function avCampanaHTML(){
+  const u=App.currentUser;if(!u||(u.rol!=='administrador'&&u.rol!=='usuario'))return '';
+  const p=avPendientes(),n=p.verde.length+p.ambar.length+p.azul.length,cls=p.verde.length?'v':p.azul.length?'z':'a';
+  return `<button class="tb-bell" id="rvBell" title="Avisos" aria-label="Avisos${n?': '+n:''}" style="font-size:15px">🔔${n?`<span class="tb-badge ${cls}">${n}</span>`:''}</button>`;
+}
+function avPanel(btn){
+  const old=document.getElementById('rvPanel');if(old){old.remove();return}
+  const p=avPendientes(),it=(o,txt)=>`<button type="button" class="rv-it" data-rvabrir="${e(String(o.id))}"><b>${e(o.numero||'SIN Nº')}</b>${txt}</button>`;
+  const pan=document.createElement('div');pan.id='rvPanel';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Avisos');
+  pan.innerHTML=`<div class="rv-hd">Avisos</div>`+
+    (p.azul.length?`<div class="rv-sec" style="color:#2f7de1">Te asignaron</div>`+p.azul.map(o=>it(o,`${e(o.cliente||'')}${avAsgCreador(o)?' · la asignó '+e(avAsgCreador(o)):''}`)).join(''):'')+
+    (p.verde.length?`<div class="rv-sec" style="color:var(--green)">Ya te revisaron · envíalas</div>`+p.verde.map(o=>it(o,`${e(o.cliente||'')} · revisó ${e(o.revisado.por||'')}`)).join(''):'')+
+    (p.ambar.length?`<div class="rv-sec" style="color:var(--amber)">Piden revisión</div>`+p.ambar.map(o=>it(o,`${e(o.cliente||'')} · la pide ${e(avQuienPidio(o))}`)).join(''):'')+
+    (p.verde.length+p.ambar.length+p.azul.length?'':`<div class="rv-vacio">No tienes avisos pendientes.</div>`);
+  document.body.appendChild(pan);
+  const b=btn.getBoundingClientRect();pan.style.top=(b.bottom+6)+'px';pan.style.left=Math.max(10,Math.min(b.right-pan.offsetWidth,innerWidth-pan.offsetWidth-10))+'px';
+}
+function avAbrir(id){
+  document.getElementById('rvPanel')?.remove();
+  const o=App.offers.find(x=>sid(x.id)===sid(id));if(!o)return;
+  avVisto(o.id);
+  if(IS_MOBILE()){openOfferSheet(o.id);return}
+  App.view='lista';App.selOffer=o.id;render();
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target;if(!t||!t.closest)return;
+  const m=t.closest('[data-revmarcar]');if(m){ev.stopPropagation();revMarcar(m.dataset.revmarcar);return}
+  const q=t.closest('[data-revquitar]');if(q){ev.stopPropagation();revQuitar(q.dataset.revquitar);return}
+  const a=t.closest('[data-rvabrir]');if(a){avAbrir(a.dataset.rvabrir);return}
+  const bell=t.closest('#rvBell');if(bell){avPanel(bell);return}
+  if(!t.closest('#rvPanel'))document.getElementById('rvPanel')?.remove();
+},true);
+
+// Luz en los bordes: en la app de escritorio cubre toda la pantalla (aunque esté minimizada);
+// en el navegador, solo la ventana de la app.
+const AV_CADA=15*60*1000;
+const AV_COLOR={verde:['#1f9d55','rgba(31,157,85,.5)'],ambar:['#e08a00','rgba(224,138,0,.5)'],azul:['#2f7de1','rgba(47,125,225,.5)']};
+function avLuz(tipo){
+  const api=window.gimEscritorio&&window.gimEscritorio.aviso;
+  if(api&&typeof api.luz==='function'){api.luz(tipo).catch(()=>{});return}
+  let d=document.getElementById('avLuz');if(!d){d=document.createElement('div');d.id='avLuz';d.setAttribute('aria-hidden','true');document.body.appendChild(d)}
+  d.style.setProperty('--av-c',AV_COLOR[tipo][0]);d.style.setProperty('--av-c2',AV_COLOR[tipo][1]);
+  d.classList.remove('on');void d.offsetWidth;d.classList.add('on');
+}
+function avNotificar(tipo,nuevos){
+  const api=window.gimEscritorio&&window.gimEscritorio.aviso;if(!api||typeof api.notificar!=='function'||!nuevos.length)return;
+  const o=nuevos[0],n=nuevos.length;
+  const datos=tipo==='azul'
+    ?{titulo:'Oferta asignada',texto:n>1?`Te asignaron ${n} ofertas nuevas.`:`${avAsgCreador(o)?avAsgCreador(o)+' te asignó':'Te asignaron'} la oferta ${o.numero||''}${o.cliente?' · '+o.cliente:''}.`}
+    :tipo==='verde'
+    ?{titulo:'Oferta revisada',texto:n>1?`Te revisaron ${n} ofertas. Ya las puedes enviar.`:`${o.revisado.por||'Un administrador'} revisó tu oferta ${o.numero||''}. Ya la puedes enviar.`}
+    :{titulo:'Piden revisión',texto:n>1?`Hay ${n} ofertas nuevas esperando revisión.`:`${avQuienPidio(o)} pide revisión de la oferta ${o.numero||''}.`};
+  api.notificar(datos).catch(()=>{});
+}
+let _avCola=[],_avCorriendo=false,_avInicio=null;
+function avEncolar(tipo){if(_avCola.includes(tipo))return;_avCola.push(tipo);if(_avCorriendo)return;_avCorriendo=true;
+  const sig=()=>{const t=_avCola.shift();if(!t){_avCorriendo=false;return}avLuz(t);setTimeout(sig,5000)};sig()}
+function avRevisar(){
+  const u=App.currentUser;
+  if(!u||(u.rol!=='administrador'&&u.rol!=='usuario')){const b=document.getElementById('rvBell');if(b)b.remove();return}
+  const p=avPendientes(),k='gim_av_'+(u.id??u.username),ahora=Date.now();
+  let st;try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(_){st={}}
+  st.v=st.v||{};st.t=st.t||{};
+  // Al abrir la app (o cambiar de persona) la luz sale de una vez si hay algo pendiente
+  const inicio=_avInicio!==k;_avInicio=k;
+  ['azul','verde','ambar'].forEach(tipo=>{
+    const lista=p[tipo],claves=lista.map(o=>String(o.id)+':'+revCiclo(o)),vistos=new Set(st.v[tipo]||[]);
+    const nuevos=lista.filter((o,i)=>!vistos.has(claves[i]));
+    st.v[tipo]=claves;
+    if(!lista.length){st.t[tipo]=0;return}
+    if(nuevos.length){avNotificar(tipo,nuevos);if(tipo==='azul')avMsg(nuevos);avEncolar(tipo);st.t[tipo]=ahora}
+    else if(inicio||ahora-(st.t[tipo]||0)>=AV_CADA){avEncolar(tipo);st.t[tipo]=ahora}
+  });
+  try{localStorage.setItem(k,JSON.stringify(st))}catch(_){}
+  // Número de la campana al día sin redibujar la pantalla
+  const b=document.getElementById('rvBell');
+  if(b){const n=p.verde.length+p.ambar.length+p.azul.length;let bd=b.querySelector('.tb-badge');
+    if(!n){bd?.remove()}else{if(!bd){bd=document.createElement('span');b.appendChild(bd)}bd.className='tb-badge '+(p.verde.length?'v':p.azul.length?'z':'a');bd.textContent=n}}
+}
+setInterval(()=>{try{avRevisar()}catch(e){console.error('avisos:',e)}},60*1000);
+setTimeout(()=>{try{avRevisar()}catch(_){}},4000);
 function renderMobileUI(){
   document.getElementById('mNav')?.remove();
   document.getElementById('mSheetBk')?.remove();
@@ -10369,6 +10542,7 @@ function mAttach(){
 
 function openOfferSheet(id){
   const o=App.offers.find(x=>sid(x.id)===sid(id));if(!o)return;
+  if(typeof avVisto==='function')avVisto(o.id);
   document.getElementById('oSheetBk')?.remove();
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isViz=rol==='visualizacion',isOfe=rol==='ofertas',isCom=rol==='com';
@@ -10423,6 +10597,7 @@ function openOfferSheet(id){
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
         <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
         ${o.vendida?'<span class="badge b-green">VENDIDA</span>':''}
+        ${revVigente(o)?'<span class="dz-rev">✓ REVISADA</span>':''}
       </div>
     </div>
     ${o.descripcion?`<div class="osh-desc">${e(o.descripcion)}</div>`:''}
@@ -10450,6 +10625,7 @@ function openOfferSheet(id){
   if(isAdmin)bk.querySelector('#oshResp')?.addEventListener('click',()=>{close();openReassignSheet(o.id);});
   const acts=bk.querySelector('.osh-actions');
   const mk=(label,cls,fn)=>{const b=document.createElement('button');b.className='osh-btn '+cls;b.textContent=label;b.addEventListener('click',fn);acts.appendChild(b);};
+  if(revPuedeMarcar(o))mk('✓ Marcar como revisada','sold',()=>{close();revMarcar(o.id);});
   if(canEdit)mk('📋 Anotar cambios','line',()=>{close();openCambios(o.id);});
   if(canEdit)mk('✏ Editar oferta','primary',()=>{close();App.editingOffer=App.offers.find(x=>x.id===o.id);App.view='editar';render();});
   if(!isViz&&(isAdmin||o.responsable===App.currentUser.nombre)&&!(o.estado===SIN_CREAR&&o.numero==='SIN OFERTA'))mk('⇄ Cambiar estado','line',()=>{close();openMoveSheet(o.id);});
@@ -13588,6 +13764,8 @@ function fbSnapToOffers(snap){
         created:d.created||'', updated:d.updated||'',
         // Campos opcionales de "Asignar solicitud": solo existen en las ofertas asignadas desde ahí
         ...(d.contacto?{contacto:String(d.contacto)}:{}),...(d.categoria?{categoria:String(d.categoria)}:{}),...(d.referencia?{referencia:String(d.referencia)}:{}),
+        // Marca «Revisada» (opcional)
+        ...(d.revisado&&typeof d.revisado==='object'?{revisado:{por:String(d.revisado.por||''),fecha:String(d.revisado.fecha||''),ciclo:Number(d.revisado.ciclo)||0}}:{}),
       };
     }).sort((a,b)=>b.id-a.id);
 }
@@ -13633,6 +13811,7 @@ function fbStartLive(){
       if(typeof respProgramar==='function')respProgramar();
       // Espejo en la red: solo anota lo que llegó (no escribe en Firebase ni redibuja)
       if(typeof espAviso==='function')espAviso(snap);
+      if(typeof avRevisar==='function')setTimeout(avRevisar,0);
       if(first){first=false;resolveReady(offers);return}
       _liveRender();
     },err=>{
@@ -13677,7 +13856,10 @@ async function fbSaveOffer(o){
 }
 // Campos nuevos y opcionales: solo se guardan si la oferta los tiene (las antiguas quedan igual)
 function fbCamposOpcionales(o){
-  const r={};['contacto','categoria','referencia'].forEach(k=>{if(o&&o[k])r[k]=String(o[k])});return r;
+  const r={};['contacto','categoria','referencia'].forEach(k=>{if(o&&o[k])r[k]=String(o[k])});
+  // Marca «Revisada» que pone un administrador (solo existe en las ofertas que ya se revisaron)
+  if(o&&o.revisado&&typeof o.revisado==='object')r.revisado={por:String(o.revisado.por||''),fecha:String(o.revisado.fecha||''),ciclo:Number(o.revisado.ciclo)||0};
+  return r;
 }
 
 async function fbDeleteOffer(id){
