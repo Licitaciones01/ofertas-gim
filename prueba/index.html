@@ -885,6 +885,11 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 /* Hoja de detalle de oferta */
 .osh-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:.4px;margin-top:6px}
 .osh-cli{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-top:3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.of-buscar-correo{all:unset;cursor:pointer;border-radius:6px}
+.of-buscar-correo:hover{text-decoration:underline;text-decoration-color:var(--ink3)}
+.of-buscar-correo:focus-visible{outline:2px solid var(--accent,#2f6fed);outline-offset:2px}
+.of-bc-ic{font-size:11px;font-weight:600;color:var(--ink3);white-space:nowrap;margin-left:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:0}
+.of-buscar-correo:hover .of-bc-ic{color:var(--ink2)}
 .osh-asu{font-size:14px;color:var(--ink);margin-top:8px;font-weight:600;line-height:1.4}
 .osh-desc{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
 .osh-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:14px;padding:13px 14px;background:var(--surface2);border-radius:14px}
@@ -2059,6 +2064,18 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 #rvPanel .rv-it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:9px 14px;cursor:pointer;font:400 12.5px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink2)}
 #rvPanel .rv-it:hover{background:var(--surface2)}
 #rvPanel .rv-it b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink)}
+.conj-chip{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:700;color:#7a4f00;background:#fdf1d8;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.conj-box{margin-top:10px;border:1px solid var(--border2);border-radius:12px;padding:10px 12px;background:var(--surface2)}
+.conj-t{font-weight:800;font-size:13px;margin-bottom:6px}
+.conj-s{font-size:12px;color:var(--ink3)}
+.conj-r{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 44px;gap:8px;width:100%;font-size:12.5px;padding:3px 0;align-items:baseline}
+.conj-r b{font-family:'IBM Plex Mono',monospace;font-weight:700}
+.conj-r i{font-style:normal;text-align:right;color:var(--ink3);font-family:'IBM Plex Mono',monospace;font-size:11.5px}
+.conj-otra{cursor:pointer;border-radius:6px}.conj-otra:hover span{text-decoration:underline}
+.conj-otra:focus-visible{outline:2px solid var(--accent,#2f6fed)}
+.conj-tot{border-top:1px solid var(--border2);margin-top:4px;padding-top:6px;font-weight:700}
+.conj-nota{margin:-2px 0 10px;font-size:12px;color:#7a4f00;background:#fdf1d8;border-radius:8px;padding:6px 9px}
+#rvPanel .rv-cuando{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink3);margin-top:2px}
 #rvPanel .rv-vacio{padding:18px 14px;color:var(--ink3);font-size:12.5px}
 .tb-bell .tb-badge.v{background:#1f9d55}.tb-bell .tb-badge.a{background:#d97f00}.tb-bell .tb-badge.z{background:#2f7de1}
 #avMsg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:12px 14px 12px 16px;background:var(--surface);border:1px solid #2f7de1;border-left:4px solid #2f7de1;border-radius:6px;box-shadow:0 12px 32px rgba(0,30,60,.2);font:400 13px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink);animation:avMsgSube .35s cubic-bezier(.2,.7,.2,1)}
@@ -2068,8 +2085,8 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 @keyframes avMsgSube{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:768px){#avMsg{bottom:calc(86px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}}
 #avLuz{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
-#avLuz.on{animation:avBrilla 4.2s ease-in-out}
-@keyframes avBrilla{0%,100%{box-shadow:inset 0 0 0 0 transparent}18%,50%,82%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}34%,66%{box-shadow:inset 0 0 0 2px var(--av-c),inset 0 0 26px 4px var(--av-c2)}}
+#avLuz.on{animation:avBrilla 6.2s ease-in-out}
+@keyframes avBrilla{0%,100%{box-shadow:inset 0 0 0 0 transparent}8.3%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}16.7%{box-shadow:inset 0 0 0 0 transparent}25.0%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}33.3%{box-shadow:inset 0 0 0 0 transparent}41.7%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}50.0%{box-shadow:inset 0 0 0 0 transparent}58.3%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}66.7%{box-shadow:inset 0 0 0 0 transparent}75.0%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}83.3%{box-shadow:inset 0 0 0 0 transparent}91.7%{box-shadow:inset 0 0 0 4px var(--av-c),inset 0 0 70px 12px var(--av-c2)}99.9%{box-shadow:inset 0 0 0 0 transparent}}
 .dz-pr .pc{color:inherit;font-size:12.5px}
 .dz-pr:not(.alt):not(.cri) .pc{color:var(--ink3)}
 .dz-rot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
@@ -2461,6 +2478,56 @@ function diasEstancada(o){
   const ref=(o.updated||o.created||new Date().toISOString()).slice(0,10);
   return daysBetween(ref);
 }
+// Clic en el asunto de una oferta (app de escritorio): Outlook busca en todas las carpetas los correos con ese asunto
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-buscarcorreo]');if(!b)return;
+  const api=window.gimEscritorio&&window.gimEscritorio.outlook;if(!api)return;
+  ev.preventDefault();ev.stopPropagation();
+  toast('Buscando en Outlook…');
+  const r=await api.buscar(b.dataset.buscarcorreo);
+  if(!r||!r.ok)toast(r&&r.codigo==='SIN_OUTLOOK'?'Outlook no está abierto':'No se pudo buscar en Outlook','err');
+},true);
+// Oferta de esta persona (su responsable)
+function esResp(o,n){return !!n&&!!o&&o.responsable===n}
+// ── Ofertas en conjunto (Asignar solicitud con dos licitadores) ──
+// Son dos ofertas con el mismo número, una por licitador, cada una con el valor de su parte.
+// Campo opcional enConjunto:{id,nombre} apunta a la otra parte.
+function ofPareja(o){if(!o||!o.enConjunto||!o.enConjunto.id)return null;return App.offers.find(x=>sid(x.id)===sid(o.enConjunto.id)&&!x._deleted)||null}
+function ofSumaPrecios(arrs){const m=new Map();arrs.forEach(a=>(a||[]).forEach(p=>{const v=Number(p&&p.valor);if(!(v>0))return;m.set(p.moneda,(m.get(p.moneda)||0)+v)}));return [...m].map(([moneda,valor])=>({moneda,valor}))}
+// Totales del equipo: cada oferta en conjunto cuenta como UNA, con la suma de las dos partes
+// (regla acordada con Jonathan, dic 2026). La oferta unida guarda sus partes en _partes.
+function ofEquipo(list){
+  const ids=new Set(list.map(o=>sid(o.id))),visto=new Set(),out=[];
+  for(const o of list){
+    if(visto.has(sid(o.id)))continue;
+    const p=ofPareja(o);
+    if(!p||!ids.has(sid(p.id))){out.push(o);continue}
+    visto.add(sid(p.id));
+    const partes=[o,p],vivas=partes.filter(x=>x.estado!=='Cancelada'),base=vivas.length?vivas:partes;
+    const listo=x=>x.estado==='Enviada'||x.vendida,env=base.every(listo),pend=base.find(x=>!listo(x));
+    const conVenta=base.some(x=>Array.isArray(x.precioVenta)&&x.precioVenta.some(v=>v.valor>0));
+    out.push({...o,_partes:partes,estado:env?'Enviada':pend.estado,vendida:base.some(x=>x.vendida),
+      precios:ofSumaPrecios(base.map(getPreciosByMoneda)),precioVenta:conVenta?ofSumaPrecios(base.map(getPrecioEfectivo)):[],
+      fechaEnvio:env?base.map(x=>x.fechaEnvio||'').sort().pop():'',fechaVenta:base.map(x=>x.fechaVenta||'').sort().pop(),
+      fechaRecepcion:partes.map(x=>x.fechaRecepcion||'').filter(Boolean).sort()[0]||o.fechaRecepcion});
+  }
+  return out;
+}
+// Lo de una persona dentro de una lista del equipo: de las ofertas en conjunto, solo su parte
+function repPersona(list,p,conComercial){return list.flatMap(o=>{if(o._partes){const m=o._partes.filter(x=>x.responsable===p);if(m.length)return m}return (o.responsable===p||(conComercial&&o.comercial===p))?[o]:[]})}
+function ofConjChip(o){return o&&o.enConjunto?`<span class="conj-chip" title="Oferta en conjunto con ${e(o.enConjunto.nombre||'')}">🤝 con ${e(String(o.enConjunto.nombre||'').split(' ')[0])}</span>`:''}
+function ofConjHTML(o){
+  if(!o||!o.enConjunto)return '';
+  const p=ofPareja(o),nom=String(o.enConjunto.nombre||'');
+  if(!p)return `<div class="conj-box"><div class="conj-t">🤝 En conjunto con ${e(nom)}</div><div class="conj-s">Su parte no está en la app.</div></div>`;
+  const eq=x=>{const ps=getPreciosByMoneda(x),c=(ps.find(y=>y.moneda==='COP')||{}).valor||0,u=(ps.find(y=>y.moneda==='USD')||{}).valor||0;return repMontoCOPeq(Number(c)||0,Number(u)||0)};
+  const a=eq(o),b=eq(p),t=a+b,pct=v=>t?Math.round(v/t*100)+' %':'';
+  const tot=ofSumaPrecios([getPreciosByMoneda(o),getPreciosByMoneda(p)]),pri=x=>e(String(x||'').split(' ')[0]);
+  return `<div class="conj-box"><div class="conj-t">🤝 En conjunto con ${e(p.responsable||nom)}</div>
+    <div class="conj-r"><span>${pri(o.responsable)} · ${e(o.vendida?'Vendida':o.estado)}</span><b>${fmtPrecios(o)}</b><i>${pct(a)}</i></div>
+    <button type="button" class="conj-r conj-otra" data-rvabrir="${e(String(p.id))}" title="Abrir la parte de ${e(p.responsable||'')}"><span>${pri(p.responsable)} · ${e(p.vendida?'Vendida':p.estado)}</span><b>${fmtPrecios(p)}</b><i>${pct(b)}</i></button>
+    <div class="conj-r conj-tot"><span>Total de la oferta</span><b>${tot.length?tot.map(x=>fmt(x.valor,x.moneda)).join(' / '):'—'}</b><i>${t?'100 %':''}</i></div></div>`;
+}
 function e(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fmtNum(n){
   // Formatea número con separadores de miles (sin símbolo)
@@ -2507,14 +2574,14 @@ function puedeEditarCambios(o){
   const u=App.currentUser;if(!u||!o)return false;
   if(u.rol==='visualizacion')return false;
   if(u.rol==='administrador'||u.rol==='ofertas')return true;
-  if(u.rol==='com')return o.comercial===u.nombre;
-  return o.responsable===u.nombre;
+  if(u.rol==='com')return o.comercial===u.nombre||esResp(o,u.nombre);
+  return esResp(o,u.nombre);
 }
 function puedeVerCambios(o){
   const u=App.currentUser;if(!u||!o)return false;
   if(u.rol==='administrador')return true;
   if(puedeEditarCambios(o))return true;
-  if(u.rol==='visualizacion')return o.responsable===u.nombre||o.comercial===u.nombre;
+  if(u.rol==='visualizacion')return esResp(o,u.nombre)||o.comercial===u.nombre;
   return String(o.cambiosAutor||'')===String(u.id);
 }
 function cambiosParse(txt){
@@ -2824,7 +2891,7 @@ const App={
     const now=new Date().toISOString().slice(0,10);
     let precios=Array.isArray(data.precios)?data.precios:
       (data.precio!=null&&!isNaN(data.precio)?[{moneda:data.moneda||'COP',valor:Number(data.precio)}]:[]);
-    const historial_estados=[{estado:data.estado||SIN_CREAR,ts:now,user:this.currentUser?.nombre||'Sistema'}];
+    const historial_estados=[{estado:data.estado||SIN_CREAR,ts:now,hora:new Date().toISOString(),user:this.currentUser?.nombre||'Sistema'}];
     this.offers=[{id,...data,precios,historial_estados,created:now,updated:''},...this.offers];
     save(SK_OFFERS,this.offers);
     if(FB_ENABLED)fbSaveOffer(this.offers[0]);
@@ -2842,7 +2909,7 @@ const App={
         ?o.historial_estados
         :[{estado:o.estado||SIN_CREAR,ts:o.created||now,user:'Sistema'}];
       if(patch.estado&&patch.estado!==o.estado){
-        hist=[...hist,{estado:patch.estado,ts:now,user:App.currentUser?.nombre||'Sistema'}];
+        hist=[...hist,{estado:patch.estado,ts:now,hora:new Date().toISOString(),user:App.currentUser?.nombre||'Sistema'}];
       }
       // precios
       const precios=Array.isArray(patch.precios)?patch.precios:
@@ -2852,6 +2919,9 @@ const App={
     });
     save(SK_OFFERS,this.offers);
     if(FB_ENABLED){const _u=this.offers.find(o=>sid(o.id)===sid(id));if(_u)fbSaveOffer(_u);}
+    // Oferta en conjunto: si una parte se vende (o se le quita la venta), la otra queda igual, cada una con su valor
+    if(patch&&'vendida' in patch){const _o=this.offers.find(o=>sid(o.id)===sid(id)),_p=ofPareja(_o);
+      if(_p&&!!_p.vendida!==!!patch.vendida)this.updateOffer(_p.id,patch.vendida?{vendida:true,fechaVenta:_p.fechaVenta||_o.fechaVenta||'',piInterno:_p.piInterno||_o.piInterno||''}:{vendida:false},true);}
     if(!silent){toast('Oferta actualizada','ok');addLog(`Oferta actualizada: #${id}`,'ok');}
     render();
   },
@@ -2941,7 +3011,7 @@ const App={
 function stats(){
   const rol=App.currentUser?.rol;
   const isAdmin=rol==='administrador';const isViz=rol==='visualizacion';const isOfe=rol==='ofertas';
-  const pool=(isAdmin||isViz||isOfe)?App.offers:App.offers.filter(o=>o.responsable===App.currentUser?.nombre);
+  const pool=(isAdmin||isViz||isOfe)?ofEquipo(App.offers):App.offers.filter(o=>esResp(o,App.currentUser?.nombre));
   const total=pool.length,sent=pool.filter(o=>o.estado==='Enviada').length;
   const paused=pool.filter(o=>o.estado==='Pausada').length;
   const wip=pool.filter(o=>o.estado==='En elaboración').length;
@@ -2963,7 +3033,7 @@ function filtered(){
   return App.offers.filter(o=>{
     // Filtro de visibilidad por rol
     if(!isAdmin&&!isViz&&!isOfe&&!isCom){
-      if(o.responsable!==App.currentUser.nombre)return false;
+      if(!esResp(o,App.currentUser.nombre))return false;
     }
     // Filtros de búsqueda y estado — aplican a TODOS los roles
     if(estado==='Vendida'){if(!o.vendida)return false;}
@@ -2972,7 +3042,7 @@ function filtered(){
     // Comercial: se compara con el nombre oficial, así una tilde o mayúscula distinta no esconde la oferta
     if(comercial&&comercial!=='All'&&(comercialCanonico(o.comercial)||o.comercial)!==comercial)return false;
     if(cliente&&cliente!=='All'&&o.cliente!==cliente)return false;
-    if(responsable&&responsable!=='All'&&o.responsable!==responsable)return false;
+    if(responsable&&responsable!=='All'&&!esResp(o,responsable))return false;
     if(descQ){
       const d=((o.descripcion||'')+' '+(o.asunto||'')).toLowerCase();
       if(!descQ.split(/\s+/).every(w=>d.includes(w)))return false;
@@ -3004,7 +3074,7 @@ function buildClientStats(pool){
 // ══════════════════════════════════════════════════════
 function buildAlerts(){
   const pool=App.currentUser?.rol==='administrador'||App.currentUser?.rol==='visualizacion'
-    ?App.offers:App.offers.filter(o=>o.responsable===App.currentUser?.nombre);
+    ?App.offers:App.offers.filter(o=>esResp(o,App.currentUser?.nombre));
   const hoy=new Date();hoy.setHours(12,0,0,0);
   const alerts=[];
   pool.filter(o=>o.fechaLimite&&!['Enviada','Cancelada'].includes(o.estado)).forEach(o=>{
@@ -3849,7 +3919,7 @@ function renderShell(){
       const isCom=_cu.includes(App.currentUser.username);
       // Comerciales y admins ven número total
       if(rol==='administrador'||rol==='visualizacion'||rol==='ofertas'||rol==='com')return App.offers.length;
-      return App.offers.filter(o=>o.responsable===App.currentUser.nombre).length;
+      return App.offers.filter(o=>esResp(o,App.currentUser.nombre)).length;
     })()},
     {id:'calendario',ic:'📅',label:'Calendario',      roles:['administrador','usuario','visualizacion','ofertas','com']},
     {id:'carga',    ic:'📋',label:'Carga de trabajo', roles:['administrador','usuario','com']},
@@ -4021,8 +4091,8 @@ function vInicio(){
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isViz=rol==='visualizacion',isOfe=rol==='ofertas',isCom=rol==='com';
   const pool=(isAdmin||isViz||isOfe)?App.offers
-    :isCom?App.offers.filter(o=>o.comercial===App.currentUser.nombre)
-    :App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+    :isCom?App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)))
+    :App.offers.filter(o=>esResp(o,App.currentUser.nombre));
   const activas=pool.filter(o=>!['Enviada','Cancelada'].includes(o.estado)&&!o.vendida);
   const conDu=o=>{const du=daysUntil(o.fechaLimite);return du===null?9999:du};
   const vencidas=activas.filter(o=>conDu(o)<0);
@@ -4161,7 +4231,7 @@ function vInicio(){
   const offCard=(o,accent,pill)=>`<div class="mcard hc-${accent}" data-oid="${o.id}">
     <div class="mcard-top"><span class="mcard-num">${prio(o.prioridad)} ${e(o.numero||'SIN Nº')}</span>${pill}</div>
     <div class="mcard-cli">${e((o.cliente||'—').toUpperCase())} ${tierBadge(o.cliente)}</div>
-    ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+    ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
     <div class="hc-foot"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:22px;height:22px;font-size:9px"></span><span class="hc-resp">${e(o.responsable||'—')}</span><span class="hc-stage">${e(o.estado)}</span></div>
   </div>`;
   const section=(icon,title,inner,emptyMsg)=>`<div class="hc-sec"><div class="hc-sec-h">${icon} ${title}</div>${inner||`<div class="hc-empty">${emptyMsg}</div>`}</div>`;
@@ -4195,8 +4265,8 @@ function vInicioDesktop(){
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isCom=rol==='com',isOfe=rol==='ofertas';
   const pool=(isAdmin||isOfe)?App.offers
-    :isCom?App.offers.filter(o=>o.comercial===App.currentUser.nombre)
-    :App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+    :isCom?App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)))
+    :App.offers.filter(o=>esResp(o,App.currentUser.nombre));
   const activas=pool.filter(o=>!['Enviada','Cancelada'].includes(o.estado)&&!o.vendida);
   const conDu=o=>{const du=daysUntil(o.fechaLimite);return du===null?9999:du};
   const vencidas=activas.filter(o=>conDu(o)<0);
@@ -4635,7 +4705,7 @@ function vListDesktop(offers){
       <td><span style="display:inline-flex;align-items:center;gap:7px">${o.link
         ?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link)}" title="Abrir hipervínculo: ${e(o.link)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">🔗</span></a>`
         :`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}</span></td>
-      <td><div style="font-weight:500;font-size:13.5px">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>${(o.descripcion||o.asunto)?`<div style="font-size:12px;color:var(--ink3);margin-top:2px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e(o.descripcion||o.asunto)}">${e(o.descripcion||o.asunto)}</div>`:''}</td>
+      <td><div style="font-weight:500;font-size:13.5px">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>${(o.descripcion||o.asunto)?`<div style="font-size:12px;color:var(--ink3);margin-top:2px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e(o.descripcion||o.asunto)}">${e(o.descripcion||o.asunto)}</div>`:''}${ofConjChip(o)}</td>
       <td>${dzEstado(o)}</td>
       <td>${dzPrio(o,pl)}</td>
       <td><span style="display:inline-flex;align-items:center;gap:7px"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:24px;height:24px;font-size:9px"></span><span style="font-size:12.5px">${e((o.responsable||'—').split(' ')[0])}</span></span></td>
@@ -4867,7 +4937,7 @@ function odDetailHTML(){
   const teamCard=(rol,name)=>`<div class="od-team"><span class="mcard-ava2" data-name="${e(name||'')}" style="width:34px;height:34px;font-size:12px"></span><div style="min-width:0"><div style="font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.8px;color:var(--ink3);text-transform:uppercase">${rol}</div><div style="font-size:13px;font-weight:700">${e(name||'—')}</div></div></div>`;
   const nextEstado={'Sin crear':'En elaboración','En elaboración':'Revisión','Revisión':'Enviada','Pendiente':'En elaboración','Pausada':'En elaboración'};
   const prevEstado={'En elaboración':'En turno','Revisión':'En elaboración','Enviada':'Revisión'};
-  const canEdit=isAdmin||o.responsable===App.currentUser.nombre||App.currentUser.rol==='ofertas';
+  const canEdit=isAdmin||esResp(o,App.currentUser.nombre)||App.currentUser.rol==='ofertas';
   const backBtn=(!o.vendida&&prevEstado[o.estado])?`<button class="od-act-back" id="odMovePrev" data-prev="${prevEstado[o.estado]}" title="Volver a ${prevEstado[o.estado]}">← ${prevEstado[o.estado]}</button>`:'';
   let footer='';
   if(!canEdit)footer='';
@@ -4880,7 +4950,7 @@ function odDetailHTML(){
       <span style="display:flex;gap:6px">${canEdit?`<button class="od-ico" id="odEdit" title="Editar">✎</button>`:''}${isAdmin?`<button class="od-ico od-ico-del" id="odDel" title="Eliminar oferta">🗑</button>`:''}<button class="od-ico" id="odClose" title="Cerrar">✕</button></span>
     </div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;color:var(--ink3);text-transform:uppercase;margin-top:8px">${e((o.cliente||'—').toUpperCase())} ${tierBadge(o.cliente)}</div>
-    <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;margin-top:3px">${e(o.asunto||'Sin asunto')}</div>
+    <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;margin-top:3px">${o.asunto&&window.gimEscritorio&&window.gimEscritorio.outlook?`<button type="button" class="of-buscar-correo" data-buscarcorreo="${e(o.asunto)}" title="Buscar en Outlook los correos con este asunto">${e(o.asunto)} <span class="of-bc-ic">✉ Buscar en Outlook</span></button>`:e(o.asunto||'Sin asunto')}</div>
     <div class="dz-rot">${dzEstado(o)}${dzPrio(o,plbl)}${vl!=='—'?`<span class="od-prio" style="color:${vc};background:${vc}1a">${vl}</span>`:''}</div>
   </div>
   <div class="od-detail-body">
@@ -4894,7 +4964,7 @@ function odDetailHTML(){
       (o.vendida?`<div class="od-dt-row"><span>Vendido</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:800;color:var(--green)">${pv||pq||'—'}</span></div>`+
         (dv&&dv.dif?`<div class="od-dt-row"><span>Diferencia</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;color:${dv.dif<0?'var(--red)':'var(--green)'}">${dv.dif>0?'+':'−'}${fmtKSum(Math.abs(dv.dif))} (${dv.pct>0?'+':''}${dv.pct}%)</span></div>`:''):'')})()}
     <div class="od-sec-t" style="margin-top:18px">👥 Equipo</div>
-    ${teamCard('Comercial',o.comercial)}${teamCard('Responsable',o.responsable)}
+    ${teamCard('Comercial',o.comercial)}${teamCard('Responsable',o.responsable)}${ofConjHTML(o)}
     <div class="od-sec-t" style="margin-top:18px">📅 Cronograma</div>
     ${dateRow('Recepción',odFmtDate(o.fechaRecepcion))}${dateRow('Inicio',odFmtDate(o.fechaInicio))}${dateRow('Envío',odFmtDate(o.fechaEnvio))}${dateRow('Límite',odFmtDate(o.fechaLimite),vc)}${o.vendida?dateRow('🏆 Venta',odFmtDate(o.fechaVenta||o.fechaEnvio),'var(--green)'):''}
     ${o.piInterno?`<div class="od-sec-t" style="margin-top:18px">📋 PI Interno</div><div class="od-dt-row"><span>Número</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:700">${e(o.piInterno)}</span></div>`:''}
@@ -4912,8 +4982,8 @@ function calPool(){
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isViz=rol==='visualizacion',isOfe=rol==='ofertas',isCom=rol==='com';
   if(isAdmin||isViz||isOfe)return App.offers;
-  if(isCom)return App.offers.filter(o=>o.comercial===App.currentUser.nombre);
-  return App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+  if(isCom)return App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)));
+  return App.offers.filter(o=>esResp(o,App.currentUser.nombre));
 }
 function calUrg(o){
   const d=daysUntil(o.fechaLimite);
@@ -5090,7 +5160,7 @@ function vList(offers){
     </tr></thead><tbody>
       ${offers.map((o,i)=>{
         const isComL=App.currentUser.rol==='com';
-    const canEdit=!isViz&&(isAdmin||isOfertas||(isComL&&o.comercial===App.currentUser.nombre)||(!isComL&&o.responsable===App.currentUser.nombre));
+    const canEdit=!isViz&&(isAdmin||isOfertas||(isComL&&(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)))||(!isComL&&esResp(o,App.currentUser.nombre)));
         const canSold=canEdit&&!o.vendida&&o.estado==='Enviada';
         return `<tr data-oid="${o.id}"${(canEdit&&!isViz)?' data-ce="1"':''}>
           <td data-th="#" class="mono" style="color:var(--ink3);text-align:center">${i+1}</td>
@@ -5099,7 +5169,7 @@ function vList(offers){
             :e(o.numero)}</td>
           <td data-th="Cliente" class="td-left" style="font-weight:500;white-space:nowrap">${e(o.cliente)} ${tierBadge(o.cliente)}</td>
           <td data-th="Asunto" class="td-left" style="max-width:160px">
-            <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(o.asunto)}</div>
+            <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(o.asunto)}</div>${ofConjChip(o)}
           </td>
           <td data-th="Descripción" class="td-left" style="max-width:160px;font-size:12px;color:var(--ink3)">
             <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(o.descripcion||'—')}</div>
@@ -5129,9 +5199,9 @@ function vList(offers){
     const shown=offers.slice(0,MAX);
     const restantes=offers.length-shown.length;
     return `<div class="mlist">${shown.map(o=>{
-      const canEdit=!isViz&&(isAdmin||isOfertas||(isComL&&o.comercial===App.currentUser.nombre)||(!isComL&&o.responsable===App.currentUser.nombre));
+      const canEdit=!isViz&&(isAdmin||isOfertas||(isComL&&(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)))||(!isComL&&esResp(o,App.currentUser.nombre)));
       const canSold=canEdit&&!o.vendida&&o.estado==='Enviada';
-      const canMoveL=!isViz&&(isAdmin||o.responsable===App.currentUser.nombre);
+      const canMoveL=!isViz&&(isAdmin||esResp(o,App.currentUser.nombre));
       const leftAct=canSold?`<button class="msw-act l sold" data-msw="sold" data-id="${o.id}"><span class="ic">✓</span>Vendida</button>`:(canMoveL?`<button class="msw-act l estado" data-msw="estado" data-id="${o.id}"><span class="ic">⇄</span>Estado</button>`:'');
       const rightAct=isAdmin?`<button class="msw-act r del" data-msw="del" data-id="${o.id}"><span class="ic">✕</span>Eliminar</button>`:'';
       const _du=daysUntil(o.fechaLimite);
@@ -5145,7 +5215,7 @@ function vList(offers){
           ${o.vendida?`<span class="badge b-green">VENDIDA</span>`:''}
         </div>
         <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
-        ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+        ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
         <div class="mcard-meta">
           <span class="mcard-price">${fmtPrecios(o)||'—'}</span>
           ${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}
@@ -5244,7 +5314,7 @@ function vList(offers){
       const isOpen=!!App.proyExpanded[cod];
       const col=ESTADO_COLORS[vigente.estado]||'#888';
       const du=daysUntil(vigente.fechaLimite);
-      const canEdit=!isViz&&(isAdmin||vigente.responsable===App.currentUser.nombre);
+      const canEdit=!isViz&&(isAdmin||esResp(vigente,App.currentUser.nombre));
       const canSold=canEdit&&!vigente.vendida&&vigente.estado==='Enviada';
 
       // Precios de la oferta vigente
@@ -5266,7 +5336,7 @@ function vList(offers){
       // Filas de cada ACT al expandir (solo si el grupo está abierto → DOM liviano)
       const actsHTML=isOpen?ofertas.map((o,ai)=>{
         const isVigente=ai===0;
-        const actCanEdit=!isViz&&(isAdmin||o.responsable===App.currentUser.nombre);
+        const actCanEdit=!isViz&&(isAdmin||esResp(o,App.currentUser.nombre));
         const actCanSold=actCanEdit&&!o.vendida&&o.estado==='Enviada';
         const actHist=Array.isArray(o.historial_estados)?o.historial_estados:[];
         const actHistHTML=actHist.length>1?`
@@ -5368,7 +5438,7 @@ function vKanban(){
     // Administrador: ve todo, filtra por responsable
     const users=[...new Set(App.offers.map(o=>o.responsable))].sort();
     if(!App.kanbanUser)App.kanbanUser='All';
-    allUser=App.kanbanUser==='All'?App.offers:App.offers.filter(o=>o.responsable===App.kanbanUser);
+    allUser=App.kanbanUser==='All'?App.offers:App.offers.filter(o=>esResp(o,App.kanbanUser));
     selectorHtml=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
       <label class="flabel" style="margin:0;white-space:nowrap">Responsable</label>
       <select class="fsel" id="kUserSel" style="width:auto">
@@ -5409,14 +5479,14 @@ function vKanban(){
       </select>
     </div>`;
   } else {
-    allUser=App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+    allUser=App.offers.filter(o=>esResp(o,App.currentUser.nombre));
   }
   const noCancel=allUser.filter(o=>o.estado!=='Cancelada');
   const q=App.kFilters.query.toLowerCase();
   const _me=App.currentUser.nombre;
   const _kq=App.kQuick||'all';
   const qf=o=>{
-    if(_kq==='mine')return o.responsable===_me||o.comercial===_me;
+    if(_kq==='mine')return esResp(o,_me)||o.comercial===_me;
     if(_kq==='p1'){const p=Number(o.prioridad);return p>0&&p<=3}
     if(_kq==='due'){const du=daysUntil(o.fechaLimite);return du!==null&&du<0}
     if(_kq==='week'){const du=daysUntil(o.fechaLimite);return du!==null&&du>=0&&du<=7}
@@ -5432,15 +5502,15 @@ function vKanban(){
     const du=daysUntil(o.fechaLimite);
     const dlCls=du!==null&&du<0?'dl-over':du!==null&&du<=3?'dl-near':du!==null?'dl-ok':'';
     const isCom=App.currentUser.rol==='com';
-    const canDrag=draggableBase&&!IS_MOBILE()&&(!isCom||(o.responsable===App.currentUser.nombre));
-    const canEdit=!isCom||(o.responsable===App.currentUser.nombre);
+    const canDrag=draggableBase&&!IS_MOBILE()&&(!isCom||(esResp(o,App.currentUser.nombre)));
+    const canEdit=!isCom||(esResp(o,App.currentUser.nombre));
     const stuck=kDaysStuck(o);
     return `<div class="k-card${canDrag?' draggable':''}${dlCls?' '+dlCls:''}" ${canDrag?'draggable="true"':''} data-id="${o.id}">
       <div class="kc-top">
         <span class="k-num">${e(o.numero||'SIN OFERTA')}</span>
         <span style="display:flex;align-items:center;gap:5px">${prio(o.prioridad)}${(canEdit&&!isViz)?`<button class="btn btn-edit btn-xs kEditBtn" data-id="${o.id}" style="font-size:10px;padding:2px 7px">✏</button>`:''}</span>
       </div>
-      <div class="kc-title">${e(o.asunto)}</div>
+      <div class="kc-title">${e(o.asunto)}</div>${ofConjChip(o)}
       <div class="kc-tags"><span class="kc-chip">${e(o.cliente)}</span>${tierBadge(o.cliente)}${stuck>=14?`<span class="kc-chip" style="background:var(--red-bg);color:var(--red);font-family:'IBM Plex Mono',monospace" title="Sin movimiento hace ${stuck} días">⏳ ${stuck}d</span>`:''}</div>
       <div class="kc-foot">
         ${o.fechaLimite?dlChip(o.fechaLimite,o.estado):'<span class="dl-chip dl-none">sin fecha</span>'}
@@ -5451,7 +5521,7 @@ function vKanban(){
   function sinCard(o){
     return `<div class="k-card" data-id="${o.id}">
       <div class="kc-top"><span class="k-num" style="color:#9333ea;font-weight:700">SIN OFERTA</span>${prio(o.prioridad)}</div>
-      <div class="kc-title">${e(o.asunto)}</div>
+      <div class="kc-title">${e(o.asunto)}</div>${ofConjChip(o)}
       <div class="kc-tags"><span class="kc-chip">${e(o.cliente)}</span></div>
       <div class="kc-foot"><span style="font-size:10px;color:#9333ea;font-family:'IBM Plex Mono',monospace">⚠ Asigna un número</span>
         <span style="display:flex;align-items:center;gap:5px"><span class="kc-ava" data-name="${e(o.responsable||'')}" title="${e(o.responsable||'')}"></span><button class="btn btn-edit btn-xs kEditBtn" data-id="${o.id}" style="font-size:10px;padding:2px 7px">✏</button></span>
@@ -5517,7 +5587,7 @@ function vGantt(){
   // Admin, viz y comerciales ven todo; usuario normal solo sus ofertas
   const ganttPool=(isAdmin||isViz||isComG)
     ?App.offers.filter(o=>ESTADOS_ACTIVOS.includes(o.estado))
-    :App.offers.filter(o=>ESTADOS_ACTIVOS.includes(o.estado)&&o.responsable===App.currentUser.nombre);
+    :App.offers.filter(o=>ESTADOS_ACTIVOS.includes(o.estado)&&esResp(o,App.currentUser.nombre));
 
   const byResp={};
   ganttPool.forEach(o=>{
@@ -6403,9 +6473,10 @@ const REP_M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','
 const REP_MS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 function repPool(){
   const r=App.currentUser.rol;
-  if(['administrador','visualizacion','ofertas'].includes(r))return App.offers;
-  if(r==='com')return App.offers.filter(o=>o.comercial===App.currentUser.nombre);
-  return App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+  // Equipo y comerciales: la oferta en conjunto cuenta como una (suma de las dos partes)
+  if(['administrador','visualizacion','ofertas'].includes(r))return ofEquipo(App.offers);
+  if(r==='com')return ofEquipo(App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre))));
+  return App.offers.filter(o=>esResp(o,App.currentUser.nombre));
 }
 function repYM(o){return (o.fechaRecepcion||o.created||'').slice(0,7)}
 function repYMVenta(o){return (o.fechaVenta||o.fechaEnvio||o.updated||'').slice(0,7)}
@@ -6757,10 +6828,10 @@ function repMensualHTML(){
     :`<div class="hc-empty">Sin proyectos vendidos en ${REP_M[mes]}</div>`;
 
   // Desempeño por licitador
-  const people=[...new Set(pool.map(o=>o.responsable).filter(n=>n&&esLicitador(n)))];
+  const people=[...new Set(pool.flatMap(o=>o._partes||[o]).map(o=>o.responsable).filter(n=>n&&esLicitador(n)))];
   const rows=people.map(n=>{
-    const mine=s.abiertas.filter(o=>o.responsable===n);
-    const g=s.ganadas.filter(o=>o.responsable===n);
+    const mine=repPersona(s.abiertas,n);
+    const g=repPersona(s.ganadas,n);
     const c=sumaEfectiva(g,'COP'),u=sumaEfectiva(g,'USD');
     return {n,proj:mine.filter(o=>odActNum(o)===0).length,act:mine.filter(o=>odActNum(o)>0).length,
       total:mine.length,g:g.length,eq:repMontoCOPeq(c,u),c,u,
@@ -6879,10 +6950,10 @@ function repAnualHTML(){
   </div>`;
 
   // Ranking anual
-  const people=[...new Set(pool.map(o=>o.responsable).filter(n=>n&&esLicitador(n)))];
+  const people=[...new Set(pool.flatMap(o=>o._partes||[o]).map(o=>o.responsable).filter(n=>n&&esLicitador(n)))];
   const rank=people.map(n=>{
-    const g=pool.filter(o=>o.vendida&&o.responsable===n&&repYMVenta(o).startsWith(String(year)));
-    const opened=pool.filter(o=>o.responsable===n&&repYM(o).startsWith(String(year)));
+    const g=repPersona(pool,n).filter(o=>o.vendida&&repYMVenta(o).startsWith(String(year)));
+    const opened=repPersona(pool,n).filter(o=>repYM(o).startsWith(String(year)));
     const c=sumaEfectiva(g,'COP'),u=sumaEfectiva(g,'USD');
     return {n,g:g.length,eq:repMontoCOPeq(c,u),c,u,total:opened.length,wr:opened.length?Math.round(g.length/opened.length*100):0};
   }).filter(r=>r.eq>0||r.total>0).sort((a,b)=>b.eq-a.eq);
@@ -6953,10 +7024,10 @@ function repDetailHTML(){
   if(App.repPerson){
     const n=App.repPerson;
     const s=repStats(ym,pool);
-    const mine=s.abiertas.filter(o=>o.responsable===n);
-    const g=s.ganadas.filter(o=>o.responsable===n);
+    const mine=repPersona(s.abiertas,n);
+    const g=repPersona(s.ganadas,n);
     const c=sumaEfectiva(g,'COP'),u=sumaEfectiva(g,'USD');
-    const yg=pool.filter(o=>o.vendida&&o.responsable===n&&repYMVenta(o).startsWith(String(year)));
+    const yg=repPersona(pool,n).filter(o=>o.vendida&&repYMVenta(o).startsWith(String(year)));
     const yc=sumaEfectiva(yg,'COP'),yu=sumaEfectiva(yg,'USD');
     const wr=mine.length?Math.round(g.length/mine.length*100):0;
     const tip=wr>=50?'Excelente conversión — mantener el ritmo.':wr>=25?'Conversión media — revisar seguimiento tras el envío.':mine.length?'Conversión baja este mes — revisar precios y tiempos de respuesta.':'Sin ofertas abiertas este mes.';
@@ -7025,7 +7096,7 @@ function vReporte(){
   const isAdmin=App.currentUser.rol==='administrador';
   const isViz=App.currentUser.rol==='visualizacion';
   const isOfe=App.currentUser.rol==='ofertas';
-  const basePool=(isAdmin||isViz||isOfe)?App.offers:App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+  const basePool=(isAdmin||isViz||isOfe)?App.offers:App.offers.filter(o=>esResp(o,App.currentUser.nombre));
 
   const mes=App.reporteMes?.mes??new Date().getMonth();
   const year=App.reporteMes?.year??new Date().getFullYear();
@@ -7459,7 +7530,7 @@ function akAnswer(q){
   // 2. Vencidas
   if(/vencid|atrasad|se paso|se vencio/.test(n)){
     let list=act.filter(o=>{const d=daysUntil(o.fechaLimite);return d!==null&&d<0});
-    if(persona)list=list.filter(o=>o.responsable===persona||o.comercial===persona);
+    if(persona)list=repPersona(list,persona,true);
     if(tema)list=list.filter(o=>tema.words.some(w=>akText(o).includes(w)));
     list.sort(byUrg);
     return A({title:`${list.length} oferta${list.length!==1?'s':''} vencida${list.length!==1?'s':''}`,
@@ -7476,7 +7547,7 @@ function akAnswer(q){
     else if(/manana/.test(n))dias=1;
     else{const m=n.match(/(\d+)\s*dias?/);if(m)dias=Number(m[1]);else if(/semana/.test(n))dias=7;else if(/quincena|15/.test(n))dias=15;else if(/mes/.test(n))dias=30}
     let list=act.filter(o=>{const d=daysUntil(o.fechaLimite);return d!==null&&d>=0&&d<=dias});
-    if(persona)list=list.filter(o=>o.responsable===persona||o.comercial===persona);
+    if(persona)list=repPersona(list,persona,true);
     if(tema)list=list.filter(o=>tema.words.some(w=>tema&&akText(o).includes(w)));
     list.sort(byUrg);
     const hoyN=list.filter(o=>daysUntil(o.fechaLimite)===0).length;
@@ -7490,7 +7561,7 @@ function akAnswer(q){
   if(/estancad|quiet|sin mover|sin movimiento|abandonad|olvidad/.test(n)){
     const m=n.match(/(\d+)\s*dias?/);const min=m?Number(m[1]):7;
     let list=act.filter(o=>diasEstancada(o)>min);
-    if(persona)list=list.filter(o=>o.responsable===persona);
+    if(persona)list=repPersona(list,persona);
     list.sort((a,b)=>diasEstancada(b)-diasEstancada(a));
     return A({title:`${list.length} oferta${list.length!==1?'s':''} sin movimiento (+${min} días)`,
       sub:persona?'de '+persona:'',
@@ -7555,12 +7626,12 @@ function akAnswer(q){
   // 7. Ventas / ganadas (por persona, mes, cliente o tema)
   if(/vendi|vendio|vendimos|ganad|gano|ganamos|venta|ventas|factur|ingres/.test(n)){
     let list=pool.filter(o=>o.vendida&&inMes(o));
-    if(persona)list=list.filter(o=>o.responsable===persona||o.comercial===persona);
+    if(persona)list=repPersona(list,persona,true);
     if(cliente)list=list.filter(o=>o.cliente===cliente);
     if(tema)list=list.filter(o=>tema.words.some(w=>akText(o).includes(w)));
     const m=akMoney(list);
     const quien=[persona,cliente,tema&&tema.tag].filter(Boolean).join(' · ');
-    const enviadas=pool.filter(o=>(o.estado==='Enviada'||o.vendida)&&inMes(o)&&(!persona||o.responsable===persona||o.comercial===persona)&&(!cliente||o.cliente===cliente)).length;
+    const enviadas=(persona?repPersona(pool,persona,true):pool).filter(o=>(o.estado==='Enviada'||o.vendida)&&inMes(o)&&(!cliente||o.cliente===cliente)).length;
     const ticket=list.length?Math.round(m.eq/list.length):0;
     return A({title:`${list.length} oferta${list.length!==1?'s':''} ganada${list.length!==1?'s':''}${mesLbl?' en '+mesLbl:''}`,
       sub:quien||'Todo el equipo',
@@ -7617,8 +7688,8 @@ function akAnswer(q){
   if(/ranking|quien vendio mas|mejor licitador|mejor vendedor|desempeno/.test(n)){
     const people=[...new Set(pool.map(o=>o.responsable).filter(Boolean))];
     const arr=people.map(p=>{
-      const g=pool.filter(o=>o.vendida&&o.responsable===p&&inMes(o));
-      const t=pool.filter(o=>o.responsable===p&&inMes(o));
+      const g=repPersona(pool,p).filter(o=>o.vendida&&inMes(o));
+      const t=repPersona(pool,p).filter(o=>inMes(o));
       return {p,g:g.length,eq:akMoney(g).eq,t:t.length};
     }).filter(x=>x.t||x.g).sort((a,b)=>b.eq-a.eq);
     const max=Math.max(1,...arr.map(x=>x.eq));
@@ -7633,7 +7704,7 @@ function akAnswer(q){
   if(tema){
     let list=pool.filter(o=>tema.words.some(w=>akText(o).includes(w)));
     if(mes)list=list.filter(o=>inMes(o)||((o.fechaRecepcion||'').slice(0,7)===`${mes.year}-${String((mes.mes??0)+1).padStart(2,'0')}`));
-    if(persona)list=list.filter(o=>o.responsable===persona||o.comercial===persona);
+    if(persona)list=repPersona(list,persona,true);
     const g=list.filter(o=>o.vendida), a=list.filter(o=>AK_ACT.includes(o.estado));
     return A({title:`${list.length} oferta${list.length!==1?'s':''} de ${tema.tag}`,
       sub:[persona,mesLbl].filter(Boolean).join(' · '),
@@ -7646,7 +7717,7 @@ function akAnswer(q){
   if(estado){
     const list=estado==='Vendida'?pool.filter(o=>o.vendida&&inMes(o)):pool.filter(o=>o.estado===estado&&!o.vendida);
     let l2=list;
-    if(persona)l2=l2.filter(o=>o.responsable===persona||o.comercial===persona);
+    if(persona)l2=repPersona(l2,persona,true);
     return A({title:`${l2.length} oferta${l2.length!==1?'s':''} en ${estado}`,sub:[persona,mesLbl].filter(Boolean).join(' · '),
       kpis:[['En '+estado,l2.length,cgStageColor(estado)],['Valor',fmtKSum(akMoney(l2).eq)||'—','#2B2420']],
       offers:l2.sort(byUrg),note:''});
@@ -7654,7 +7725,7 @@ function akAnswer(q){
 
   // 14. Persona (resumen general)
   if(persona){
-    const mine=pool.filter(o=>o.responsable===persona||o.comercial===persona);
+    const mine=repPersona(pool,persona,true);
     const a=mine.filter(o=>AK_ACT.includes(o.estado));
     const g=mine.filter(o=>o.vendida&&inMes(o));
     const venc=a.filter(o=>{const d=daysUntil(o.fechaLimite);return d!==null&&d<0}).length;
@@ -8560,7 +8631,7 @@ function vCargaEquipo(){
         <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
       </div>
       <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
-      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
       <div class="mcard-meta"><span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2)"><span class="mcard-ava2" data-name="${e(o.responsable||'')}" style="width:20px;height:20px;font-size:8.5px"></span>${e(o.responsable||'Sin licitador')}</span>${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
     </div>`;
     const sec=(ic,t,arr,col)=>arr.length?`<div class="cg-off-sep"><span style="color:${col}">${ic} ${t}</span><span class="cg-off-n">${arr.length}</span></div><div class="mlist">${arr.map(card).join('')}</div>`:'';
@@ -8627,8 +8698,8 @@ function cgRing(pct,color,size,stroke){
 }
 // Ofertas asignadas a una persona: por responsable o, si es comercial, por comercial
 function cgIsMine(o,name,rol){
-  if(rol==='com')return o.comercial===name||o.responsable===name;
-  return o.responsable===name;
+  if(rol==='com')return o.comercial===name||esResp(o,name);
+  return esResp(o,name);
 }
 function cgActiveOffers(name,rol){return App.offers.filter(o=>cgIsMine(o,name,rol)&&!['Enviada','Cancelada'].includes(o.estado)&&!o.vendida);}
 function cgStages(name){
@@ -8886,8 +8957,8 @@ function vCarga(){
   const pool=isAdmin
     ?App.offers.filter(o=>o.estado!=='Enviada'&&o.estado!=='Cancelada')
     :isComC
-      ?App.offers.filter(o=>o.comercial===App.currentUser.nombre&&o.estado!=='Enviada'&&o.estado!=='Cancelada')
-      :App.offers.filter(o=>o.responsable===App.currentUser.nombre&&o.estado!=='Enviada'&&o.estado!=='Cancelada');
+      ?App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre))&&o.estado!=='Enviada'&&o.estado!=='Cancelada')
+      :App.offers.filter(o=>esResp(o,App.currentUser.nombre)&&o.estado!=='Enviada'&&o.estado!=='Cancelada');
   const _comUC=['JairoR','YeimyM','YeissonB','JavierR'];
   const _isComC=_comUC.includes(App.currentUser.username);
   const byResp={};
@@ -8918,7 +8989,7 @@ function vCarga(){
         <span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>
       </div>
       <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
-      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+      ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
       <div class="mcard-meta">${prio(o.prioridad)||'<span></span>'}${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
     </div>`).join('')}</div>`).join('')
   :Object.entries(byResp).sort((a,b)=>a[0].localeCompare(b[0])).map(([resp,list])=>`
@@ -8946,9 +9017,9 @@ function vCarga(){
 function cliData(){
   // Devuelve datos por cliente combinando catálogo + ofertas (visible según rol)
   const rol=App.currentUser.rol;
-  const pool=['administrador','visualizacion','ofertas'].includes(rol)?App.offers
-    :rol==='com'?App.offers.filter(o=>o.comercial===App.currentUser.nombre)
-    :App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+  const pool=['administrador','visualizacion','ofertas'].includes(rol)?ofEquipo(App.offers)
+    :rol==='com'?ofEquipo(App.offers.filter(o=>(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre))))
+    :App.offers.filter(o=>esResp(o,App.currentUser.nombre));
   const byCli={};
   pool.forEach(o=>{(byCli[o.cliente]=byCli[o.cliente]||[]).push(o);});
   return App.clients.map(cl=>{
@@ -9096,7 +9167,7 @@ function openClientSheet(id){
       ${recientes.length===0?`<div style="color:var(--ink3);font-size:13px;padding:8px 0">Aún no tiene ofertas ganadas.</div>`:recientes.map(o=>`
         <div class="mcard" data-oid="${o.id}" style="margin-bottom:9px">
           <div class="mcard-top"><span class="mcard-num">${e(o.numero||'SIN Nº')}</span><span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span>${o.vendida?'<span class="badge b-green">VENDIDA</span>':''}</div>
-          ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+          ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
           <div class="mcard-meta"><span class="mcard-price">${fmtPrecios(o)||'—'}</span>${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
         </div>`).join('')}
       ${isAdmin?`<button class="osh-btn danger" id="cliDelBtn" style="width:100%;margin-top:8px">🗑 Eliminar cliente</button>`:''}
@@ -9276,7 +9347,7 @@ function cliDetailHTML(){
 // ══════════════════════════════════════════════════════
 function vClients(){
   const isAdmin=App.currentUser.rol==='administrador';
-  const pool=isAdmin?App.offers:App.offers.filter(o=>o.responsable===App.currentUser.nombre);
+  const pool=isAdmin?ofEquipo(App.offers):App.offers.filter(o=>esResp(o,App.currentUser.nombre));
   const cs=buildClientStats(pool);
   return `
   <div class="ph"><div><div class="ph-title">Clientes</div><div class="ph-sub">${App.clients.length} en catálogo</div></div>
@@ -9614,10 +9685,15 @@ function revQuitar(id){
 //  · verde: sus ofertas ya revisadas que todavía no envía
 //  · ámbar: (solo administradores) ofertas que piden revisión y nadie ha revisado
 function avPendientes(){
-  const u=App.currentUser;if(!u)return{verde:[],ambar:[]};
-  const verde=App.offers.filter(o=>!o._deleted&&revVigente(o)&&o.responsable===u.nombre);
+  const u=App.currentUser;if(!u)return{verde:[],ambar:[],azul:[],conj:[]};
+  const verde=App.offers.filter(o=>!o._deleted&&revVigente(o)&&esResp(o,u.nombre));
   const ambar=u.rol==='administrador'?App.offers.filter(o=>!o._deleted&&o.estado==='Revisión'&&!o.vendida&&!revVigente(o)):[];
-  return{verde,ambar,azul:avAsignadas()};
+  return{verde,ambar,azul:avAsignadas(),conj:avConjuntas()};
+}
+// Oferta en conjunto: la otra persona ya envió su parte y esta persona todavía no
+function avConjuntas(){
+  const u=App.currentUser;if(!u||(u.rol!=='administrador'&&u.rol!=='usuario'))return[];
+  return App.offers.filter(o=>{if(o._deleted||!o.enConjunto||!esResp(o,u.nombre)||o.vendida||o.estado==='Enviada'||o.estado==='Cancelada')return false;const p=ofPareja(o);return !!p&&(p.estado==='Enviada'||p.vendida)});
 }
 // «Te asignaron una oferta»: se recuerda en este equipo qué ofertas suyas ya conoce la persona.
 // La primera vez solo se anotan las que ya tiene (no se avisa de lo viejo).
@@ -9628,7 +9704,7 @@ function avAsgGuardar(d){try{localStorage.setItem(avAsgClave(),JSON.stringify(d)
 function avAsgCreador(o){const h=Array.isArray(o.historial_estados)?o.historial_estados[0]:null;return h&&h.user&&h.user!=='Sistema'?h.user:''}
 function avAsignadas(){
   const u=App.currentUser;if(!u||(u.rol!=='administrador'&&u.rol!=='usuario')||!App.offers.length)return[];
-  const mias=App.offers.filter(o=>!o._deleted&&o.responsable===u.nombre&&!o.vendida&&o.estado!=='Enviada'&&o.estado!=='Cancelada');
+  const mias=App.offers.filter(o=>!o._deleted&&esResp(o,u.nombre)&&!o.vendida&&o.estado!=='Enviada'&&o.estado!=='Cancelada');
   let d=avAsgLeer();
   if(!d||!Array.isArray(d.ids)){d={ids:mias.map(o=>String(o.id))};avAsgGuardar(d);return[]}
   const conoce=new Set(d.ids);let cambio=false;
@@ -9639,7 +9715,7 @@ function avAsignadas(){
 function avVisto(id){
   const u=App.currentUser;if(!u)return;const d=avAsgLeer();if(!d||!Array.isArray(d.ids))return;
   id=String(id);if(d.ids.includes(id))return;
-  const o=App.offers.find(x=>String(x.id)===id);if(!o||o.responsable!==u.nombre)return;
+  const o=App.offers.find(x=>String(x.id)===id);if(!o||!esResp(o,u.nombre))return;
   d.ids.push(id);avAsgGuardar(d);document.getElementById('avMsg')?.remove();setTimeout(()=>{try{avRevisar()}catch(_){}},0);
 }
 function avMsg(nuevas){
@@ -9651,21 +9727,31 @@ function avMsg(nuevas){
   m.addEventListener('click',ev=>{const v=ev.target.closest('[data-avmsgver]');if(v){m.remove();if(v.dataset.avmsgver)avAbrir(v.dataset.avmsgver);else{const b=document.getElementById('rvBell');if(b)avPanel(b)}return}if(ev.target.closest('.am-x'))m.remove();});
   document.body.appendChild(m);
 }
+// Cuándo pasó: hora exacta si la app la guardó (desde dic 2026), si no solo el día
+function avCuando(iso,dia){
+  if(iso){const d=new Date(iso);if(!isNaN(d))return d.toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(dia||''));if(!m)return '';
+  return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+}
+function avHist(o,estado){const h=(Array.isArray(o.historial_estados)?o.historial_estados:[]).filter(x=>x&&(!estado||x.estado===estado));return estado?h.pop():h[0]}
+function avCuandoPidio(o){const h=avHist(o,'Revisión');return h?avCuando(h.hora,h.ts):''}
+function avCuandoAsigno(o){const h=avHist(o);return avCuando(h&&h.hora,(h&&h.ts)||o.created)}
 function avQuienPidio(o){const h=(Array.isArray(o.historial_estados)?o.historial_estados:[]).filter(x=>x&&x.estado==='Revisión').pop();return (h&&h.user&&h.user!=='Sistema')?h.user:(o.responsable||'Alguien')}
 function avCampanaHTML(){
   const u=App.currentUser;if(!u||(u.rol!=='administrador'&&u.rol!=='usuario'))return '';
-  const p=avPendientes(),n=p.verde.length+p.ambar.length+p.azul.length,cls=p.verde.length?'v':p.azul.length?'z':'a';
+  const p=avPendientes(),n=p.verde.length+p.ambar.length+p.azul.length+p.conj.length,cls=p.verde.length||p.conj.length?'v':p.azul.length?'z':'a';
   return `<button class="tb-bell" id="rvBell" title="Avisos" aria-label="Avisos${n?': '+n:''}" style="font-size:15px">🔔${n?`<span class="tb-badge ${cls}">${n}</span>`:''}</button>`;
 }
 function avPanel(btn){
   const old=document.getElementById('rvPanel');if(old){old.remove();return}
-  const p=avPendientes(),it=(o,txt)=>`<button type="button" class="rv-it" data-rvabrir="${e(String(o.id))}"><b>${e(o.numero||'SIN Nº')}</b>${txt}</button>`;
+  const p=avPendientes(),it=(o,txt,cuando)=>`<button type="button" class="rv-it" data-rvabrir="${e(String(o.id))}"><b>${e(o.numero||'SIN Nº')}</b>${txt}${cuando?`<span class="rv-cuando">${e(cuando)}</span>`:''}</button>`;
   const pan=document.createElement('div');pan.id='rvPanel';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Avisos');
   pan.innerHTML=`<div class="rv-hd">Avisos</div>`+
-    (p.azul.length?`<div class="rv-sec" style="color:#2f7de1">Te asignaron</div>`+p.azul.map(o=>it(o,`${e(o.cliente||'')}${avAsgCreador(o)?' · la asignó '+e(avAsgCreador(o)):''}`)).join(''):'')+
-    (p.verde.length?`<div class="rv-sec" style="color:var(--green)">Ya te revisaron · envíalas</div>`+p.verde.map(o=>it(o,`${e(o.cliente||'')} · revisó ${e(o.revisado.por||'')}`)).join(''):'')+
-    (p.ambar.length?`<div class="rv-sec" style="color:var(--amber)">Piden revisión</div>`+p.ambar.map(o=>it(o,`${e(o.cliente||'')} · la pide ${e(avQuienPidio(o))}`)).join(''):'')+
-    (p.verde.length+p.ambar.length+p.azul.length?'':`<div class="rv-vacio">No tienes avisos pendientes.</div>`);
+    (p.azul.length?`<div class="rv-sec" style="color:#2f7de1">Te asignaron</div>`+p.azul.map(o=>it(o,`${e(o.cliente||'')}${avAsgCreador(o)?' · la asignó '+e(avAsgCreador(o)):''}`,avCuandoAsigno(o))).join(''):'')+
+    (p.conj.length?`<div class="rv-sec" style="color:var(--green)">En conjunto · falta tu parte</div>`+p.conj.map(o=>{const q=ofPareja(o),h=q?avHist(q,'Enviada'):null;return it(o,`${e(o.cliente||'')} · ${e(String(q&&q.responsable||'').split(' ')[0])} ya envió su parte · falta la tuya`,h?avCuando(h.hora,h.ts):'')}).join(''):'')+
+    (p.verde.length?`<div class="rv-sec" style="color:var(--green)">Ya te revisaron · envíalas</div>`+p.verde.map(o=>it(o,`${e(o.cliente||'')} · revisó ${e(o.revisado.por||'')}`,avCuando(o.revisado.fecha))).join(''):'')+
+    (p.ambar.length?`<div class="rv-sec" style="color:var(--amber)">Piden revisión</div>`+p.ambar.map(o=>it(o,`${e(o.cliente||'')} · la pide ${e(avQuienPidio(o))}`,avCuandoPidio(o))).join(''):'')+
+    (p.verde.length+p.ambar.length+p.azul.length+p.conj.length?'':`<div class="rv-vacio">No tienes avisos pendientes.</div>`);
   document.body.appendChild(pan);
   const b=btn.getBoundingClientRect();pan.style.top=(b.bottom+6)+'px';pan.style.left=Math.max(10,Math.min(b.right-pan.offsetWidth,innerWidth-pan.offsetWidth-10))+'px';
 }
@@ -9699,7 +9785,9 @@ function avLuz(tipo){
 function avNotificar(tipo,nuevos){
   const api=window.gimEscritorio&&window.gimEscritorio.aviso;if(!api||typeof api.notificar!=='function'||!nuevos.length)return;
   const o=nuevos[0],n=nuevos.length;
-  const datos=tipo==='azul'
+  const datos=tipo==='conj'
+    ?{titulo:'Oferta en conjunto',texto:n>1?`Tus compañeros ya enviaron su parte de ${n} ofertas en conjunto. Falta la tuya.`:`${(ofPareja(o)||{}).responsable||'Tu compañero'} ya envió su parte de la oferta ${o.numero||''}. Falta la tuya.`}
+    :tipo==='azul'
     ?{titulo:'Oferta asignada',texto:n>1?`Te asignaron ${n} ofertas nuevas.`:`${avAsgCreador(o)?avAsgCreador(o)+' te asignó':'Te asignaron'} la oferta ${o.numero||''}${o.cliente?' · '+o.cliente:''}.`}
     :tipo==='verde'
     ?{titulo:'Oferta revisada',texto:n>1?`Te revisaron ${n} ofertas. Ya las puedes enviar.`:`${o.revisado.por||'Un administrador'} revisó tu oferta ${o.numero||''}. Ya la puedes enviar.`}
@@ -9708,7 +9796,7 @@ function avNotificar(tipo,nuevos){
 }
 let _avCola=[],_avCorriendo=false,_avInicio=null;
 function avEncolar(tipo){if(_avCola.includes(tipo))return;_avCola.push(tipo);if(_avCorriendo)return;_avCorriendo=true;
-  const sig=()=>{const t=_avCola.shift();if(!t){_avCorriendo=false;return}avLuz(t);setTimeout(sig,5000)};sig()}
+  const sig=()=>{const t=_avCola.shift();if(!t){_avCorriendo=false;return}avLuz(t);setTimeout(sig,6800)};sig()}
 function avRevisar(){
   const u=App.currentUser;
   if(!u||(u.rol!=='administrador'&&u.rol!=='usuario')){const b=document.getElementById('rvBell');if(b)b.remove();return}
@@ -9717,19 +9805,19 @@ function avRevisar(){
   st.v=st.v||{};st.t=st.t||{};
   // Al abrir la app (o cambiar de persona) la luz sale de una vez si hay algo pendiente
   const inicio=_avInicio!==k;_avInicio=k;
-  ['azul','verde','ambar'].forEach(tipo=>{
+  ['azul','verde','ambar','conj'].forEach(tipo=>{
     const lista=p[tipo],claves=lista.map(o=>String(o.id)+':'+revCiclo(o)),vistos=new Set(st.v[tipo]||[]);
     const nuevos=lista.filter((o,i)=>!vistos.has(claves[i]));
     st.v[tipo]=claves;
     if(!lista.length){st.t[tipo]=0;return}
-    if(nuevos.length){avNotificar(tipo,nuevos);if(tipo==='azul')avMsg(nuevos);avEncolar(tipo);st.t[tipo]=ahora}
-    else if(inicio||ahora-(st.t[tipo]||0)>=AV_CADA){avEncolar(tipo);st.t[tipo]=ahora}
+    if(nuevos.length){avNotificar(tipo,nuevos);if(tipo==='azul')avMsg(nuevos);avEncolar(tipo==='conj'?'verde':tipo);st.t[tipo]=ahora}
+    else if(tipo!=='ambar'&&tipo!=='conj'&&(inicio||ahora-(st.t[tipo]||0)>=AV_CADA)){avEncolar(tipo);st.t[tipo]=ahora}
   });
   try{localStorage.setItem(k,JSON.stringify(st))}catch(_){}
   // Número de la campana al día sin redibujar la pantalla
   const b=document.getElementById('rvBell');
-  if(b){const n=p.verde.length+p.ambar.length+p.azul.length;let bd=b.querySelector('.tb-badge');
-    if(!n){bd?.remove()}else{if(!bd){bd=document.createElement('span');b.appendChild(bd)}bd.className='tb-badge '+(p.verde.length?'v':p.azul.length?'z':'a');bd.textContent=n}}
+  if(b){const n=p.verde.length+p.ambar.length+p.azul.length+p.conj.length;let bd=b.querySelector('.tb-badge');
+    if(!n){bd?.remove()}else{if(!bd){bd=document.createElement('span');b.appendChild(bd)}bd.className='tb-badge '+(p.verde.length||p.conj.length?'v':p.azul.length?'z':'a');bd.textContent=n}}
 }
 setInterval(()=>{try{avRevisar()}catch(e){console.error('avisos:',e)}},60*1000);
 setTimeout(()=>{try{avRevisar()}catch(_){}},4000);
@@ -10324,7 +10412,7 @@ function odBindDetail(upd){
       <div class="fgroup"><label class="flabel">Fecha de venta</label>
         <input type="date" id="csFecha" class="finput" value="${e(o.fechaVenta||hoy)}"></div>
       <div class="fgroup"><label class="flabel">Valor final de venta</label>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);margin-bottom:8px">Ofertado: ${fmtPrecios(o)||'—'} · ajusta si no compraron todo. Deja 0 la moneda que no aplique.</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);margin-bottom:8px">Ofertado: ${fmtPrecios(o)||'—'} · ajusta si no compraron todo. Deja 0 la moneda que no aplique.</div>${ofPareja(o)?`<div class="conj-nota">🤝 También queda vendida la parte de ${e(ofPareja(o).responsable)} (${fmtPrecios(ofPareja(o))}).</div>`:''}
         ${MONEDAS.map(m=>{const p=ps.find(x=>x.moneda===m);const pv=(o.precioVenta||[]).find(x=>x.moneda===m);return `<div style="display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:8px;align-items:center"><label style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700">${m}</label><input type="text" class="finput cs-p precio-fmt" inputmode="numeric" data-m="${m}" placeholder="0" value="${fmtNum(pv?pv.valor:(p?p.valor:0))}"></div>`}).join('')}
       </div>
       <div style="margin-top:8px"><button class="btn btn-sold" id="mSaveBtn">✓ Confirmar venta</button></div>`,
@@ -10546,7 +10634,7 @@ function openOfferSheet(id){
   document.getElementById('oSheetBk')?.remove();
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isViz=rol==='visualizacion',isOfe=rol==='ofertas',isCom=rol==='com';
-  const canEdit=!isViz&&(isAdmin||isOfe||(isCom&&o.comercial===App.currentUser.nombre)||(!isCom&&o.responsable===App.currentUser.nombre));
+  const canEdit=!isViz&&(isAdmin||isOfe||(isCom&&(o.comercial===App.currentUser.nombre||esResp(o,App.currentUser.nombre)))||(!isCom&&esResp(o,App.currentUser.nombre)));
   const card=document.querySelector(`.mcard[data-oid="${o.id}"]`);
   const soldBtn=card?card.querySelector('.markSoldBtn'):null;
   const fmt=d=>d?e(d):'—';
@@ -10567,7 +10655,7 @@ function openOfferSheet(id){
     <div style="flex:1;min-width:0"><div style="font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink3)">Responsable</div><div style="font-size:13.5px;font-weight:700">${e(o.responsable)}</div></div>
     <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:${_wl.color}">${_act}/10</span>
     ${isAdmin?'<span class="mcard-chev">›</span>':''}
-  </div>`:'';
+  </div>`+ofConjHTML(o):'';
   const STAGES=['En turno','Elaborando','Revisión','Enviada','Vendida'];
   const sIdx=o.vendida?4:o.estado==='Enviada'?3:o.estado==='Revisión'?2:o.estado==='En elaboración'?1:0;
   const cancelada=o.estado==='Cancelada';
@@ -10628,7 +10716,7 @@ function openOfferSheet(id){
   if(revPuedeMarcar(o))mk('✓ Marcar como revisada','sold',()=>{close();revMarcar(o.id);});
   if(canEdit)mk('📋 Anotar cambios','line',()=>{close();openCambios(o.id);});
   if(canEdit)mk('✏ Editar oferta','primary',()=>{close();App.editingOffer=App.offers.find(x=>x.id===o.id);App.view='editar';render();});
-  if(!isViz&&(isAdmin||o.responsable===App.currentUser.nombre)&&!(o.estado===SIN_CREAR&&o.numero==='SIN OFERTA'))mk('⇄ Cambiar estado','line',()=>{close();openMoveSheet(o.id);});
+  if(!isViz&&(isAdmin||esResp(o,App.currentUser.nombre))&&!(o.estado===SIN_CREAR&&o.numero==='SIN OFERTA'))mk('⇄ Cambiar estado','line',()=>{close();openMoveSheet(o.id);});
   if(soldBtn)mk('✓ Marcar como vendida','sold',()=>{close();soldBtn.click();});
   if(isAdmin)mk('✕ Eliminar oferta','danger',()=>{close();App.deleteOffer(o.id);});
   if(!acts.children.length)acts.remove();
@@ -10762,7 +10850,7 @@ function openMemberSheet(uid){
       <div class="mcard" data-oid="${o.id}" style="margin-bottom:9px">
         <div class="mcard-top"><span class="mcard-num">${e(o.numero||'SIN Nº')}</span><span class="badge ${BADGE_CLS[o.estado]||'b-slate'}">${e(o.estado)}</span></div>
         <div class="mcard-cli">${e(o.cliente||'—')} ${tierBadge(o.cliente)}</div>
-        ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}
+        ${o.asunto?`<div class="mcard-asu">${e(o.asunto)}</div>`:''}${ofConjChip(o)}
         <div class="mcard-meta">${prio(o.prioridad)||'<span></span>'}${dlChip(o.fechaLimite,o.estado,o.fechaEnvio)}</div>
       </div>`).join('')}
   </div>`;
@@ -10805,7 +10893,7 @@ function openReassignSheet(id){
 function openMoveSheet(id){
   const o=App.offers.find(x=>sid(x.id)===sid(id));if(!o)return;
   const isAdmin=App.currentUser.rol==='administrador';
-  if(!isAdmin&&o.responsable!==App.currentUser.nombre){toast('Solo puedes mover tus ofertas','err');return}
+  if(!isAdmin&&!esResp(o,App.currentUser.nombre)){toast('Solo puedes mover tus ofertas','err');return}
   if(o.estado===SIN_CREAR&&o.numero==='SIN OFERTA'){toast('Asigna un número primero','err');return}
   document.getElementById('mvSheetBk')?.remove();
   const targets=[...ACTIVE_ST,'Enviada'];
@@ -10833,8 +10921,8 @@ function openKanbanActions(id){
   const o=App.offers.find(x=>sid(x.id)===sid(id));if(!o)return;
   const rol=App.currentUser.rol;
   const isAdmin=rol==='administrador',isViz=rol==='visualizacion',isCom=rol==='com';
-  const canEdit=!isViz&&(!isCom||o.responsable===App.currentUser.nombre);
-  const canMove=!isViz&&(isAdmin||o.responsable===App.currentUser.nombre);
+  const canEdit=!isViz&&(!isCom||esResp(o,App.currentUser.nombre));
+  const canMove=!isViz&&(isAdmin||esResp(o,App.currentUser.nombre));
   document.getElementById('kaSheetBk')?.remove();
   const bk=document.createElement('div');bk.id='kaSheetBk';bk.className='sheet-bk open';
   bk.innerHTML=`<div class="sheet">
@@ -11041,7 +11129,7 @@ function attachEvents(){
         <label class="flabel">Valor final de venta</label>
         <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);margin-bottom:8px">
           Ofertado: ${fmtPrecios(o)||'—'} · ajusta si no compraron todo.
-        </div>
+        </div>${ofPareja(o)?`<div class="conj-nota">🤝 También queda vendida la parte de ${e(ofPareja(o).responsable)} (${fmtPrecios(ofPareja(o))}).</div>`:''}
         ${MONEDAS.map(m=>{const p=ps.find(x=>x.moneda===m);const pv=(o.precioVenta||[]).find(x=>x.moneda===m);return `<div style="display:grid;grid-template-columns:70px 1fr;gap:8px;margin-bottom:8px;align-items:center"><label style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700">${m}</label><input type="text" class="finput sold-p precio-fmt" inputmode="numeric" data-m="${m}" placeholder="0" value="${fmtNum(pv?pv.valor:(p?p.valor:0))}"></div>`;}).join('')}
       </div>
       <div style="margin-top:8px"><button class="btn btn-sold" id="mSaveBtn">✓ Confirmar venta</button></div>`,
@@ -11117,7 +11205,7 @@ function attachEvents(){
       if(dragId===null)return;
       const o=App.offers.find(x=>sid(x.id)===sid(dragId));if(!o)return;
       const isAdmin=App.currentUser.rol==='administrador';
-      if(!isAdmin&&o.responsable!==App.currentUser.nombre){toast('Solo puedes mover tus ofertas','err');return}
+      if(!isAdmin&&!esResp(o,App.currentUser.nombre)){toast('Solo puedes mover tus ofertas','err');return}
       const ns=col.dataset.estado;if(!ns||o.estado===ns)return;
       // Si tenía sin número y se mueve, mantener sin crear
       if(o.estado===SIN_CREAR&&o.numero==='SIN OFERTA'){toast('Asigna un número primero','err');return}
@@ -11809,11 +11897,12 @@ function asgCorreoDe(nombre,pista){
 function asgDestinatarios(){
   const A=asgEstado(),f=A.f,c=A.correo;
   const lic=f.licitador?{nombre:f.licitador,...(asgCorreoDe(f.licitador)||{})}:null;
+  const lic2=f.licitador2&&asgNorm(f.licitador2)!==asgNorm(f.licitador)?{nombre:f.licitador2,...(asgCorreoDe(f.licitador2)||{})}:null;
   const cc=[];
   if(f.comercial)cc.push({nombre:f.comercial,...(asgCorreoDe(f.comercial,c&&c.comercial)||{})});
   cc.push({nombre:ASG_JEFE_COMERCIAL,correo:'javier.roldan@gim.com.co',confirmado:true});
-  const vistos=new Set(lic&&lic.correo?[lic.correo]:[]);
-  return {para:lic,cc:cc.filter(x=>x.correo&&!vistos.has(x.correo)&&vistos.add(x.correo))};
+  const vistos=new Set([lic,lic2].filter(x=>x&&x.correo).map(x=>x.correo));
+  return {para:lic,para2:lic2,cc:cc.filter(x=>x.correo&&!vistos.has(x.correo)&&vistos.add(x.correo))};
 }
 function asgFmtDest(x){return x?`${e(x.nombre)} &lt;${e(x.correo||'?')}&gt;${x.confirmado===false?' <span style="color:var(--amber);font-size:11px">⚠ sin confirmar</span>':''}`:'—'}
 // "Michel Paul Peñalosa Lopez" → "MICHEL PEÑALOSA" · "Juan-Diego Rivas" → "JUAN RIVAS"
@@ -11838,6 +11927,17 @@ function asgUsuarioPorNombre(nombre,roles){
   const t=String(nombre||'').split(/\s+/).filter(Boolean);if(!t.length)return null;
   const a=asgNorm(t[0]),b=asgNorm(t[t.length-1]);
   return App.users.find(u=>(!roles||roles.includes(u.rol))&&asgNorm(u.nombre).includes(a)&&asgNorm(u.nombre).includes(b))||null;
+}
+// «A / B» en los Excel cuando hay segundo licitador
+function asgLicLista(f){return [f.licitador,f.licitador2].filter(Boolean).filter((x,i,a)=>a.findIndex(y=>asgNorm(y)===asgNorm(x))===i)}
+function asgLicTexto(f){return asgLicLista(f).map(asgMayus).join(' / ')}
+function asgLicNombres(f){return asgLicLista(f).join(' y ')}
+function asgComercialesUsuarios(){const s=new Map();App.users.filter(u=>u.rol==='com').forEach(u=>{if(!s.has(asgNorm(u.nombre)))s.set(asgNorm(u.nombre),u.nombre)});return [...s.values()].sort((a,b)=>a.localeCompare(b))}
+function asgOptLic(val,excluir){
+  const lic=asgLicitadores(),com=asgComercialesUsuarios().filter(x=>!lic.some(y=>asgNorm(y)===asgNorm(x)));
+  const o=x=>asgNorm(x)===asgNorm(excluir||'\u0000')?'':`<option value="${e(x)}" ${asgNorm(x)===asgNorm(val)?'selected':''}>${e(x)}</option>`;
+  const fuera=val&&![...lic,...com].some(x=>asgNorm(x)===asgNorm(val))?`<option value="${e(val)}" selected>${e(val)} (del correo)</option>`:'';
+  return `<option value="">— Escoge —</option>${fuera}<optgroup label="Licitadores">${lic.map(o).join('')}</optgroup>${com.length?`<optgroup label="Comerciales (su propia oferta)">${com.map(o).join('')}</optgroup>`:''}`;
 }
 function asgLicitadores(){const s=new Map();App.users.filter(u=>u.rol==='usuario'||u.rol==='administrador').forEach(u=>{if(!s.has(asgNorm(u.nombre)))s.set(asgNorm(u.nombre),u.nombre)});return [...s.values()].sort((a,b)=>a.localeCompare(b))}
 function asgComerciales(){
@@ -11892,14 +11992,14 @@ function asgPropuesta(){
   const control=f.tipo==='act'?null:(ctl&&ctl.propuesta?{archivo:ctl.nombre,hoja:ctl.hojaMes.trim(),fila:ctl.propuesta.fila,celdas:[
     ['ITEM',ctl.propuesta.item??''],['N° OFERTA',ctl.propuesta.num],['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ESTADO DE OFERTA','PENDIENTE POR GENERAR'],['FECHA DE ELABORACIÓN',asgDmy(hoy)],
     ['CLIENTE',asgMayus(f.cliente)],['CONTACTO',asgMayus(f.contacto)],['REFERENCIA',f.referencia||''],['DESCRIPCIÓN',f.descripcion||''],
-    ['OFERTA REALIZADA POR',asgMayus(f.licitador)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['OBSERVACIONES',f.observaciones||'']]}:null);
+    ['OFERTA REALIZADA POR',asgLicTexto(f)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['OBSERVACIONES',f.observaciones||'']]}:null);
   const solic=sol&&sol.siguiente?{archivo:sol.nombre,hoja:sol.hoja,fila:sol.siguiente.fila,celdas:[
     ['ÍTEM',sol.siguiente.item],['FECHA DE REGISTRO',asgDmy(hoy)],['CATEGORÍA',f.categoria],['FECHA DE ENTREGA',f.fechaLimite?asgDmy(f.fechaLimite):'—'],['CLIENTE',asgMayus(f.cliente)],
-    ['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ASIGNADA A',asgMayus(f.licitador)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['FECHA INICIACIÓN',asgDmy(hoy)],
+    ['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ASIGNADA A',asgLicTexto(f)],['INGENIERO TÉCNICO COMERCIAL',asgMayus(f.comercial)],['FECHA INICIACIÓN',asgDmy(hoy)],
     ['OBSERVACIONES',f.tipo==='act'?`ACTUALIZACION OFERTA ${act?act.n:''}`:(f.descripcion||'')]]}:null;
-  const cc=[...new Set([f.comercial,ASG_JEFE_COMERCIAL].filter(Boolean).map(n=>n.trim()))].filter((n,i,a)=>a.findIndex(x=>asgNorm(x)===asgNorm(n))===i&&asgNorm(n)!==asgNorm(f.licitador));
-  const primerNombre=String(f.licitador||'').split(/\s+/)[0]||'';
-  const correo={para:f.licitador||'',cc,asunto:A.correo?(/^RV:/i.test(A.correo.asuntoCorreo)?A.correo.asuntoCorreo:'RV: '+A.correo.asuntoCorreo):'',
+  const cc=[...new Set([f.comercial,ASG_JEFE_COMERCIAL].filter(Boolean).map(n=>n.trim()))].filter((n,i,a)=>a.findIndex(x=>asgNorm(x)===asgNorm(n))===i&&asgNorm(n)!==asgNorm(f.licitador)&&asgNorm(n)!==asgNorm(f.licitador2||''));
+  const primerNombre=asgLicLista(f).map(x=>String(x).split(/\s+/)[0]).join(' y ');
+  const correo={para:asgLicNombres(f),cc,asunto:A.correo?(/^RV:/i.test(A.correo.asuntoCorreo)?A.correo.asuntoCorreo:'RV: '+A.correo.asuntoCorreo):'',
     cuerpo:`Cordial Saludo ${primerNombre}.\n\nTu ayuda con la siguiente oferta.\n\nOFERTA: ${numero?numero.replace(/^GIM-C-(\d+)-(\d+)/,'GIM - C - $1 - $2'):'(número)'}`};
   const faltan=[['licitador','Licitador'],['cliente','Cliente'],['comercial','Comercial'],['descripcion','Descripción'],['categoria','Categoría']].filter(([k])=>!String(f[k]||'').trim()).map(x=>x[1]);
   if(f.tipo==='nueva'&&!f.referencia)faltan.push('Referencia');
@@ -11927,7 +12027,7 @@ function asgPreviewHTML(){
     :`<div class="asg-nota">📋 SOLICITUDES del mes: ${pendiente(A.solic)}</div>`);
   const of=asgOfertaNueva(p);
   out.push(asgDet('oferta',false,'🗂','Oferta en la app',`Estado Pendiente${of.responsable?' · le aparece a '+e(of.responsable):''}`,
-    `<div class="asg-cells">${[['Número',of.numero],['Estado','Pendiente (en turno)'],['Responsable',of.responsable],['Comercial',of.comercial],['Cliente',of.cliente],['Contacto',of.contacto],
+    `<div class="asg-cells">${[['Número',of.numero],['Estado','Pendiente (en turno)'],['Responsable',of.responsable],...(of._lic2?[['En conjunto con',of._lic2]]:[]),['Comercial',of.comercial],['Cliente',of.cliente],['Contacto',of.contacto],
       ['Recepción',asgDmy(of.fechaRecepcion)],['Fecha límite',of.fechaLimite?asgDmy(of.fechaLimite):''],['Prioridad','P'+of.prioridad],['Categoría',of.categoria],['Referencia',of.referencia],['Asunto',of.asunto]].map(([k,v])=>asgCampo(k,v)).join('')}</div>
     <div class="asg-hint" style="margin-top:12px">La descripción y los precios los completa el licitador.</div>`));
   const avisoDir=A.dirCargando?'<div class="asg-hint" style="margin:0 0 8px">Leyendo direcciones de Outlook…</div>'
@@ -11935,7 +12035,7 @@ function asgPreviewHTML(){
   const nAdj=A.correo?A.correo.adjuntos.length:0;
   out.push(asgDet('correo',true,'✉','Correo en Outlook',`${dst.para?'Para '+e(dst.para.nombre):'Falta el licitador'}${dst.cc.length?' · CC '+dst.cc.length:''} · queda abierto para que lo revises y lo envíes tú`,
     `<div class="asg-email">${avisoDir}
-      <div class="asg-email-fila"><span>Para</span><span>${asgFmtDest(dst.para)}</span></div>
+      <div class="asg-email-fila"><span>Para</span><span>${asgFmtDest(dst.para)}${dst.para2?'<br>'+asgFmtDest(dst.para2):''}</span></div>
       <div class="asg-email-fila"><span>CC</span><span>${dst.cc.map(asgFmtDest).join('<br>')||'—'}</span></div>
       <div class="asg-email-fila"><span>Asunto</span><span>${e(p.correo.asunto)||'<span style="color:var(--ink3)">Se toma del correo leído</span>'}</span></div>
       ${nAdj?`<div class="asg-email-fila"><span>Adjuntos</span><span>Se reenvían los ${nAdj} archivo${nAdj>1?'s':''} del cliente</span></div>`:''}
@@ -11968,7 +12068,7 @@ function asgResumenHTML(){
   const txtBtn={escribir:'Escribiendo en los Excel…',oferta:'Creando la oferta…','correo-out':'Preparando el correo…'}[A.cargando]||'Asignar solicitud';
   return `<div class="asg-num-box"><div class="asg-k">Número de oferta</div><div class="asg-num ${p.numero?'':'vacio'}">${e(p.numero)||'—'}</div><div class="asg-num-s">${sub}</div></div>
   <div class="card-bd">
-    <div class="asg-ficha">${fila('Asignada a',e(f.licitador||''))}${fila('Cliente',e(asgMayus(f.cliente)))}${fila('Entrega',entrega)}</div>
+    <div class="asg-ficha">${fila('Asignada a',e(asgLicNombres(f)))}${fila('Cliente',e(asgMayus(f.cliente)))}${fila('Entrega',entrega)}</div>
     <div class="asg-check ${pend.length?'':'ok'}">${pend.length?`<div class="asg-check-t">Para asignar falta:</div>${pend.join('')}`:'<div class="asg-check-t">✓ Todo listo para asignar</div>'}</div>
     <button type="button" class="btn btn-primary asg-go" id="asgAsignar" ${bloqueado?'disabled':''}>${txtBtn}</button>
     <div class="asg-hint" style="text-align:center;margin-top:8px">Escribe en los dos Excel, crea la oferta en Pendiente y deja el correo listo en Outlook. No se envía nada solo.</div>
@@ -11990,9 +12090,9 @@ function asgDatosEscritura(){
   const act=f.tipo==='act'?asgInfoAct(f.base):null;
   const control=f.tipo==='act'?null:{hoja:ctl.hojaMes.trim(),fila:ctl.propuesta.fila,num:ctl.propuesta.num,valores:{
     C:hoy,D:'PENDIENTE POR GENERAR',E:hoy,G:asgMayus(f.cliente),H:asgMayus(f.contacto),I:f.referencia||'',J:(f.descripcion||'').trim(),
-    K:asgMayus(f.licitador),L:asgMayus(f.comercial),M:(f.observaciones||'').trim()}};
+    K:asgLicTexto(f),L:asgMayus(f.comercial),M:(f.observaciones||'').trim()}};
   const solic={fila:sol.siguiente.fila,item:Number(sol.siguiente.item),valores:{
-    B:hoy,C:f.categoria,D:f.fechaLimite||'',E:asgMayus(f.cliente),F:hoy,G:asgMayus(f.licitador),H:asgMayus(f.comercial),I:hoy,
+    B:hoy,C:f.categoria,D:f.fechaLimite||'',E:asgMayus(f.cliente),F:hoy,G:asgLicTexto(f),H:asgMayus(f.comercial),I:hoy,
     U:f.tipo==='act'?`ACTUALIZACION OFERTA ${act?act.n:''}`:(f.descripcion||'').trim()}};
   return {anio:A.anio,mes:A.mes,control,solic};
 }
@@ -12004,7 +12104,7 @@ function asgOfertaNueva(p){
     asunto:(f.descripcion||'').trim()||(base?base.asunto||'':''),descripcion:base?base.descripcion||'':'',
     estado:'Pendiente',prioridad:Number(f.prioridad)||5,
     fechaRecepcion:asgIso(asgHoy()),fechaInicio:'',fechaEnvio:'',fechaLimite:f.fechaLimite||'',
-    responsable:f.licitador||'',precios:[],vendida:false,piInterno:'',fechaVenta:'',link:base?base.link||'':'',
+    responsable:f.licitador||'',...(f.licitador2&&asgNorm(f.licitador2)!==asgNorm(f.licitador)?{_lic2:f.licitador2}:{}),precios:[],vendida:false,piInterno:'',fechaVenta:'',link:base?base.link||'':'',
     comentarios:(f.observaciones||'').trim(),cambios:'',
     ...(f.contacto?{contacto:asgMayus(f.contacto)}:{}),...(f.categoria?{categoria:f.categoria}:{}),...(f.referencia?{referencia:f.referencia}:{}),
   };
@@ -12013,29 +12113,41 @@ function asgOfertaNueva(p){
 function asgValidarOferta(of){
   if(!of.fechaLimite)return 'La fecha límite es obligatoria en la app (P. ESPECIALES no la calcula: escríbela).';
   if(App.offers.some(o=>String(o.numero||'').trim().toUpperCase()===of.numero.toUpperCase()))return `Ya existe en la app una oferta ${of.numero}.`;
-  const misma=App.offers.filter(o=>o.responsable===of.responsable&&o.fechaLimite&&!['Enviada','Cancelada'].includes(o.estado)&&o.fechaLimite.slice(0,10)===of.fechaLimite);
-  if(misma.length>=2)return `${of.responsable.split(' ')[0]} ya tiene ${misma.length} ofertas activas con fecha límite ${asgDmy(of.fechaLimite)} (${misma.slice(0,3).map(o=>o.numero||o.asunto).join(', ')}). Cambia la fecha límite.`;
+  for(const resp of [of.responsable,of._lic2].filter(Boolean)){
+    const misma=App.offers.filter(o=>o.responsable===resp&&o.fechaLimite&&!['Enviada','Cancelada'].includes(o.estado)&&o.fechaLimite.slice(0,10)===of.fechaLimite);
+    if(misma.length>=2)return `${resp.split(' ')[0]} ya tiene ${misma.length} ofertas activas con fecha límite ${asgDmy(of.fechaLimite)} (${misma.slice(0,3).map(o=>o.numero||o.asunto).join(', ')}). Cambia la fecha límite.`;
+  }
   return '';
 }
-// Crea la oferta como lo hace App.addOffer, pero esperando a Firebase y sin cambiar de pantalla
+// Crea la oferta como lo hace App.addOffer, pero esperando a Firebase y sin cambiar de pantalla.
+// Con dos licitadores (_lic2) crea dos ofertas con el mismo número, enlazadas (enConjunto). Si se reintenta, no repite la que ya existe.
 async function asgCrearOferta(datos){
   const u=App.currentUser,code=userCodigo(u),used=new Set(App.offers.map(o=>sid(o.id)));
-  let n=1;while(used.has(code+n))n++;
-  const id=code+n,hoy=asgIso(asgHoy());
-  if(App.offers.some(o=>String(o.numero||'').trim().toUpperCase()===datos.numero.toUpperCase()))return {ok:false,msg:'Ya existe una oferta con ese número en la app.'};
-  const o={id,...datos,historial_estados:[{estado:datos.estado,ts:hoy,user:u.nombre}],created:hoy,updated:''};
-  const ok=await fbSaveOffer(o);
-  if(!ok)return {ok:false,msg:'No se pudo guardar en la base de datos (¿conexión a internet?).'};
-  if(!App.offers.some(x=>sid(x.id)===id)){App.offers=[o,...App.offers];save(SK_OFFERS,App.offers)}
-  addLog(`Oferta asignada: ${o.numero} → ${o.responsable} (${o.cliente})`,'ok');
-  return {ok:true,id};
+  const nuevoId=()=>{let n=1;while(used.has(code+n))n++;used.add(code+n);return code+n};
+  const hoy=asgIso(asgHoy()),{_lic2,...base}=datos,resps=[base.responsable,_lic2].filter(Boolean);
+  const existentes=App.offers.filter(o=>String(o.numero||'').trim().toUpperCase()===base.numero.toUpperCase());
+  if(existentes.some(o=>!resps.includes(o.responsable)))return {ok:false,msg:'Ya existe una oferta con ese número en la app.'};
+  const partes=resps.map(resp=>{const ya=existentes.find(o=>o.responsable===resp);
+    return ya?{...ya}:{id:nuevoId(),...base,responsable:resp,historial_estados:[{estado:base.estado,ts:hoy,hora:new Date().toISOString(),user:u.nombre}],created:hoy,updated:'',_nueva:true}});
+  if(partes.length===2){partes[0].enConjunto={id:String(partes[1].id),nombre:partes[1].responsable};partes[1].enConjunto={id:String(partes[0].id),nombre:partes[0].responsable}}
+  for(const x of partes){
+    const {_nueva,...o}=x,antes=existentes.find(y=>sid(y.id)===sid(o.id));
+    if(!_nueva&&antes&&JSON.stringify(antes.enConjunto||null)===JSON.stringify(o.enConjunto||null))continue;
+    const ok=await fbSaveOffer(o);
+    if(!ok)return {ok:false,msg:'No se pudo guardar en la base de datos (¿conexión a internet?).'};
+    const i=App.offers.findIndex(y=>sid(y.id)===sid(o.id));
+    if(i>=0)App.offers[i]=o;else App.offers=[o,...App.offers];
+    save(SK_OFFERS,App.offers);
+    addLog(`Oferta asignada: ${o.numero} → ${o.responsable} (${o.cliente})${o.enConjunto?' · en conjunto con '+o.enConjunto.nombre:''}`,'ok');
+  }
+  return {ok:true,id:partes.map(x=>x.id).join(' y ')};
 }
 // Fase 4: datos del correo (se calculan ANTES de asignar, porque luego el formulario se limpia)
 function asgDatosCorreo(p){
   const A=asgEstado(),c=A.correo,dst=asgDestinatarios();
   const origen=c&&c.origen==='outlook'&&c.entryId?{tipo:'outlook',entryId:c.entryId}:c&&c.origen==='msg'&&c.ficha?{tipo:'msg',ficha:c.ficha}:null;
-  return {origen,para:dst.para&&dst.para.correo?[dst.para.correo]:[],cc:dst.cc.map(x=>x.correo),
-    sinConfirmar:[dst.para,...dst.cc].filter(x=>x&&x.confirmado===false).map(x=>x.nombre+' <'+x.correo+'>'),
+  return {origen,para:[dst.para,dst.para2].filter(x=>x&&x.correo).map(x=>x.correo),cc:dst.cc.map(x=>x.correo),
+    sinConfirmar:[dst.para,dst.para2,...dst.cc].filter(x=>x&&x.confirmado===false).map(x=>x.nombre+' <'+x.correo+'>'),
     lineas:p.correo.cuerpo.split('\n'),asunto:origen?'':`OFERTA ${p.numero} - ${asgMayus(A.f.cliente)}`};
 }
 async function asgPrepararCorreo(datos){
@@ -12065,7 +12177,7 @@ async function asgReintentarOferta(){
   if(r.ok){
     let extra='';
     if(A.pendienteCorreo){const rc=await asgPrepararCorreo(A.pendienteCorreo);extra='<br>• '+asgLineaCorreo(rc,A.pendienteCorreo);if(rc.ok)A.pendienteCorreo=null}
-    A.resultado={ok:true,html:`✓ Oferta <b>${e(A.pendienteOferta.numero)}</b> creada en la app (${e(r.id)}), asignada a ${e(A.pendienteOferta.responsable)}.${extra}`};A.pendienteOferta=null;toast('Oferta creada','ok')}
+    A.resultado={ok:true,html:`✓ Oferta <b>${e(A.pendienteOferta.numero)}</b> creada en la app (${e(r.id)}), asignada a ${e([A.pendienteOferta.responsable,A.pendienteOferta._lic2].filter(Boolean).join(' y '))}.${extra}`};A.pendienteOferta=null;toast('Oferta creada','ok')}
   else A.resultado={ok:false,html:`⚠ Los Excel ya quedaron escritos, pero la oferta no se creó en la app: ${e(r.msg)}<br><button class="btn btn-sm" id="asgReintentarOferta" style="margin-top:8px">↻ Reintentar crear la oferta</button>`};
   render();
 }
@@ -12076,7 +12188,7 @@ async function asgAsignar(){
   const oferta=asgOfertaNueva(p),errOf=asgValidarOferta(oferta);
   if(errOf){A.resultado={ok:false,html:'⚠ '+e(errOf)+'<br>No se escribió nada.'};render();return}
   const destinos=[p.control?`• CONTROL DE OFERTAS · hoja ${p.control.hoja} · fila ${p.control.fila}`:null,p.solic?`• ${p.solic.archivo} · fila ${p.solic.fila}`:null].filter(Boolean).join('\n');
-  if(!confirm(`¿Asignar ${p.numero} a ${A.f.licitador}?\n\nSe escribirá en:\n${destinos}\n\nSe creará la oferta en la app, en estado Pendiente, y quedará listo el correo en Outlook para que lo revises y envíes.`))return;
+  if(!confirm(`¿Asignar ${p.numero} a ${asgLicNombres(A.f)}?\n\nSe escribirá en:\n${destinos}\n\nSe creará la oferta en la app, en estado Pendiente, y quedará listo el correo en Outlook para que lo revises y envíes.`))return;
   A.pendienteOferta=null;A.pendienteCorreo=null;
   const datosCorreo=asgDatosCorreo(p);
   A.cargando='escribir';A.resultado=null;render();
@@ -12098,13 +12210,13 @@ async function asgAsignar(){
       if(r.solic)lineas.push(`${e(A.solic.nombre)} · fila ${r.solic.fila}${r.solic.enExcelAbierto?' (en tu Excel abierto, ya guardado)':''}`);
       // Fase 3: crear la oferta en la app (los Excel ya reservaron el número)
       const of=await asgCrearOferta(oferta);
-      if(of.ok)lineas.push(`Oferta en la app · ${e(of.id)} · estado Pendiente · ya le aparece a ${e(oferta.responsable)}`);
+      if(of.ok)lineas.push(`Oferta en la app · ${e(of.id)} · estado Pendiente · ya le aparece a ${e([oferta.responsable,oferta._lic2].filter(Boolean).join(' y '))}${oferta._lic2?' (una oferta para cada uno, en conjunto)':''}`);
       else A.pendienteOferta=oferta;
       // Fase 4: dejar listo el reenvío en Outlook (Humberto lo revisa y lo envía)
       if(of.ok){const rc=await asgPrepararCorreo(datosCorreo);if(!rc.ok)A.pendienteCorreo=datosCorreo;lineas.push(asgLineaCorreo(rc,datosCorreo))}
       else A.pendienteCorreo=datosCorreo;
       A.resultado=of.ok
-        ?{ok:true,html:`✓ <b>${e(p.numero)}</b> asignada a ${e(A.f.licitador)}:<br>${lineas.map(x=>'• '+x).join('<br>')}`}
+        ?{ok:true,html:`✓ <b>${e(p.numero)}</b> asignada a ${e(asgLicNombres(A.f))}:<br>${lineas.map(x=>'• '+x).join('<br>')}`}
         :{ok:false,html:`⚠ <b>${e(p.numero)}</b>: los Excel quedaron escritos (${lineas.join(' · ')}), pero la oferta no se creó en la app: ${e(of.msg)}<br><button class="btn btn-sm" id="asgReintentarOferta" style="margin-top:8px">↻ Reintentar crear la oferta</button>`};
       toast(of.ok?'Asignada '+p.numero:'Excel escritos, falta crear la oferta',of.ok?'ok':'err');
       // Formulario limpio para la siguiente solicitud
@@ -12178,8 +12290,10 @@ function vAsignar(){
 
     <div class="asg-sub">Asignación</div>
     <div class="fgrid">
-      <div class="fgroup" style="margin-bottom:0"><label class="flabel">Licitador (asignada a) *</label><select name="licitador" class="fselect">${opt(asgLicitadores(),f.licitador)}</select>
-        <div class="asg-hint">Le llega el correo y la oferta le aparece en Pendiente.</div></div>
+      <div class="fgroup" style="margin-bottom:0"><label class="flabel">Licitador (asignada a) *</label><select name="licitador" class="fselect" data-rerender="1">${asgOptLic(f.licitador,f.licitador2)}</select>
+        <div class="asg-hint">Le llega el correo y la oferta le aparece en Pendiente.</div>
+        ${f.conLic2?`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><select name="licitador2" class="fselect" data-rerender="1" aria-label="Segundo licitador">${asgOptLic(f.licitador2,f.licitador).replace('— Escoge —','— Segundo licitador —')}</select><button type="button" class="btn btn-sm" id="asgQuitarLic2" title="Quitar segundo licitador" aria-label="Quitar segundo licitador">✕</button></div><div class="asg-hint">También le llega el correo. Cada uno tiene su propia oferta con el mismo número y pone el valor de su parte.</div>`
+          :`<button type="button" class="btn btn-sm" id="asgAddLic2" style="margin-top:8px">+ Agregar otro licitador</button>`}</div>
       <div class="fgroup" style="margin-bottom:0"><label class="flabel">Comercial *</label><select name="comercial" class="fselect">${opt(asgComerciales(),f.comercial)}</select>
         <div class="asg-hint">Va con copia en el correo, junto con el jefe comercial.</div></div>
     </div>
@@ -12236,6 +12350,8 @@ function attachAsignar(){
     else if(t.closest('#asgAsignar'))asgAsignar();
     else if(t.closest('#asgReintentarOferta'))asgReintentarOferta();
     else if(t.closest('#asgReintentarCorreo'))asgReintentarCorreo();
+    else if(t.closest('#asgAddLic2')){A.f.conLic2=true;render()}
+    else if(t.closest('#asgQuitarLic2')){A.f.conLic2=false;A.f.licitador2='';render()}
     else if(t.closest('#asgEnvAhora')){asgEnvProgramar(0);toast('Revisando ofertas enviadas…','info')}
     else{
       // "Para asignar falta: …" lleva al campo
@@ -12301,23 +12417,42 @@ function asgMapaControl(wb){
 function asgFilasSolic(wb){
   const ws=wb.Sheets[wb.SheetNames[0]],out=[];
   for(let r=11;r<=240;r++){const cli=asgCelda(ws,r,4);if(!cli)continue;
-    out.push({fila:r+1,registro:asgSerialIso(asgCelda(ws,r,1)),entregaRaw:asgCelda(ws,r,3),entrega:asgSerialIso(asgCelda(ws,r,3)),cliente:String(cli),asignada:String(asgCelda(ws,r,6)||''),obs:String(asgCelda(ws,r,20)||''),enviada:asgCelda(ws,r,17)})}
+    out.push({fila:r+1,registro:asgSerialIso(asgCelda(ws,r,1)),entregaRaw:asgCelda(ws,r,3),entrega:asgSerialIso(asgCelda(ws,r,3)),cliente:String(cli),asignada:String(asgCelda(ws,r,6)||''),obs:String(asgCelda(ws,r,20)||''),enviada:asgCelda(ws,r,17),estado:String(asgCelda(ws,r,19)||'').trim()})}
   return out;
 }
-// Busca la fila de SOLICITUDES de la oferta (sin número en ese archivo: por cliente, licitador y asunto)
+// Quita "RV:", "RE:", "FW:"… del comienzo de un asunto (el correo reenviado no cambia la solicitud)
+function asgSinRV(t){return String(t||'').replace(/^\s*((RV|RE|FW|FWD|RES|TR|ENC|RTA)\s*:\s*)+/i,'').trim()}
+// Fecha de una celda: número de Excel o texto día/mes/año ("15/12/2026"); si está mal escrita, ''
+function asgFechaCelda(v){
+  if(typeof v==='number')return asgSerialIso(v);
+  const m=/^\s*(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})\s*$/.exec(String(v||''));if(!m)return '';
+  const d=+m[1],mo=+m[2],y=m[3].length===2?2000+(+m[3]):+m[3];if(mo<1||mo>12||d<1||d>31||y<2020||y>2100)return '';
+  const f=new Date(y,mo-1,d);if(f.getMonth()!==mo-1)return '';
+  return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+// Busca la fila de SOLICITUDES de la oferta (ese archivo no tiene el número de oferta).
+// La clave es el asunto (o "ACTUALIZACION OFERTA n" en las ACT), más el cliente o el licitador:
+// así la encuentra aunque el correo diga "RV:", el cliente esté escrito distinto o la haya hecho otra persona.
 function asgBuscarSolic(o,filas,incluirEnviadas){
-  const n=(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1],act=getActNum(o.numero)>0;
-  const t=String(o.responsable||'').split(/\s+/).filter(Boolean),a=asgNorm(t[0]),b=asgNorm(t[1]||'');
-  const cand=filas.filter(f=>{
-    if(!incluirEnviadas&&f.enviada!==null&&f.enviada!==undefined&&f.enviada!=='')return false;
-    const fc=asgNorm(f.cliente),oc=asgNorm(o.cliente);if(!fc||!oc||!(fc===oc||fc.includes(oc)||oc.includes(fc)))return false;
-    const g=asgNorm(f.asignada);if(!(g.includes(a)&&(!b||g.includes(b))))return false;
-    const u=asgNorm(f.obs);
-    if(act)return u.includes(asgNorm('ACTUALIZACION OFERTA '+n));
-    const s=asgNorm(o.asunto);return !!u&&!!s&&(u.startsWith(s.slice(0,25))||s.startsWith(u.slice(0,25)));
+  const n=(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1],act=getActNum(o.numero);
+  const lics=[o.responsable,o.licitador2].filter(Boolean).map(x=>String(x).split(/\s+/).filter(Boolean)).map(t=>[asgNorm(t[0]),asgNorm(t[1]||'')]);
+  const oc=asgNorm(o.cliente),sa=asgNorm(asgSinRV(o.asunto));
+  const cand=[];
+  filas.forEach(f=>{
+    const vacia=f.enviada===null||f.enviada===undefined||f.enviada==='';
+    if(!incluirEnviadas&&!vacia)return;
+    const fc=asgNorm(f.cliente),g=asgNorm(f.asignada),u=asgNorm(asgSinRV(f.obs));
+    const cli=!!fc&&!!oc&&(fc===oc||fc.includes(oc)||oc.includes(fc));
+    const lic=lics.some(([a,b])=>a&&g.includes(a)&&(!b||g.includes(b)));
+    let asu=false;
+    if(act>0){const m=n&&/ACTUALIZ|ACTUALIC/.test(u)?new RegExp(n+'(?!\\d)(ACT(\\d+))?').exec(u):null;asu=!!m&&(!m[2]||Number(m[2])===act)}
+    else asu=sa.length>=6&&!!u&&(u.startsWith(sa.slice(0,25))||sa.startsWith(u.slice(0,25)));
+    if(asu&&(cli||lic))cand.push({f,p:(cli?1:0)+(lic?1:0)+(vacia?0.5:0)});
   });
-  if(cand.length<=1)return cand[0]||null;
-  const mismoDia=cand.filter(f=>f.registro&&f.registro===String(o.fechaRecepcion||'').slice(0,10));
+  if(!cand.length)return null;
+  const best=Math.max(...cand.map(x=>x.p)),c=cand.filter(x=>x.p===best).map(x=>x.f);
+  if(c.length===1)return c[0];
+  const mismoDia=c.filter(f=>f.registro&&f.registro===String(o.fechaRecepcion||'').slice(0,10));
   return mismoDia.length===1?mismoDia[0]:'AMBIGUA';
 }
 function asgEnvProgramar(ms){
@@ -12325,53 +12460,85 @@ function asgEnvProgramar(ms){
   clearTimeout(_asgEnvT);_asgEnvT=setTimeout(asgEnvRevisar,ms==null?15000:ms);
   if(!_asgEnvIntervalo)_asgEnvIntervalo=setInterval(()=>asgEnvProgramar(0),10*60*1000);
 }
+// Meses (año y mes) donde puede estar la fila de SOLICITUDES: del mes anterior a la recepción al del envío (máx. 5).
+// El mes anterior cubre fechas de recepción mal escritas (p. ej. 27/12 en vez de 27/11).
+function asgEnvMeses(o,fecha){
+  const a=String(o.fechaRecepcion||o.created||'').slice(0,7),b=String(fecha||'').slice(0,7),out=[];
+  const ok=x=>/^\d{4}-\d{2}$/.test(x);let ini=ok(a)?a:b,fin=ok(b)?b:a;if(!ok(ini))return out;if(ini>fin)[ini,fin]=[fin,ini];
+  let y=+ini.slice(0,4),m=+ini.slice(5,7)-1;if(m<1){m=12;y--}
+  while(out.length<12){out.push({anio:y,mes:m});if(`${y}-${String(m).padStart(2,'0')}`>=fin)break;m++;if(m>12){m=1;y++}}
+  return out.slice(-5);
+}
 async function asgEnvRevisar(){
   if(_asgEnvCorriendo||!asgEnvActivo()||!App.currentUser)return;
-  const api=window.gimEscritorio.asignar,anio=asgHoy().getFullYear(),yy=String(anio).slice(-2),desde=asgEnvDesde(),hechos=asgEnvHechos();
-  const pend=App.offers.filter(o=>(o.estado==='Enviada'||o.vendida)&&!hechos[o.id]&&new RegExp('GIM-C-\\d+-'+yy+'\\b','i').test(o.numero||'')&&asgEnvFecha(o)>=desde).slice(0,10);
+  const api=window.gimEscritorio.asignar,hoyA=asgHoy().getFullYear(),desde=asgEnvDesde(),hechos=asgEnvHechos();
+  // Ofertas de este año y del anterior (en enero todavía se envían ofertas numeradas el año pasado)
+  const yys=[String(hoyA).slice(-2),String(hoyA-1).slice(-2)];
+  // Las que quedaron «Revisar a mano» se vuelven a intentar una vez al día durante 15 días (p. ej. si luego se agregó la fila en SOLICITUDES)
+  const reintento=h=>h&&h.res==='revisar'&&(!h.v2||Date.now()-new Date(h.cuando).getTime()>=864e5);
+  const pend=App.offers.filter(o=>(o.estado==='Enviada'||o.vendida)&&(!hechos[o.id]||reintento(hechos[o.id])&&asgEnvFecha(o)>=asgIso(new Date(Date.now()-15*864e5)))&&yys.includes((/GIM-C-\d+-(\d{2})\b/i.exec(o.numero||'')||[])[1])&&asgEnvFecha(o)>=desde).slice(0,10);
   if(!pend.length)return;
   _asgEnvCorriendo=true;
+  const parejas=[],enEsta=new Set();
   try{
-    const c=await api.leerControl(anio);if(!c.ok)return;
-    const mapa=asgMapaControl(asgWb(c.base64)),cacheSol={};
+    const mapas={},cacheSol={};
+    const mapaDe=async anio=>{if(!(anio in mapas)){const c=await api.leerControl(anio);mapas[anio]=c.ok?asgMapaControl(asgWb(c.base64)):null}return mapas[anio]};
+    const filasDe=async(anio,mes)=>{const k=anio+'-'+mes;if(!(k in cacheSol)){const x=await api.leerSolicitudes(anio,mes);cacheSol[k]=x.ok?asgFilasSolic(asgWb(x.base64)).map(f=>({...f,anio,mes})):null}return cacheSol[k]};
     for(const o of pend){
-      const fecha=asgEnvFecha(o),n=parseInt((/GIM-C-(\d+)-/i.exec(o.numero)||[])[1],10),act=getActNum(o.numero)>0;
-      // CONTROL: solo ofertas nuevas (las ACT no tienen fila propia)
-      let ctrl=null,ctrlYa=false;
-      if(!act){const filas=(mapa.get(n)||[]).filter(x=>x.cliente);const f=filas.length===1?filas[0]:filas.find(x=>asgNorm(x.cliente)===asgNorm(o.cliente));
-        if(f&&(f.envio===null||f.envio===undefined||f.envio===''))ctrl={hoja:f.hoja,fila:f.fila,num:n,valores:{D:'GENERADA',F:fecha}};
-        else if(f)ctrlYa=true}
-      // SOLICITUDES: archivo del mes en que se asignó
-      const mes=Number(String(o.fechaRecepcion||o.created||'').slice(5,7));let sol=null,notaSol='',solYa=false;
-      if(mes>=1&&mes<=12){
-        if(!(mes in cacheSol)){const s=await api.leerSolicitudes(anio,mes);cacheSol[mes]=s.ok?asgFilasSolic(asgWb(s.base64)):null}
-        const filas=cacheSol[mes];
-        if(!filas)notaSol='no se encontró el archivo de solicitudes de ese mes';
-        else{const f=asgBuscarSolic(o,filas);
-          if(f==='AMBIGUA')notaSol='hay varias filas posibles en solicitudes';
-          else if(!f){const ya=asgBuscarSolic(o,filas,true);if(ya&&ya!=='AMBIGUA')solYa=true;else notaSol='no se encontró su fila en solicitudes'}
-          else{const val={R:fecha};if(f.entrega)val.T=fecha<=f.entrega?'CUMPLIDO':'NO CUMPLIDO';else notaSol='la fecha de entrega no es una fecha válida: estado sin calcular';
-            sol={mes,fila:f.fila,cliente:f.cliente,valores:val}}}
-      }
+      if(enEsta.has(sid(o.id)))continue;
+      // Oferta en conjunto: se registra cuando las dos partes estén enviadas, con la fecha del último envío
+      const par=ofPareja(o);
+      if(par&&!(par.estado==='Enviada'||par.vendida))continue;
+      if(par){enEsta.add(sid(par.id));parejas.push([o,par])}
+      const fecha=par?[asgEnvFecha(o),asgEnvFecha(par)].sort().pop():asgEnvFecha(o),n=parseInt((/GIM-C-(\d+)-/i.exec(o.numero)||[])[1],10),act=getActNum(o.numero)>0;
+      const anioOf=2000+Number((/GIM-C-\d+-(\d{2})\b/i.exec(o.numero)||[])[1]);
+      // CONTROL (del año del número): solo ofertas nuevas (las ACT no tienen fila propia)
+      let ctrl=null,ctrlYa=false,ctrlNota='no se encontró su fila en CONTROL';
+      if(!act){const mapa=await mapaDe(anioOf);if(!mapa)ctrlNota='no se pudo leer el CONTROL '+anioOf;
+        if(mapa){const filas=(mapa.get(n)||[]).filter(x=>x.cliente);const f=filas.length===1?filas[0]:filas.find(x=>asgNorm(x.cliente)===asgNorm(o.cliente));
+          if(f&&(f.envio===null||f.envio===undefined||f.envio===''))ctrl={hoja:f.hoja,fila:f.fila,num:n,valores:{D:'GENERADA',F:fecha}};
+          else if(f)ctrlYa=true}}
+      // SOLICITUDES: se busca en los archivos de los meses entre la asignación y el envío
+      let sol=null,notaSol='',solYa=false;const filas=[],faltan=[];
+      for(const x of asgEnvMeses(o,fecha)){const fs=await filasDe(x.anio,x.mes);if(fs)filas.push(...fs);else faltan.push(ASG_MESES[x.mes-1].toLowerCase()+' '+x.anio)}
+      if(!filas.length)notaSol='no se encontró el archivo de solicitudes'+(faltan.length?' ('+faltan.join(', ')+')':'');
+      else{const f=asgBuscarSolic(o,filas,true);
+        if(f==='AMBIGUA')notaSol='hay varias filas posibles en solicitudes';
+        else if(!f)notaSol='no se encontró su fila en solicitudes'+(faltan.length?' (no se pudo leer '+faltan.join(', ')+')':'');
+        else{
+          const val={},yaR=!(f.enviada===null||f.enviada===undefined||f.enviada==='');
+          const envio=yaR?asgFechaCelda(f.enviada):fecha;if(!yaR)val.R=fecha;
+          const entrega=asgFechaCelda(f.entregaRaw);
+          if(!f.estado){
+            if(!entrega)notaSol=`la FECHA DE ENTREGA de la fila ${f.fila} está mal escrita (${String(f.entregaRaw??'vacía')}): CUMPLIDO sin calcular`;
+            else if(!envio)notaSol=`la FECHA DE ENVÍO de la fila ${f.fila} está mal escrita: CUMPLIDO sin calcular`;
+            else val.T=envio<=entrega?'CUMPLIDO':'NO CUMPLIDO';
+          }
+          if(Object.keys(val).length)sol={anio:f.anio,mes:f.mes,fila:f.fila,cliente:f.cliente,valores:val};else if(!notaSol)solYa=true;
+        }}
       const cuando=new Date().toISOString();
       if(!ctrl&&!sol){
         const ya=(act||ctrlYa)&&(solYa||!notaSol);
         hechos[o.id]=ya?{cuando,numero:o.numero,res:'ok',detalle:'ya estaba registrado en los Excel'}
-          :{cuando,numero:o.numero,res:'revisar',detalle:[!act&&!ctrlYa?'no se encontró su fila en CONTROL':'',notaSol].filter(Boolean).join('; ')||'nada que registrar'};
+          :{cuando,numero:o.numero,res:'revisar',detalle:[!act&&!ctrlYa?ctrlNota:'',notaSol].filter(Boolean).join('; ')||'nada que registrar'};
         continue;
       }
-      if(!act&&!ctrl&&!ctrlYa)notaSol=['no se encontró su fila en CONTROL',notaSol].filter(Boolean).join('; ');
-      const r=await api.registrarEnvio({anio,control:ctrl,solic:sol});
-      if(r.ok){App.asgEnvUltimoError='';
-        const partes=[];if(r.control)partes.push('CONTROL fila '+r.control.fila);if(r.solic)partes.push('SOLICITUDES fila '+r.solic.fila);
-        hechos[o.id]={cuando,numero:o.numero,res:notaSol?'parcial':'ok',detalle:(partes.join(' · ')||'ya estaba registrado')+(notaSol?' — '+notaSol:'')};
-        if(partes.length)toast('📤 Envío registrado en los Excel: '+o.numero,'ok');
-      }else if(['BLOQUEADO','EXCEL_OCUPADO','TIEMPO','OCUPADO','SIN_ACCESO'].includes(r.codigo)){
-        App.asgEnvUltimoError=`${o.numero}: ${ASG_ERR_ESCRITURA[r.codigo]||r.codigo} (se reintentará)`;break;
-      }else hechos[o.id]={cuando,numero:o.numero,res:'revisar',detalle:(ASG_ERR_ESCRITURA[r.codigo]||r.codigo||'error')+(r.detalle?' · '+r.detalle:'')};
+      if(!act&&!ctrl&&!ctrlYa)notaSol=[ctrlNota,notaSol].filter(Boolean).join('; ');
+      // Un solo llamado si CONTROL y SOLICITUDES son del mismo año; si no, uno por cada archivo
+      const llamados=sol&&ctrl&&sol.anio!==anioOf?[{anio:anioOf,control:ctrl,solic:null},{anio:sol.anio,control:null,solic:sol}]:[{anio:sol?sol.anio:anioOf,control:ctrl,solic:sol}];
+      const partes=[];let fallo=null,reintentar=false;
+      for(const d of llamados){const r=await api.registrarEnvio(d);
+        if(r.ok){if(r.control)partes.push('CONTROL fila '+r.control.fila);if(r.solic)partes.push('SOLICITUDES fila '+r.solic.fila+(sol&&sol.valores.T?' ('+sol.valores.T+')':''))}
+        else if(['BLOQUEADO','EXCEL_OCUPADO','TIEMPO','OCUPADO','SIN_ACCESO'].includes(r.codigo)){App.asgEnvUltimoError=`${o.numero}: ${ASG_ERR_ESCRITURA[r.codigo]||r.codigo} (se reintentará)`;reintentar=true;break}
+        else fallo=(ASG_ERR_ESCRITURA[r.codigo]||r.codigo||'error')+(r.detalle?' · '+r.detalle:'')}
+      if(reintentar)break;
+      App.asgEnvUltimoError='';
+      if(fallo&&!partes.length)hechos[o.id]={cuando,numero:o.numero,res:'revisar',detalle:fallo};
+      else{hechos[o.id]={cuando,numero:o.numero,res:notaSol||fallo?'parcial':'ok',detalle:(partes.join(' · ')||'ya estaba registrado')+(notaSol||fallo?' — '+[notaSol,fallo].filter(Boolean).join('; '):'')};
+        if(partes.length)toast('📤 Envío registrado en los Excel: '+o.numero,'ok')}
     }
   }catch(err){console.error('asgEnvRevisar',err)}
-  finally{asgEnvGuardar(hechos);_asgEnvCorriendo=false;if(App.view==='asignar'){const el=document.getElementById('asgEnvios');if(el)el.outerHTML=asgEnviosHTML()}}
+  finally{parejas.forEach(([a,b])=>{if(hechos[a.id])hechos[b.id]={...hechos[a.id]}});pend.forEach(o=>{if(hechos[o.id])hechos[o.id].v2=true});asgEnvGuardar(hechos);_asgEnvCorriendo=false;if(App.view==='asignar'){const el=document.getElementById('asgEnvios');if(el)el.outerHTML=asgEnviosHTML()}}
 }
 function asgEnviosHTML(){
   if(!window.gimEscritorio?.asignar?.registrarEnvio)return '<div id="asgEnvios" class="asg-full"></div>';
@@ -13764,6 +13931,8 @@ function fbSnapToOffers(snap){
         created:d.created||'', updated:d.updated||'',
         // Campos opcionales de "Asignar solicitud": solo existen en las ofertas asignadas desde ahí
         ...(d.contacto?{contacto:String(d.contacto)}:{}),...(d.categoria?{categoria:String(d.categoria)}:{}),...(d.referencia?{referencia:String(d.referencia)}:{}),
+        // Oferta en conjunto (opcional): la otra parte
+        ...(d.enConjunto&&typeof d.enConjunto==='object'&&d.enConjunto.id?{enConjunto:{id:String(d.enConjunto.id),nombre:String(d.enConjunto.nombre||'')}}:{}),
         // Marca «Revisada» (opcional)
         ...(d.revisado&&typeof d.revisado==='object'?{revisado:{por:String(d.revisado.por||''),fecha:String(d.revisado.fecha||''),ciclo:Number(d.revisado.ciclo)||0}}:{}),
       };
@@ -13857,6 +14026,8 @@ async function fbSaveOffer(o){
 // Campos nuevos y opcionales: solo se guardan si la oferta los tiene (las antiguas quedan igual)
 function fbCamposOpcionales(o){
   const r={};['contacto','categoria','referencia'].forEach(k=>{if(o&&o[k])r[k]=String(o[k])});
+  // Oferta en conjunto: la otra parte (opcional)
+  if(o&&o.enConjunto&&o.enConjunto.id)r.enConjunto={id:String(o.enConjunto.id),nombre:String(o.enConjunto.nombre||'')};
   // Marca «Revisada» que pone un administrador (solo existe en las ofertas que ya se revisaron)
   if(o&&o.revisado&&typeof o.revisado==='object')r.revisado={por:String(o.revisado.por||''),fecha:String(o.revisado.fecha||''),ciclo:Number(o.revisado.ciclo)||0};
   return r;
