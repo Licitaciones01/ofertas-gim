@@ -890,6 +890,14 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .of-buscar-correo:focus-visible{outline:2px solid var(--accent,#2f6fed);outline-offset:2px}
 .of-bc-ic{font-size:11px;font-weight:600;color:var(--ink3);white-space:nowrap;margin-left:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:0}
 .of-buscar-correo:hover .of-bc-ic{color:var(--ink2)}
+.bs-p{font-size:14px;font-weight:600;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.bs-t{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin:14px 0 4px}
+.bs-c{display:grid;grid-template-columns:16px 86px 1fr auto;gap:8px;align-items:baseline;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--border)}
+.bs-i{font-weight:700}.bs-i.si{color:var(--green)}.bs-i.no{color:var(--red)}
+.bs-k{color:var(--ink2)}.bs-v{overflow-wrap:anywhere;color:var(--ink)}.bs-n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink2);white-space:nowrap}
+.bs-h{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:5px}.bs-h.bs-mal{color:var(--red)}
+.bs-f{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
+.bs-ft{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink2);min-width:0}.bs-ft b{color:var(--ink);font-size:12.5px}.bs-o{overflow-wrap:anywhere}
 .osh-asu{font-size:14px;color:var(--ink);margin-top:8px;font-weight:600;line-height:1.4}
 .osh-desc{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
 .osh-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:14px;padding:13px 14px;background:var(--surface2);border-radius:14px}
@@ -5145,7 +5153,7 @@ function odDetailHTML(){
       <span style="display:flex;gap:6px">${canEdit?`<button class="od-ico" id="odEdit" title="Editar">✎</button>`:''}${isAdmin?`<button class="od-ico od-ico-del" id="odDel" title="Eliminar oferta">🗑</button>`:''}<button class="od-ico" id="odClose" title="Cerrar">✕</button></span>
     </div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;color:var(--ink3);text-transform:uppercase;margin-top:8px">${e((o.cliente||'—').toUpperCase())} ${tierBadge(o.cliente)}</div>
-    <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;margin-top:3px">${o.asunto&&window.gimEscritorio&&window.gimEscritorio.outlook?`<button type="button" class="of-buscar-correo" data-buscarcorreo="${e(o.asunto)}" title="Buscar en Outlook los correos con este asunto">${e(o.asunto)} <span class="of-bc-ic">✉ Buscar en Outlook</span></button>`:e(o.asunto||'Sin asunto')}</div>
+    <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;margin-top:3px">${o.asunto&&window.gimEscritorio&&window.gimEscritorio.outlook?`<button type="button" class="of-buscar-correo" data-buscarcorreo="${e(o.asunto)}" title="Buscar en Outlook los correos con este asunto">${e(o.asunto)} <span class="of-bc-ic">✉ Buscar en Outlook</span></button>`:e(o.asunto||'Sin asunto')}${solBuscarOk()?` <button type="button" class="of-buscar-correo" data-buscarsolic="${e(sid(o.id))}" title="Abrir el Excel de SOLICITUDES en la fila de esta oferta (solo lectura)"><span class="of-bc-ic">📋 Buscar en Control solicitudes</span></button>`:''}</div>
     <div class="dz-rot">${dzEstado(o)}${dzPrio(o,plbl)}${vl!=='—'?`<span class="od-prio" style="color:${vc};background:${vc}1a">${vl}</span>`:''}</div>
   </div>
   <div class="od-detail-body">
@@ -12711,30 +12719,17 @@ function asgFechaCelda(v){
   const f=new Date(y,mo-1,d);if(f.getMonth()!==mo-1)return '';
   return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 }
-// Busca la fila de SOLICITUDES de la oferta (ese archivo no tiene el número de oferta).
-// La clave es el asunto (o "ACTUALIZACION OFERTA n" en las ACT), más el cliente o el licitador:
-// así la encuentra aunque el correo diga "RV:", el cliente esté escrito distinto o la haya hecho otra persona.
+// Busca la fila de SOLICITUDES de la oferta para ESCRIBIR en ella (envío, cancelada, detención) y para el revisor.
+// Misma comparación que «Buscar en Control solicitudes» (solEvaluar), y siempre debe coincidir el cliente o el licitador.
+// Si no hay una fila clara, no se escoge ninguna: null o 'AMBIGUA'.
 function asgBuscarSolic(o,filas,incluirEnviadas){
-  const n=(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1],act=getActNum(o.numero);
-  const lics=[o.responsable,o.licitador2].filter(Boolean).map(x=>String(x).split(/\s+/).filter(Boolean)).map(t=>[asgNorm(t[0]),asgNorm(t[1]||'')]);
-  const oc=asgNorm(o.cliente),sa=asgNorm(asgSinRV(o.asunto));
-  const cand=[];
-  filas.forEach(f=>{
-    const vacia=f.enviada===null||f.enviada===undefined||f.enviada==='';
-    if(!incluirEnviadas&&!vacia)return;
-    const fc=asgNorm(f.cliente),g=asgNorm(f.asignada),u=asgNorm(asgSinRV(f.obs));
-    const cli=!!fc&&!!oc&&(fc===oc||fc.includes(oc)||oc.includes(fc));
-    const lic=lics.some(([a,b])=>a&&g.includes(a)&&(!b||g.includes(b)));
-    let asu=false;
-    if(act>0){const m=n&&/ACTUALIZ|ACTUALIC/.test(u)?new RegExp(n+'(?!\\d)(ACT(\\d+))?').exec(u):null;asu=!!m&&(!m[2]||Number(m[2])===act)}
-    else asu=sa.length>=6&&!!u&&(u.startsWith(sa.slice(0,25))||sa.startsWith(u.slice(0,25)));
-    if(asu&&(cli||lic))cand.push({f,p:(cli?1:0)+(lic?1:0)+(vacia?0.5:0)});
-  });
-  if(!cand.length)return null;
-  const best=Math.max(...cand.map(x=>x.p)),c=cand.filter(x=>x.p===best).map(x=>x.f);
-  if(c.length===1)return c[0];
-  const mismoDia=c.filter(f=>f.registro&&f.registro===String(o.fechaRecepcion||'').slice(0,10));
-  return mismoDia.length===1?mismoDia[0]:'AMBIGUA';
+  const vacia=f=>f.enviada===null||f.enviada===undefined||f.enviada==='';
+  // Una fila que ya tiene un envío de otra fecha (más de 3 días de diferencia) es de otra solicitud
+  const env=asgEnvFecha(o),deOtro=f=>{const x=vacia(f)?'':asgFechaCelda(f.enviada);return !!env&&!!x&&solLejos(x,env)>3};
+  const c=solEvaluar(o,incluirEnviadas?filas:filas.filter(vacia)).filter(x=>x.bien&&(x.cli||x.lic)&&!deOtro(x.f)).map(x=>({f:x.f,p:x.pts+(vacia(x.f)?0.5:0)}));
+  if(!c.length)return null;
+  const max=Math.max(...c.map(x=>x.p)),top=c.filter(x=>x.p>=max-0.1);
+  return top.length===1?top[0].f:'AMBIGUA';
 }
 function asgEnvProgramar(ms){
   if(!asgEnvActivo())return;
@@ -12750,6 +12745,138 @@ function asgEnvMeses(o,fecha){
   while(out.length<12){out.push({anio:y,mes:m});if(`${y}-${String(m).padStart(2,'0')}`>=fin)break;m++;if(m>12){m=1;y++}}
   return out.slice(-5);
 }
+// ── Buscar en Control solicitudes (solo administradores, app de escritorio) ──
+// SOLICITUDES no tiene el número de la oferta. Se compara el asunto completo con OBSERVACIONES (en las ACT,
+// «ACTUALIZACION OFERTA n») y además debe coincidir el cliente, el licitador o la fecha de recepción.
+// OJO con las ACT: en el Excel la primera va sin número y la segunda dice «ACT 1», así que ese número casi siempre va
+// uno atrás del de la app (medido en 2026: 52 filas corridas y 11 iguales). Por eso las ACT se reconocen por la FECHA:
+// la fila es de la ACT cuya recepción está más cerca de la fecha de registro (máximo 10 días).
+// Se abre sola únicamente si hay una fila clara; si no, se dice qué se buscó, qué no coincidió y se muestran las parecidas.
+// Solo lee; el Excel se abre en solo lectura.
+function solBuscarOk(){return asgDisponible()&&!!window.gimEscritorio.asignar.abrirSolicitud}
+function solPalabras(t){return new Set(asgMayus(asgSinRV(t)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^A-Z0-9]+/).filter(w=>w.length>=3&&!/^(DEL|LOS|LAS|PARA|POR|CON|UNA|OFERTA|SOLICITUD|COTIZACION)$/.test(w)))}
+// Las mismas observaciones se comparan con muchas ofertas: se guardan sus palabras
+const _solPal=new Map();
+function solPalabrasFila(t){let p=_solPal.get(t);if(!p){if(_solPal.size>6000)_solPal.clear();p=solPalabras(t);_solPal.set(t,p)}return p}
+function solNums(o){return {act:getActNum(o.numero),n:(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1]||''}}
+function solLics(o){return [o.responsable,o.licitador2,o.enConjunto&&o.enConjunto.nombre].filter(Boolean)}
+function solLejos(a,b){return /^\d{4}-\d{2}-\d{2}$/.test(a)&&/^\d{4}-\d{2}-\d{2}$/.test(b)?Math.abs(new Date(a)-new Date(b))/864e5:Infinity}
+function solEvaluar(o,filas){
+  const {act,n}=solNums(o),lics=solLics(o).map(x=>String(x).split(/\s+/).filter(Boolean).slice(0,2).map(asgNorm));
+  const oc=asgNorm(o.cliente),fr=x=>String(x.fechaRecepcion||'').slice(0,10),rec=fr(o),env=asgEnvFecha(o),sa=asgNorm(asgSinRV(o.asunto)),mias=solPalabras(o.asunto);
+  const cod=getProyectoCodigo(o.numero),otras=act?App.offers.filter(x=>!x._deleted&&getProyectoCodigo(x.numero)===cod&&getActNum(x.numero)>0&&getActNum(x.numero)!==act):[];
+  return filas.map(f=>{
+    const fc=asgNorm(f.cliente),g=asgNorm(f.asignada),u=asgNorm(asgSinRV(f.obs)),esAct=/ACTUALI[ZC]/.test(u);
+    const cli=!!fc&&!!oc&&(fc===oc||fc.includes(oc)||oc.includes(fc)),lic=lics.some(p=>p.length&&p.every(x=>x&&g.includes(x)));
+    const fe=asgFechaCelda(f.enviada),dia=!!rec&&f.registro===rec,envio=!!env&&fe===env;
+    // sim: cuánto se parece el asunto (1 = igual). asu: mismo asunto (o misma oferta actualizada). bien: es la fila de esta oferta
+    let sim=0,asu=false,bien=false,pts=(cli?1:0)+(lic?1:0)+(envio?1:0);
+    if(act){
+      const m=n&&esAct?new RegExp('(?:^|\\D)'+n+'(?!\\d)(ACT(\\d+))?').exec(u):null,k=m&&m[2]?+m[2]:null;
+      asu=!!m;
+      if(m&&(k===null||k===act||k===act-1)){
+        const d=solLejos(f.registro,rec),deOtra=!!fe&&!envio&&otras.some(x=>asgEnvFecha(x)===fe);
+        bien=d<=10&&!deOtra&&!otras.some(x=>{const r=solLejos(f.registro,fr(x));return r<d||(r===d&&!envio)});
+        if(bien)pts+=3-d*0.2;
+      }
+      if(!asu&&n&&u.includes(n))sim=0.7;
+    }else if(sa&&u&&!esAct){
+      if(sa===u)sim=1;
+      else if((sa.startsWith(u)||u.startsWith(sa))&&Math.min(sa.length,u.length)>=Math.max(15,Math.min(40,Math.max(sa.length,u.length)*0.6)))sim=0.98;
+      else if(mias.size){const suyas=solPalabrasFila(f.obs);let c=0;suyas.forEach(w=>{if(mias.has(w))c++});const men=Math.min(mias.size,suyas.size);sim=men>=3?c/men*0.95:men?c/Math.max(mias.size,suyas.size)*0.5:0}
+      asu=bien=sa.length>=6&&sim>=0.8;pts+=(asu?sim:0)+(dia?1:0);
+    }
+    return {f,asu,bien,cli,lic,dia,sim,pts};
+  });
+}
+function solMeses(o){
+  const hoy=asgIso(asgHoy()),r=String(o.fechaRecepcion||o.created||'').slice(0,10),base=/^\d{4}-\d{2}/.test(r)&&r<=hoy?r:hoy;
+  const y=+base.slice(0,4),m=+base.slice(5,7),k=(a,b)=>({anio:a,mes:b}),tope=+hoy.slice(0,4)*12+(+hoy.slice(5,7));
+  const cerca=[m===1?k(y-1,12):k(y,m-1),k(y,m),m===12?k(y+1,1):k(y,m+1)].filter(x=>x.anio*12+x.mes<=tope);
+  const resto=[];for(let i=1;i<=12;i++)if(y*12+i<=tope&&!cerca.some(x=>x.anio===y&&x.mes===i))resto.push(k(y,i));
+  // Si la fecha de recepción es de otro año que el del número, también los meses del año del número
+  const yn=2000+Number((/GIM-C-\d+-(\d{2})\b/i.exec(o.numero||'')||[])[1]);
+  if(yn&&yn!==y)for(let i=1;i<=12;i++)if(yn*12+i<=tope&&!cerca.some(x=>x.anio===yn&&x.mes===i))resto.push(k(yn,i));
+  return {base:k(y,m),cerca,resto};
+}
+function solMesTxt(x){return ASG_MESES[x.mes-1].toLowerCase()+' '+x.anio}
+async function solAbrir(x){
+  const r=await window.gimEscritorio.asignar.abrirSolicitud(x);
+  if(r&&r.ok){
+    if(!x.fila)toast(`📋 Solicitudes de ${solMesTxt(x)}${r.soloLectura?' (solo lectura)':''}`,'ok');
+    else if(r.cambio)toast(`Se abrió la fila ${x.fila} de ${solMesTxt(x)}, pero ahora tiene otro cliente: alguien movió las filas. Revísala.`,'err');
+    else if(r.oculta)toast(`Está en la fila ${x.fila} de ${solMesTxt(x)}, pero un filtro del Excel la tiene oculta.`,'err');
+    else toast(`📋 Fila ${x.fila} de ${solMesTxt(x)}${r.soloLectura?' (solo lectura)':''}`,'ok');
+    return true;
+  }
+  const c=r&&r.codigo;
+  toast('No se abrió el Excel: '+({SIN_EXCEL:'no se encontró Excel en este PC.',OCUPADO:'ya se está abriendo.',ERROR:'Excel dio un error al abrirlo.',PARAMETRO:'la fila no es válida.'}[c]||ASG_ERR_ESCRITURA[c]||'error desconocido.'),'err');
+  return false;
+}
+async function solBuscar(o){
+  const api=window.gimEscritorio.asignar,M=solMeses(o),leidos=[],fallas=[];let ev=[];
+  const leer=async ms=>{
+    const rs=await Promise.all(ms.map(x=>api.leerSolicitudes(x.anio,x.mes).catch(()=>({ok:false,codigo:'ERROR'}))));
+    rs.forEach((r,i)=>{let fs=null;if(r&&r.ok){try{fs=asgFilasSolic(asgWb(r.base64))}catch(_){}}
+      if(fs){leidos.push(ms[i]);ev=ev.concat(solEvaluar(o,fs.map(f=>({...f,anio:ms[i].anio,mes:ms[i].mes}))))}
+      else fallas.push({...ms[i],txt:ASG_ERRORES[r&&r.codigo]||'No se pudo leer'})});
+  };
+  // Primero los meses cercanos a la recepción; si no aparece, el resto del año
+  const buenas=()=>ev.filter(x=>x.bien&&(x.cli||x.lic||x.dia));
+  await leer(M.cerca);if(!buenas().length&&M.resto.length)await leer(M.resto);
+  const b=buenas(),max=Math.max(0,...b.map(x=>x.pts)),top=b.filter(x=>x.pts>=max-0.1).sort((p,q)=>q.pts-p.pts);
+  const val=x=>(x.asu?3:x.sim*3)+(x.cli?0.5:0)+(x.lic?0.5:0)+(x.dia?0.5:0);
+  const cerca=b.length?[]:ev.filter(x=>x.asu||x.sim>=0.35).sort((p,q)=>val(q)-val(p)).slice(0,6);
+  return {ev,top,cerca,leidos,fallas,base:M.base};
+}
+function solPorque(o,R){
+  const {act,n}=solNums(o),asu=asgSinRV(o.asunto),na=R.ev.filter(x=>x.asu).length,par=R.cerca.length;
+  if(!R.leidos.length)return 'No se pudo leer ningún Excel de SOLICITUDES, así que no hubo dónde buscar: '+(R.fallas[0]?R.fallas[0].txt:'')+'.';
+  if(!R.ev.length)return 'Los Excel que se leyeron no tienen filas llenas.';
+  if(na&&act)return `«ACTUALIZACION OFERTA ${n}» sí aparece en ${na} fila${na!==1?'s':''}, pero ninguna se puede asegurar que sea la ACT ${act}: la FECHA DE REGISTRO no es cercana a la recepción${/^\d{4}-\d{2}-\d{2}$/.test(String(o.fechaRecepcion||'').slice(0,10))?' ('+asgDmy(String(o.fechaRecepcion).slice(0,10))+')':''} o corresponde a otra ACT.`;
+  if(na)return `El asunto sí aparece en ${na} fila${na!==1?'s':''}, pero con otro cliente, otro licitador y otra fecha.`;
+  if(act)return n?`No se encontró «ACTUALIZACION OFERTA ${n}» en la columna OBSERVACIONES.`:'La oferta no tiene número GIM-C, y las actualizaciones se buscan por ese número.';
+  if(!asu)return 'La oferta no tiene asunto en la app, y sin asunto no se puede buscar.';
+  if(asgNorm(asu).length<6)return `El asunto «${asu}» es muy corto para buscarlo con seguridad.`;
+  return `No se encontró el asunto «${asu}» en la columna OBSERVACIONES.`+(par?' Solo hay filas parecidas.':'');
+}
+function solModal(o,R){
+  const {act,n}=solNums(o),varias=R.top.length>1,lista=varias?R.top:R.cerca;
+  const cu=k=>R.ev.filter(x=>x[k]).length,lin=(t,v,c)=>`<div class="bs-c"><span class="bs-i ${c?'si':'no'}">${c?'✓':'✕'}</span><span class="bs-k">${t}</span><span class="bs-v">${v?'«'+e(v)+'»':'la oferta no lo tiene'}</span><span class="bs-n">${c?`${fmtNum(c)} fila${c!==1?'s':''}`:'ninguna fila'}</span></div>`;
+  const lic=solLics(o).join(' / '),rec=String(o.fechaRecepcion||'').slice(0,10);
+  const orden=R.leidos.slice().sort((a,b)=>a.anio*12+a.mes-b.anio*12-b.mes);
+  const fila=(x,i)=>`<div class="bs-f"><div class="bs-ft"><b>${e(solMesTxt(x.f))} · fila ${x.f.fila}</b><span>${e(x.f.cliente)} · ${e(x.f.asignada||'sin asignar')}${x.f.registro?' · '+asgDmy(x.f.registro):''}</span><span class="bs-o">${e(x.f.obs||'sin observaciones')}</span></div><button class="btn btn-outline btn-sm" data-bsf="${i}">Abrir</button></div>`;
+  const m=showModal('📋 Control solicitudes — '+(o.numero||'SIN Nº'),`
+    <div class="bs-p">${varias?`Hay ${R.top.length} filas que coinciden igual de bien. Escoge cuál abrir:`:e(solPorque(o,R))}</div>
+    ${varias||!R.leidos.length?'':`<div class="bs-t">Qué se buscó</div>
+    ${act?lin('Actualización',n?`ACTUALIZACION OFERTA ${n}`:'',cu('asu')):lin('Asunto',asgSinRV(o.asunto),cu('asu'))}${lin('Cliente',o.cliente,cu('cli'))}${lin('Licitador',lic,cu('lic'))}${lin('Recepción',/^\d{4}-\d{2}-\d{2}$/.test(rec)?asgDmy(rec):'',cu('dia'))}
+    <div class="bs-h">${act?'La fila se abre sola cuando dice la actualización de esta oferta y su FECHA DE REGISTRO es la más cercana a la recepción (máximo 10 días). El número de ACT del Excel no se usa porque suele ir uno atrás del de la app.':'La fila se abre sola cuando coincide el asunto (columna OBSERVACIONES) y además el cliente, el licitador o la fecha de recepción (FECHA DE REGISTRO).'}</div>
+    <div class="bs-t">Dónde se buscó</div>
+    <div class="bs-h">${orden.length?e(orden.map(solMesTxt).join(', '))+` · ${fmtNum(R.ev.length)} filas`:'En ningún archivo'}</div>
+    ${[...new Set(R.fallas.map(x=>x.txt))].map(t=>`<div class="bs-h bs-mal">Sin leer (${e(t)}): ${e(R.fallas.filter(x=>x.txt===t).map(solMesTxt).join(', '))}</div>`).join('')}
+    ${lista.length?`<div class="bs-t">Las más parecidas</div>`:''}`}
+    ${lista.map(fila).join('')}
+    <div style="margin-top:14px"><button class="btn btn-outline" id="bsMes">Abrir el Excel de ${e(solMesTxt(R.base))}</button></div>`);
+  m.ov.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-bsf],#bsMes');if(!b||b.disabled)return;
+    const x=b.id==='bsMes'?{...R.base,fila:0}:(f=>({anio:f.anio,mes:f.mes,fila:f.fila,cliente:f.cliente}))(lista[+b.dataset.bsf].f);
+    b.disabled=true;const ok=await solAbrir(x);b.disabled=false;if(ok)m.close();
+  });
+}
+let _solBuscando=false;
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-buscarsolic]');if(!b)return;
+  ev.preventDefault();ev.stopPropagation();
+  if(!solBuscarOk()||_solBuscando)return;
+  const o=App.offers.find(x=>sid(x.id)===b.dataset.buscarsolic);if(!o)return;
+  _solBuscando=true;toast('Buscando en Control solicitudes…');
+  try{
+    const R=await solBuscar(o);
+    if(R.top.length===1){const f=R.top[0].f;await solAbrir({anio:f.anio,mes:f.mes,fila:f.fila,cliente:f.cliente})}
+    else solModal(o,R);
+  }catch(_){toast('No se pudo buscar en Control solicitudes','err')}
+  finally{_solBuscando=false}
+},true);
 async function asgEnvRevisar(){
   if(_asgEnvCorriendo||!asgEnvActivo()||!App.currentUser)return;
   const api=window.gimEscritorio.asignar,hoyA=asgHoy().getFullYear(),desde=asgEnvDesde(),hechos=asgEnvHechos();
