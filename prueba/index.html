@@ -2075,7 +2075,8 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
   .tb-bell:hover{border-color:var(--border2)}
   .tb-rate{height:34px;border-radius:5px;background:var(--surface)}
   .page-body{padding:28px 28px 40px}
-  .view-in{animation:dzEntra .32s var(--dz-e) both}
+  /* backwards (no both): al terminar no debe quedar transform, o los paneles fijos (Carga) se mueven con la lista */
+  .view-in{animation:dzEntra .32s var(--dz-e) backwards}
   .ph-title{font-weight:600;letter-spacing:-.01em;line-height:1.2}
   .ph-sub{font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;letter-spacing:0;color:var(--ink2);margin-top:6px}
   /* piezas comunes */
