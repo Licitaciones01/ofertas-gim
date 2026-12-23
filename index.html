@@ -1492,6 +1492,63 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
   .ak-sugs{grid-template-columns:1fr}
   .ak-chip,.ak-hchip{min-height:44px;padding:11px 16px;font-size:13px}
 }
+/* Consultas: filtros que se ven y se cambian */
+.cq{max-width:none}
+.cq .ak-search{position:relative}
+.cq-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh-md);padding:5px;max-width:560px}
+.cq-sug button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:none;background:none;border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.cq-sug button b{font-weight:600}.cq-sug button small{color:var(--ink3);font-size:11px}
+.cq-sug button:hover,.cq-sug button.on{background:var(--macc-soft)}
+.cq-fs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+.cq-fs-l,.cq-f-n{font-size:12px;color:var(--ink3)}
+.cq-f{display:inline-flex;align-items:center;background:var(--macc-soft);border-radius:9px;max-width:100%}
+.cq-f-t{border:none;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--macc-ink);padding:8px 2px 8px 12px;text-align:left;min-width:0;overflow-wrap:anywhere}
+button.cq-f-t{cursor:pointer}button.cq-f-t:hover{text-decoration:underline}
+.cq-f-x{border:none;background:none;color:var(--macc-ink);width:30px;height:32px;cursor:pointer;font-size:11px;flex-shrink:0;border-radius:9px}
+.cq-f-x:hover{background:var(--macc);color:#fff}
+.cq-f-mas{border:1px dashed var(--border2);background:none;border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.cq-f-mas:hover{border-color:var(--macc);color:var(--macc-ink)}
+.cq-ed{display:flex;flex-wrap:wrap;gap:9px;align-items:center;background:var(--surface2);border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12.5px;color:var(--ink2)}
+.cq-ed label{display:inline-flex;align-items:center;gap:7px}.cq-ed .finput{width:auto;min-width:0}.cq-ed input[type=number]{width:92px}.cq-ed #cqE1[list]{width:260px;max-width:100%}
+.cq-otras{display:inline-flex;gap:9px;flex-wrap:wrap}.cq-otras[hidden],.cq-sug[hidden]{display:none}
+.cq-av{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;line-height:1.45;color:var(--ink2);background:var(--surface2);border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.cq-av.mal{background:var(--amber-bg);color:var(--ink)}
+.cq-av .ak-chip{min-height:32px;padding:5px 12px}
+.cq-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.cq-ac{display:flex;gap:8px;flex-wrap:wrap}
+.cq-cero{font-size:13px;color:var(--ink2);padding:18px 0}
+.cq-tw{margin-top:14px}
+.cq-th{border:none;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;white-space:nowrap}.cq-th:hover{color:var(--macc-ink)}
+.cq-tbl tr[data-oid],.cq-tbl tr[data-cqfila]{cursor:pointer}.cq-tbl tbody tr:hover,.cq-tbl tbody tr:focus-visible{background:var(--surface2)}
+.cq-num,.cq-v,.cq-num a{font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap}.cq-num a{color:var(--blue);text-decoration:none}.cq-num a:hover{text-decoration:underline}
+.cq-tbl td.cq-v{text-align:right}.cq-cmp td.cq-v{text-align:center}
+.cq-as{max-width:min(340px,15vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cq-est{border:1px solid;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.cq-grp .ak-row-bar{height:5px;margin-top:5px;max-width:260px}
+.cq-mas{width:100%;margin-top:10px}
+.cq-t{margin:20px 0 8px}
+.cq-lsts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.cq-lst{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.cq-lst:hover{border-color:var(--macc);background:var(--macc-soft)}
+.cq-lst span{align-self:end}.cq-lst small{align-self:start}
+.cq-lst b{grid-row:1/3;font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;min-width:1.6em}
+.cq-lst span{font-size:13px;font-weight:600}.cq-lst small{font-size:11px;color:var(--ink3)}
+.cq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px}
+.cq-como{background:var(--surface2);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--ink2);scroll-margin-top:12px}
+.cq-como-h{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);font-size:14px}
+.cq-como ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px 28px;margin-top:10px}
+.cq-como h4{margin:0 0 3px;font-size:13px;font-weight:700;color:var(--ink)}.cq-como p{margin:0 0 4px;max-width:70ch;overflow-wrap:anywhere}
+.cq-como-m{margin-top:14px}.cq-como-m+ol{margin-top:14px}
+.cq-como-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.cq-como .ak-chip{min-height:30px;padding:4px 11px;font-size:12px}.cq-como .ak-chip.on{background:var(--macc);border-color:var(--macc);color:#fff}
+.cq-sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding:9px 12px;background:var(--macc-soft);border-radius:10px;font-size:13px;color:var(--ink);scroll-margin-top:12px}
+@media (max-width:768px){
+  .cq #akGo{justify-content:center;text-align:center}
+  .cq-lsts{grid-template-columns:1fr 1fr}.cq-lst{grid-template-columns:1fr;padding:11px 12px}.cq-lst b{grid-row:auto}
+  .cq-f-t{padding:12px 2px 12px 13px}.cq-f-x{width:40px;height:44px}.cq-f-mas,.cq-th{min-height:44px}
+  .cq-ed .fsel,.cq-ed .finput{font-size:16px;min-height:44px}.cq-ed .btn,.cq-ac .btn{min-height:44px}.cq-cards{grid-template-columns:1fr}
+  .cq-sug button{padding:13px 12px}
+  .cq-como,.cq-sub{scroll-margin-top:72px}.cq-como{padding:13px}.cq-como ol{grid-template-columns:1fr}.cq-como .ak-chip,.cq-como .btn,.cq-sub .btn{min-height:44px}
+}
+/* fin Consultas */
 .pc-per{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:12px;padding:9px 11px;margin-bottom:8px}
 .pc-per-l{font-family:'IBM Plex Mono',monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--ink3)}
 .pc-per-n{font-size:12.5px;font-weight:700;margin-top:1px}
@@ -1904,6 +1961,8 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
 .asg-chip input:checked+span{border-color:var(--blue);background:var(--blue-bg)}
 .asg-chip input:checked+span b,.asg-chip input:checked+span i{color:var(--blue)}
 .asg-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.asg-actg{display:grid;grid-template-columns:minmax(0,220px) 84px 84px;gap:0 14px;margin-top:14px}.asg-actg .fgroup{margin-bottom:8px}
+.asg-actl{display:flex;align-items:baseline;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink2);padding:2px 0;overflow-wrap:anywhere}.asg-actl .asg-dot{position:relative;top:-1px}
 .asg-num-box{padding:18px 20px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
 .asg-num{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.15;overflow-wrap:anywhere}
 .asg-num.vacio{color:var(--ink3)}
@@ -2075,7 +2134,8 @@ html[data-dark] .pc-pi{background:var(--blue-bg)!important;color:var(--blue)!imp
   .tb-bell:hover{border-color:var(--border2)}
   .tb-rate{height:34px;border-radius:5px;background:var(--surface)}
   .page-body{padding:28px 28px 40px}
-  .view-in{animation:dzEntra .32s var(--dz-e) both}
+  /* backwards (no both): al terminar no debe quedar transform, o los paneles fijos (Carga) se mueven con la lista */
+  .view-in{animation:dzEntra .32s var(--dz-e) backwards}
   .ph-title{font-weight:600;letter-spacing:-.01em;line-height:1.2}
   .ph-sub{font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;letter-spacing:0;color:var(--ink2);margin-top:6px}
   /* piezas comunes */
@@ -5149,7 +5209,7 @@ function odDetailHTML(){
   else if(nextEstado[o.estado])footer=`<div class="od-act-row">${backBtn}<button class="od-act-main" id="odMoveNext" data-next="${nextEstado[o.estado]}" style="flex:1">→ Mover a ${nextEstado[o.estado]}</button></div>`;
   return `<div class="od-detail-head">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-      <span style="display:inline-flex;align-items:center;gap:7px"><span class="dz-eb" style="margin:0">Oferta</span><span class="od-id">${e(o.numero||'SIN Nº')}</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px"><span class="dz-eb" style="margin:0">Oferta</span>${ofEnlace(o)?`<a href="#" class="od-id od-id-link offer-link" data-link="${e(o.link||'')}" data-num="${e(o.numero||'')}" title="${ofEnlTit(o)}">${e(o.numero||'SIN Nº')}<span class="od-id-ic">${ofEnlIc(o)}</span></a>`:`<span class="od-id">${e(o.numero||'SIN Nº')}</span>`}</span>
       <span style="display:flex;gap:6px">${canEdit?`<button class="od-ico" id="odEdit" title="Editar">✎</button>`:''}${isAdmin?`<button class="od-ico od-ico-del" id="odDel" title="Eliminar oferta">🗑</button>`:''}<button class="od-ico" id="odClose" title="Cerrar">✕</button></span>
     </div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;color:var(--ink3);text-transform:uppercase;margin-top:8px">${e((o.cliente||'—').toUpperCase())} ${tierBadge(o.cliente)}</div>
@@ -8018,63 +8078,807 @@ const AK_SUG=[
   ['Líneas de negocio',['Salas eléctricas','HVAC','UPS','Tableros','Mantenimiento']],
 ];
 
-function vConsultas(){
-  const q=App.akQ||'';
-  const ans=q?akAnswer(q):null;
-  const hist=App.akHist||[];
-  const kpi=(l,v,c)=>`<div class="ak-kpi"><div class="ak-kpi-n" style="color:${c}">${v}</div><div class="ak-kpi-l">${e(l)}</div></div>`;
-  const row=r=>`<div class="ak-row"><div class="ak-row-top"><span class="ak-row-l">${e(r.label)}</span><span class="ak-row-v">${e(String(r.value))}</span></div>
-    <span class="ak-row-bar"><span style="width:${r.pct||0}%;background:${r.color||'#2563eb'}"></span></span></div>`;
-  return `
-  <div class="ph"><div><div class="ph-title">Consultas</div><div class="ph-sub">Pregúntale a tus datos — respuestas exactas, sin internet</div></div></div>
-  <div class="ak-wrap">
-    <div class="ak-search"><span class="ak-search-ic">⌕</span>
-      <input type="text" id="akInput" placeholder="Ej: ¿cuántas ofertas de salas eléctricas hay?" value="${e(q)}">
-      ${q?`<button class="ak-clear" id="akClear" title="Limpiar">✕</button>`:''}
-      <button class="btn btn-primary btn-sm" id="akGo" style="min-height:38px">Consultar</button>
-    </div>
-    ${hist.length?`<div class="ak-hist">${hist.map(h=>`<button class="ak-hchip" data-akq="${e(h)}">🕘 ${e(h)}</button>`).join('')}</div>`:''}
-    ${ans?`
-      <div class="ak-ans">
-        <div class="ak-ans-hd">
-          <div><div class="ak-ans-t">${e(ans.title)}</div>${ans.sub?`<div class="ak-ans-s">${e(ans.sub)}</div>`:''}</div>
-        </div>
-        ${ans.kpis.length?`<div class="ak-kpis">${ans.kpis.map(([l,v,c])=>kpi(l,v,c)).join('')}</div>`:''}
-        ${ans.rows.length?`<div class="ak-rows">${ans.rows.map(row).join('')}</div>`:''}
-        ${ans.offers.length?`<div class="cg-sec-t">Ofertas (${ans.offers.length}${ans.offers.length>25?' · mostrando 25':''})</div>
-          <div class="ak-offers">${ans.offers.slice(0,25).map(cgOfferCard).join('')}</div>`:''}
-        ${ans.note?`<div class="ak-note">ℹ ${e(ans.note)}</div>`:''}
-      </div>`
-    :`<div class="ak-empty"><div class="ak-empty-ic">💬</div>
-        <div class="ak-empty-t">¿Qué quieres saber?</div>
-        <div class="ak-empty-s">Escribe tu pregunta arriba o toca una sugerencia. Las cifras salen de tus datos reales.</div>
-      </div>`}
-    <div class="ak-sugs">
-      ${AK_SUG.map(([g,qs])=>`<div class="ak-sug-g"><div class="ak-sug-t">${g}</div><div class="ak-sug-c">${qs.map(x=>`<button class="ak-chip" data-akq="${e(x)}">${e(x)}</button>`).join('')}</div></div>`).join('')}
-    </div>
-  </div>`;
+// ══════════════════════════════════════════════════════
+//  CONSULTAS (dic 2026): la pregunta se convierte en filtros que se ven y se pueden cambiar.
+//  Solo lee. Usa repPool(): cada persona consulta únicamente lo que ya puede ver.
+//  Estado: App.cq={q,F,avisos,esp,foco,orden,ver,ed}. F = filtros; las fechas quedan relativas («este mes»).
+// ══════════════════════════════════════════════════════
+const CQ_CAMPOS={recibida:'Recibidas',envio:'Enviadas',venta:'Vendidas',limite:'Fecha límite',cancela:'Canceladas'};
+const CQ_GRUPOS={responsable:'Licitador',comercial:'Comercial',cliente:'Cliente',mes:'Mes',estado:'Estado',categoria:'Categoría',referencia:'Referencia'};
+const CQ_MESES=REP_M.map(m=>akNorm(m));
+// Palabras que de verdad significan lo mismo (lo demás se busca tal como se escribe)
+const CQ_SIN=[['transformador','trafo'],['sala electrica','salas electricas','e-house','ehouse','e house','shelter','cuarto electrico'],['hvac','aire acondicionado','climatizacion'],['variador','vfd'],
+  ['media tension',' mt '],['baja tension',' bt '],['iluminacion','alumbrado','luminaria'],['ccm','centro de control de motores'],['mantenimiento','overhaul'],['ups','ininterrumpida']];
+const CQ_VACIAS=new Set(('a al ante con contra cada como cual cuales cuando cuanta cuantas cuanto cuantos dame de del desde donde e el ella ellos en entre es esa ese eso esta estan estas este esto estos favor fue fueron ha han hasta hay hemos he hacer hizo hicimos hice haber '+
+  'la las le les lista listado listar lo los llevamos llevo lleva mas me mi mis mostrar muestra muestrame mostrame nos nosotros o oferta ofertas ofertado para pero por porfavor proyecto proyectos que quien quienes quiero saber se ser si sin sobre son su sus tal tambien te tenemos tengo tiene tienen todas todo todos total totales '+
+  'tu un una uno unos unas va van vamos ver y ya yo buscar busca busque cliente clientes comercial comerciales licitador licitadores ingeniero ingenieros persona personas equipo gim numero cantidad resumen general estado estados fecha fechas valor valores precio precios monto plata dinero cop pesos usd dolares millones '+
+  'hoy dia dias mes meses semana semanas ano anos vs versus compara comparar comparado comparacion mejor mejores peor peores actual actualmente siguen sigue aun todavia nuestra nuestras nuestro nuestros app realizado realizadas hecho hechas').split(' '));
+// Palabras muy comunes dentro de nombres de empresas: solas no bastan para reconocer un cliente
+const CQ_GENERICAS=new Set('colombia colombiano ingenieria ingenieros sistemas systems system sistem soluciones solution solutions electric electrica electricos electricas energy energia grupo group sas ltda global universidad nacional servicio servicios control controles instrumentos desarrollos desarollos integrales process smart power consulting consorcio proyectos union temporal domotica prime latam mining facilities pueblo viejo cota droup hidraulica computo drive luis antioquia top'.split(' '));
+
+function cqEstado(){const u=App.currentUser?.id;if(!App.cq||App.cq.u!==u)App.cq={u,q:'',F:null,avisos:[],esp:null,foco:'n',orden:null,ver:50,ed:null};return App.cq}
+function cqCliClave(s){return String(s||'').toUpperCase().replace(/\s+/g,' ').trim()} // solo mayúsculas y espacios: S.A.S., ENERGY… son empresas distintas
+function cqComercial(o){return comercialCanonico(o.comercial)||o.comercial||''}
+function cqDia(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return asgIso(d)}
+function cqTxt(o){return ' '+akNorm([o.asunto,o.descripcion,o.referencia,o.cliente,o.contacto,o.numero].join(' ')).replace(/[^a-z0-9ñ.\-/ ]+/g,' ')+' '}
+function cqDist(a,b){ // distancia de edición, para «¿Quiso decir…?»
+  if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+  return p[b.length];
+}
+function cqPersonas(){ // clave normalizada → {n, lic, com}
+  const m=new Map(),pon=(n,k,c)=>{const x=akNorm(n);if(!x)return;const v=m.get(x)||{n,lic:0,com:0};v[k]+=c;m.set(x,v)};
+  App.offers.forEach(o=>{if(o._deleted)return;pon(o.responsable,'lic',1);pon(cqComercial(o),'com',1)});
+  (App.users||[]).forEach(u=>{if(u.nombre)pon(u.nombre,u.rol==='com'?'com':'lic',0)});
+  return m;
+}
+function cqClientes(){const m=new Map();repPool().forEach(o=>{const k=cqCliClave(o.cliente);if(k)m.set(k,(m.get(k)||0)+1)});return m}
+
+// ── Fechas ──
+function cqRango(p){
+  const h=new Date();h.setHours(12,0,0,0);const Y=h.getFullYear(),M=h.getMonth();
+  const mes=(y,m)=>[asgIso(new Date(y,m,1,12)),asgIso(new Date(y,m+1,0,12))];
+  if(p.k==='dia')return [cqDia(p.d),cqDia(p.d)];
+  if(p.k==='sem'){const l=-((h.getDay()+6)%7)+7*p.d;return [cqDia(l),cqDia(l+6)]}
+  if(p.k==='mes')return mes(Y,M+p.d);
+  if(p.k==='ano')return [`${Y+p.d}-01-01`,`${Y+p.d}-12-31`];
+  if(p.k==='m')return mes(p.y,p.m);
+  if(p.k==='y')return [`${p.y}-01-01`,`${p.y}-12-31`];
+  if(p.k==='t')return [mes(p.y,(p.t-1)*3)[0],mes(p.y,(p.t-1)*3+2)[1]];
+  if(p.k==='s')return [mes(p.y,(p.s-1)*6)[0],mes(p.y,(p.s-1)*6+5)[1]];
+  if(p.k==='ult')return [cqDia(-p.n),cqDia(0)];
+  if(p.k==='prox')return [cqDia(0),cqDia(p.n)];
+  if(p.k==='antes')return ['0001-01-01',cqDia(-p.n-1)];
+  return [p.a||'0001-01-01',p.b||'9999-12-31'];
+}
+function cqPerTxt(p){
+  const d=p.d;
+  if(p.k==='dia')return d===0?'hoy':d<0?'ayer':'mañana';
+  if(p.k==='sem')return d===0?'esta semana':d<0?'la semana pasada':'la próxima semana';
+  if(p.k==='mes')return d===0?'este mes':d<0?'el mes pasado':'el próximo mes';
+  if(p.k==='ano')return d===0?'este año':'el año pasado';
+  if(p.k==='m')return REP_M[p.m].toLowerCase()+' '+p.y;
+  if(p.k==='y')return String(p.y);
+  if(p.k==='t')return `trimestre ${p.t} de ${p.y}`;
+  if(p.k==='s')return `semestre ${p.s} de ${p.y}`;
+  if(p.k==='ult')return `últimos ${p.n} días`;
+  if(p.k==='prox')return `próximos ${p.n} días`;
+  if(p.k==='antes')return `hace más de ${p.n} días`;
+  const f=x=>asgDmy(x);return p.a&&p.b?(p.a===p.b?f(p.a):`${f(p.a)} a ${f(p.b)}`):p.a?`desde ${f(p.a)}`:`hasta ${f(p.b)}`;
+}
+function cqFecha(o,c){
+  if(c==='envio')return String(o.fechaEnvio||'').slice(0,10);
+  if(c==='venta')return o.vendida?String(o.fechaVenta||o.fechaEnvio||o.updated||'').slice(0,10):'';
+  if(c==='limite')return String(o.fechaLimite||'').slice(0,10);
+  if(c==='cancela'){if(o.estado!=='Cancelada')return '';const h=(Array.isArray(o.historial_estados)?o.historial_estados:[]).filter(x=>x&&x.estado==='Cancelada').pop();return String((h&&h.ts)||o.updated||'').slice(0,10)}
+  return String(o.fechaRecepcion||o.created||'').slice(0,10);
+}
+// Lee los periodos de la pregunta y los quita de ella. Devuelve {resto, pers}
+function cqLeerFechas(s){
+  const pers=[],Y=new Date().getFullYear(),Mh=new Date().getMonth();
+  const MES='(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)',ANO='(?: (?:de |del )?(20\\d\\d))?';
+  const im=t=>CQ_MESES.indexOf(t==='setiembre'?'septiembre':t);
+  const anoDe=(m,y)=>y?Number(y):(m>Mh?Y-1:Y); // «noviembre» dicho en enero es el del año pasado
+  const quita=(re,fn)=>{s=s.replace(re,(...a)=>{const p=fn(...a);if(!p)return a[0];pers.push({i:a[a.length-2],p});return ' '.repeat(a[0].length)})};
+  const iso=(d,m,y)=>{y=Number(y);if(y<100)y+=2000;const x=new Date(y,m,Number(d),12);return x.getMonth()===m&&x.getDate()===Number(d)?asgIso(x):''};
+  const rango=(a,b)=>a&&b?(a<=b?{k:'r',a,b}:{k:'r',a:b,b:a}):null;
+  quita(new RegExp(` (?:del?|desde(?: el)?|entre(?: el)?) (\\d{1,2})(?: de ${MES})?${ANO} (?:al|a|hasta(?: el)?|y(?: el)?) (\\d{1,2}) de ${MES}${ANO}(?= )`,'g'),(_,d1,m1,y1,d2,m2,y2)=>{const b=im(m2),a=m1?im(m1):b,yb=anoDe(b,y2);return rango(iso(d1,a,y1||(a>b?yb-1:yb)),iso(d2,b,yb))});
+  quita(/ (?:del?|desde(?: el)?|entre(?: el)?) (\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))? (?:al|a|hasta(?: el)?|y(?: el)?) (\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?= )/g,(_,d1,m1,y1,d2,m2,y2)=>rango(iso(d1,m1-1,y1||y2||Y),iso(d2,m2-1,y2||Y)));
+  quita(new RegExp(` (?:de|desde|entre) ${MES}${ANO} (?:a|hasta|y) ${MES}${ANO}(?= )`,'g'),(_,m1,y1,m2,y2)=>{if(/ (vs|versus|contra|compar)/.test(s))return null;const b=im(m2),a=im(m1),yb=anoDe(b,y2),ya=y1?Number(y1):(a>b?yb-1:yb);return rango(asgIso(new Date(ya,a,1,12)),asgIso(new Date(yb,b+1,0,12)))});
+  quita(new RegExp(` desde (?:el )?(\\d{1,2}) de ${MES}${ANO}(?= )`,'g'),(_,d,m,y)=>({k:'r',a:iso(d,im(m),anoDe(im(m),y)),b:''}));
+  quita(new RegExp(` desde ${MES}${ANO}(?= )`,'g'),(_,m,y)=>({k:'r',a:iso(1,im(m),anoDe(im(m),y)),b:''}));
+  quita(/ (\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?= )/g,(_,d,m,y)=>{const x=iso(d,m-1,y||Y);return x?{k:'r',a:x,b:x}:null});
+  quita(new RegExp(` (?:el )?(\\d{1,2}) de ${MES}${ANO}(?= )`,'g'),(_,d,m,y)=>{const x=iso(d,im(m),anoDe(im(m),y));return x?{k:'r',a:x,b:x}:null});
+  const N={primer:1,'1er':1,segundo:2,tercer:3,cuarto:4,'1':1,'2':2,'3':3,'4':4};
+  quita(new RegExp(` (primer|1er|segundo|tercer|cuarto|[1-4]) (trimestre|semestre)${ANO}(?= )`,'g'),(_,n,q,y)=>q==='trimestre'?{k:'t',t:N[n],y:Number(y)||Y}:N[n]<3?{k:'s',s:N[n],y:Number(y)||Y}:null);
+  quita(new RegExp(` (trimestre|semestre) ([1-4])${ANO}(?= )`,'g'),(_,q,n,y)=>q==='trimestre'?{k:'t',t:+n,y:Number(y)||Y}:+n<3?{k:'s',s:+n,y:Number(y)||Y}:null);
+  quita(/ (?:este trimestre|trimestre actual)(?= )/g,()=>({k:'t',t:Math.floor(Mh/3)+1,y:Y}));
+  quita(/ (?:el )?trimestre (?:pasado|anterior)(?= )/g,()=>{const t=Math.floor(Mh/3);return t?{k:'t',t,y:Y}:{k:'t',t:4,y:Y-1}});
+  quita(new RegExp(` ${MES}${ANO}(?= )`,'g'),(_,m,y)=>({k:'m',m:im(m),y:anoDe(im(m),y)}));
+  const u={dia:1,dias:1,semana:7,semanas:7,mes:30,meses:30};
+  quita(/ (?:en )?(?:los |las )?ultim[oa]s (\d{1,3}) (dias|semanas|meses)(?= )/g,(_,n,x)=>({k:'ult',n:n*u[x]}));
+  quita(/ (?:en )?(?:los |las )?proxim[oa]s (\d{1,3}) (dias|semanas|meses)(?= )/g,(_,n,x)=>({k:'prox',n:n*u[x]}));
+  quita(/ (?:la )?ultima semana(?= )/g,()=>({k:'ult',n:7}));quita(/ (?:el )?ultimo mes(?= )/g,()=>({k:'ult',n:30}));quita(/ (?:el )?ultimo ano(?= )/g,()=>({k:'ult',n:365}));
+  quita(/ (?:la )?semana (?:pasada|anterior)(?= )/g,()=>({k:'sem',d:-1}));quita(/ (?:la )?(?:proxima semana|semana (?:que viene|entrante))(?= )/g,()=>({k:'sem',d:1}));quita(/ (?:en |de )?(?:esta|la) semana(?: actual)?(?= )/g,()=>({k:'sem',d:0}));
+  quita(/ (?:el )?mes (?:pasado|anterior)(?= )/g,()=>({k:'mes',d:-1}));quita(/ (?:el )?(?:proximo mes|mes que viene)(?= )/g,()=>({k:'mes',d:1}));quita(/ (?:este mes|mes actual|del mes|en el mes)(?= )/g,()=>({k:'mes',d:0}));
+  quita(/ (?:el )?ano (?:pasado|anterior)(?= )/g,()=>({k:'ano',d:-1}));quita(/ (?:este ano|ano actual|del ano|en el ano)(?= )/g,()=>({k:'ano',d:0}));
+  quita(/ (?:de |para )?hoy(?= )/g,()=>({k:'dia',d:0}));quita(/ (?:de )?ayer(?= )/g,()=>({k:'dia',d:-1}));quita(/ (?:para )?manana(?= )/g,()=>({k:'dia',d:1}));
+  quita(/ (20[12]\d)(?= )/g,(_,y)=>({k:'y',y:+y}));
+  return {resto:s,pers:pers.sort((a,b)=>a.i-b.i).map(x=>x.p)};
 }
 
-function attachConsultas(){
-  const go=()=>{
-    const v=(document.getElementById('akInput')?.value||'').trim();
-    if(!v)return;
-    App.akQ=v;
-    App.akHist=[v,...(App.akHist||[]).filter(x=>x!==v)].slice(0,5);
-    render();
+// ── De la pregunta a los filtros ──
+function cqEntender(q){
+  const F={},avisos=[];let foco='n',s=' '+akNorm(q).replace(/[¿?¡!;:"“”«»()]/g,' ').replace(/[,.](?= |$)/g,' ').replace(/\s+/g,' ').trim()+' ';
+  const toma=(re,fn)=>{let ok=false;s=s.replace(re,(...a)=>{if(fn&&fn(...a)===false)return a[0];ok=true;return ' '});return ok};
+  const hay=re=>re.test(s);
+  // Preguntas que no son una lista de ofertas: dólar, metas, carga del equipo y PI (las responde el motor de siempre)
+  if(hay(/ (trm|euros?) | tasa (de cambio|del? dolar|dolar|del dia|de hoy|vigente|actual|de la semana) |^ (la )?(tasa|dolar) $| (a como|en cuanto|precio) .*dolar /))return {esp:{t:'tasa'}};
+  const per0=()=>{const p=cqLeerFechas(s).pers[0];if(!p)return null;const [a]=cqRango(p);return {y:Number(a.slice(0,4)),m:['m','mes'].includes(p.k)?Number(a.slice(5,7))-1:null}};
+  if(hay(/ metas? | objetivos? | vamos contra /))return {esp:{t:'meta',per:per0()}};
+  // «Top 5 clientes», «los 3 mejores licitadores»
+  const GT={cliente:'cliente',licitador:'responsable',ingeniero:'responsable',comercial:'comercial'};
+  const topG=(n,w)=>{F.top=Number(n);if(w)F.grupo=GT[w];else F.orden='valor'};
+  toma(/ (?:el |los |las )?(?:top|primer[oa]s|mejores|mayores) (\d{1,3})(?: (cliente|licitador|ingeniero|comercial)(?:e?s)?)?(?= )/,(_,n,w)=>topG(n,w));
+  toma(/ (?:los |las )(\d{1,2}) (?:mejores|principales) (cliente|licitador|ingeniero|comercial)(?:e?s)?(?= )/,(_,n,w)=>topG(n,w));
+  if(F.top&&F.grupo&&!hay(/ (cotiz|envi|pid|recib)\w* /))F.venta='si';
+  // Personas y clientes conocidos (se reconocen antes que nada, para no confundir sus nombres con otras palabras)
+  const personas=cqPersonas(),clientes=cqClientes();
+  const perHall=[];
+  [...personas].sort((a,b)=>b[0].length-a[0].length).forEach(([k,v])=>{if(s.includes(' '+k+' ')){s=s.split(' '+k+' ').join(' ~p ');perHall.push([k])}});
+  const cliHall=[];
+  // Nombre completo del cliente, tal como está escrito. Varios nombres que solo cambian en tildes o puntos salen juntos, por separado
+  const porNorm=new Map();clientes.forEach((n,k)=>{const x=akNorm(k).replace(/[,.](?= |$)/g,' ').replace(/\s+/g,' ').trim();porNorm.set(x,[...(porNorm.get(x)||[]),k])});
+  [...porNorm].filter(([x])=>x.includes(' ')).sort((a,b)=>b[0].length-a[0].length).forEach(([x,ks])=>{if(s.includes(' '+x+' ')){s=s.split(' '+x+' ').join(' ~c ');cliHall.push(...ks)}});
+  const rolCom=hay(/ comercial(es)? /)&&!hay(/ por comercial(es)? /);
+  s.trim().split(' ').forEach(w=>{
+    if(w.length<3||w[0]==='~'||/\d/.test(w)&&w.length>4)return;
+    const ps=[...personas].filter(([k])=>k.split(' ').includes(w)&&w.length>3);
+    const cs=[...clientes.keys()].filter(k=>{const t=akNorm(k).split(/[^a-z0-9&]+/).filter(Boolean);return t.includes(w)&&!CQ_GENERICAS.has(w)&&(t[0]===w||w.length>4)});
+    if(cs.length&&!CQ_VACIAS.has(w)){cliHall.push(...cs);s=s.replace(' '+w+' ',' ~c ')}
+    else if(ps.length&&!CQ_MESES.includes(w)){perHall.push(ps.map(x=>x[0]));s=s.replace(' '+w+' ',' ~p ')}
+  });
+  // Nombre y apellido sueltos («Javier Roldan») nombran a la misma persona: queda la intersección
+  let grp=[];perHall.forEach(c=>{const g=grp.find(x=>x.some(y=>c.includes(y))&&(x.length>1||c.length>1||x[0]===c[0]));if(g){const r=g.filter(y=>c.includes(y));g.length=0;g.push(...r)}else grp.push([...c])});
+  const elegidas=[];
+  grp.forEach(g=>{
+    if(g.length>1){const con=g.filter(k=>personas.get(k).lic+personas.get(k).com>0);if(con.length)g=con}
+    if(g.length>1)avisos.push({t:`Hay ${g.length} personas con ese nombre. ¿Cuál?`,ops:g.map(k=>({l:personas.get(k).n,set:{persona:[cqPer(personas.get(k),rolCom)]}}))});
+    elegidas.push(...g);
+  });
+  if(elegidas.length)F.persona=elegidas.map(k=>cqPer(personas.get(k),rolCom));
+  if(toma(/ (mis|mias?|mios?|yo|tengo) /g)&&!F.persona&&App.currentUser)F.persona=[{n:App.currentUser.nombre,r:'ambos'}];
+  if(hay(/ (pis?|ordenes? de compra|orden de compra|comision(es)?) /)&&!hay(/ ofertas? /))return {esp:{t:'pi',per:per0(),cliente:cliHall[0]||''}};
+  if(hay(/ (saturad[oa]s?|capacidad|ocupad[oa]s?|carga|libres?|disponibles?) | con espacio /))return {esp:{t:'carga',persona:F.persona&&F.persona[0].n}};
+  if(cliHall.length)F.cliente=[...new Set(cliHall)];
+  // Valor
+  const NUM='(?:\\$ ?|cop ?|usd ?)?([\\d.,]+|un|mil|cien)( mil millones| millones| millon| mill| m| mil| k)?( de)?( dolares| usd| pesos| cop)?';
+  const val=(n,u,usd,exige)=>{
+    let v=n==='un'?1:n==='mil'?1000:n==='cien'?100:Number(/^\d{1,3}(\.\d{3})+$/.test(n)?n.replace(/\./g,''):n.replace(/,/g,'.'));if(!(v>=0))return null;
+    u=(u||'').trim();if(u==='mil millones')v*=1e9;else if(/^(millon|millones|mill|m)$/.test(u))v*=1e6;else if(u==='mil'||u==='k')v*=1e3;
+    if(/dolar|usd/.test(usd||''))v*=Number((App.tasa||{}).usdMul)||0;else if(exige&&!u&&v<1e6)return null;return v};
+  const pesos=x=>/dolar|usd|peso|cop/.test(x||'');
+  toma(new RegExp(` (?:de )?entre ${NUM} y ${NUM}(?= )`),(m,a,ua,_d,ca,b,ub,_e,cb)=>{const x=val(a,ua||ub,ca||cb,!pesos(ca||cb)&&!/\$/.test(m)),y=val(b,ub,cb,!pesos(cb)&&!/\$/.test(m));if(x===null||y===null)return false;F.valor={min:Math.min(x,y),max:Math.max(x,y)}});
+  toma(new RegExp(` (?:de |con )?(?:mas de|mas que|mayor(?:es)? (?:a|de|que)|superior(?:es)? a|por encima de|arriba de|que pasen de|pasan de|minimo) ${NUM}(?= )(?! (?:dias?|semanas?|meses|mes) )`),(m,a,u,_d,c)=>{const x=val(a,u,c,!pesos(c)&&!/\$/.test(m));if(x===null)return false;F.valor={...(F.valor||{}),min:x}});
+  toma(new RegExp(` (?:de |con )?(?:menos de|menor(?:es)? (?:a|de|que)|inferior(?:es)? a|por debajo de|abajo de|maximo) ${NUM}(?= )(?! (?:dias?|semanas?|meses|mes) )`),(m,a,u,_d,c)=>{const x=val(a,u,c,!pesos(c)&&!/\$/.test(m));if(x===null)return false;F.valor={...(F.valor||{}),max:x}});
+  if(F.valor)s=s.replace(/~p| (dolares|usd|pesos|cop) /g,' ');
+  // Número de oferta
+  toma(/ (?:gim-?c-?)?(\d{5})(?:-(\d{2}))?(?: ?act(?:ualizacion)?[. ]*(\d{1,2}))?(?= )/g,(_,n,y,a)=>{F.numero=n;if(a)F.act=Number(a)});
+  // Días: «hace más de 30 días», «sin movimiento 15 días»
+  const U={dia:1,dias:1,semana:7,semanas:7,mes:30,meses:30};let dMin=null,dMax=null;
+  toma(/ (?:(?:desde )?hace |de |con |por )?mas de (\d{1,3}|una?) (dias?|semanas?|mes|meses)(?= )/,(_,n,u)=>{dMin=(Number(n)||1)*U[u]});
+  toma(/ (?:(?:desde )?hace |de |con |por )?menos de (\d{1,3}|una?) (dias?|semanas?|mes|meses)(?= )/,(_,n,u)=>{dMax=(Number(n)||1)*U[u]});
+  // Orden, cantidad y agrupación
+  toma(/ (?:el |la |los |las )?(\d{1,2}) (?:ofertas )?(?:mas (?:grandes?|caras?|costosas?|altas?|importantes?)|mayores)(?= )/,(_,n)=>{F.top=Number(n);F.orden='valor'});
+  if(toma(/ (?:la |cual (?:es|fue) la )?oferta (?:que )?(?:es |fue )?mas (?:grande|cara|costosa|alta|importante)(?= )/)){F.top=1;F.orden='valor'}
+  if(toma(/ (?:las? |los? )?(?:mas (?:grandes?|caras?|costosas?|altas?|importantes?)|de mayor valor|mayor valor)(?= )/))F.orden='valor';
+  if(toma(/ (?:las? |los? )?mas (?:recientes?|nuevas?)(?= )/))F.orden='nuevas';
+  if(toma(/ (?:las? |los? )?mas (?:antiguas?|viejas?)(?= )/))F.orden='viejas';
+  const G=[['mes','mes|meses|mensual|mensuales'],['responsable','licitador(?:es)?|ingenieros?|personas?|responsables?'],['comercial','comercial(?:es)?'],['cliente','clientes?|empresas?'],['estado','estados?'],['categoria','categorias?'],['referencia','referencias?|productos?|tipo de producto']];
+  G.forEach(([k,w])=>{if(!F.grupo&&toma(new RegExp(` (?:por|segun|cada|agrupad[oa]s? por) (?:cada )?(?:${w})(?= )`)))F.grupo=k});
+  if(!F.grupo&&hay(/ mensual(es|mente)? /)){F.grupo='mes';toma(/ mensual(es|mente)? /g)}
+  let soloSinVenta=false;
+  if(!F.grupo&&toma(/ (?:en )?(?:que|cual) (?:fue el |es el )?mes(?:es)? (?=.*(?:mas|menos|mejor|peor))/))F.grupo='mes';
+  const rk=hay(/ (?:menos|peor(?:es)?)(?! (?:de|que) )(?= )/)?'menos':hay(/ (?:mas|mejor(?:es)?)(?! (?:de|que) )(?= )/)?'mas':'';
+  if(toma(/ (?:clientes? )?que (?:mas )?(?:cotizan|piden|preguntan)(?: mucho)?(?: y| pero)? (?:no|nunca) (?:nos )?(?:compran?|han comprado)(?= )/)||toma(/ clientes? (?:que no|sin) (?:compran?|compras?|ventas?|han comprado)(?= )/)){F.grupo='cliente';F.sinVenta=true;soloSinVenta=true}
+  if(toma(/ (?:quien(?:es)?|que licitador|que ingeniero|cual licitador) (?=.*(?:mas|menos|mejor))/)||toma(/ ranking (?:de )?(?:licitadores )?/)||toma(/ (?:mejor(?:es)?) (?:licitador(?:es)?|vendedor(?:es)?|ingenieros?)(?= )/)){if(!F.grupo)F.grupo='responsable'}
+  if(!F.grupo&&(toma(/ (?:mejor(?:es)?|principal(?:es)?|top) clientes?(?= )/)||toma(/ (?:que |cuales? )?clientes? (?:que |nos )*(?:han )?(?=(?:mas |compr|cotiz|pid))/))){F.grupo='cliente';if(!hay(/ (cotiz|envi|pid)\w* /))F.venta='si'}
+  if(toma(/ (?:comerciales? que|que comercial) (?=.*mas)/)&&!F.grupo)F.grupo='comercial';
+  if(toma(/ clientes? nuevos?(?= )/)){F.grupo='cliente';F.cliNuevo=true}
+  if((rk||F.top)&&F.grupo&&!F.sinVenta&&!F.cliNuevo){F.rank=rk||'mas';toma(/ (?:menos|peor(?:es)?)(?! (?:de|que) )(?= )/g)}
+  // Fechas
+  const vs=hay(/ (vs|versus|contra|compar\w*) /);
+  const lf=cqLeerFechas(s);s=lf.resto.replace(/\s+/g,' ');let pers=lf.pers;
+  // Situación y estados
+  let campo='';const est=new Set(),ACT='Activas';
+  const sinVender=toma(/ (?:que )?(?:sin|no|aun no|todavia no)(?: se)?(?: han| ha)? (?:vender|vendid[oa]s?|venta|ganad[oa]s?)(?= )/g);
+  if(toma(/ (?:hay que |para )?(?:hacer(?:les?)? )?seguimiento(?= )/g)||toma(/ (?:sin|esperando|esperan|no (?:han|tienen|tuvieron)) (?:la |el |una )?(?:respuestas?|respondid[oa]|respuesta del cliente)(?= )/g)||toma(/ (?:a )?quien(?:es)? (?:hay que |debo |toca )?(?:llamar|escribir)(?= )/g)){
+    F.espera=dMin||dMax?{min:dMin?dMin+1:0,max:dMax?dMax-1:null}:{min:8,max:60};dMin=dMax=null;toma(/ enviad[oa]s?(?= )/g)}
+  if(toma(/ (?:vencid[oa]s?|atrasad[oa]s?|se (?:paso|vencio|vencieron)|retrasad[oa]s?)(?= )/g))F.vencida=true;
+  if(toma(/ (?:estancad[oa]s?|quiet[oa]s?|sin (?:mover|movimiento|movimientos|actividad|cambios)|abandonad[oa]s?|olvidad[oa]s?|parad[oa]s)(?= )/g)){F.quieta=dMin||7;dMin=null}
+  if(toma(/ (?:vencen?|por vencer|(?:fechas? )?limites?|entregas?|se entregan?|hay que entregar)(?= )/g)){campo='limite';est.add(ACT)}
+  if(toma(/ (?:a tiempo|puntual(?:es|idad)?|cumplid[oa]s?)(?= )/g)){if(hay(/ (que|cuales|cuantas) /)&&!hay(/ (porcentaje|promedio|indice) /))F.tarde='no';foco='tiempo'}
+  if(toma(/ (?:tarde|fuera de (?:tiempo|fecha|plazo)|con retraso|incumplid[oa]s?)(?= )/g)){F.tarde='si';foco='tiempo'}
+  if(toma(/ (?:cumplimiento|cumplimos|cumplen?|cumplio)(?: de)?(?: las?)?(?: fechas?| plazos?| entregas?)?(?= )/g))foco='tiempo';
+  if(toma(/ sin (?:el )?(?:precios?|valor(?:es)?|monto)(?= )/g))F.falta='precio';
+  if(toma(/ sin (?:la )?fechas? limites?(?= )/g))F.falta='limite';
+  if(toma(/ sin (?:el )?cliente(?= )/g))F.falta='cliente';
+  if(toma(/ (?:perdid[oa]s?|perdimos|perdio|perdieron|se perdieron)(?= )/g)){est.add('Cancelada');avisos.push({t:'La app no guarda cuáles se perdieron. Se muestran las canceladas, igual que en Reportes. Las enviadas que no se han vendido se ven aparte.',ops:[{l:'Ver enviadas sin vender',set:{estado:['Enviada'],venta:'no'}}]})}
+  if(toma(/ (?:por enviar|sin enviar|no enviad[oa]s?|faltan? por enviar|por entregar|por hacer)(?= )/g))est.add(ACT);
+  if(toma(/ (?:activas?|abiertas?|en curso|en proceso|vivas?)(?= )/g))est.add(ACT);
+  if(toma(/ (?:en )?elabora(?:cion|ndo|ndose)(?= )/g))est.add('En elaboración');
+  if(toma(/ (?:en )?revision(?= )/g))est.add('Revisión');
+  if(toma(/ sin crear(?= )/g))est.add('Sin crear');
+  if(toma(/ pendientes?(?= )/g))est.add('Pendiente');
+  if(toma(/ (?:pausad[oa]s?|en pausa|detenid[oa]s?|suspendid[oa]s?)(?= )/g)){est.add('Pausada');
+    if(toma(/ (?:por )?(?:falta(?:n)?(?: de)? )?informacion(?: comercial)?(?= )/g))F.motivo=PAUSA_MOTIVOS[0];else if(toma(/ (?:por )?(?:falta(?:n)?(?: de)? )?(?:cotizacion(?:es)? )?(?:de(?:l)? )?proveedor(?:es)?(?= )/g))F.motivo=PAUSA_MOTIVOS[1]}
+  if(toma(/ (?:cancelad[oa]s?|cancelaron|cancelamos|cancelo|anulad[oa]s?)(?= )/g))est.add('Cancelada');
+  const pVenta=toma(/ (?:vendid[oa]s?|vend(?:io|imos|ieron|e|emos|er|en)|ganad[oa]s?|gan(?:o|amos|aron)|ventas?|factur\w*|compr(?:o|aron|an?|ado|as?))(?= )/g);
+  if(pVenta&&!sinVender)F.venta='si';
+  const pEnvio=toma(/ (?:envi(?:o|amos|aron|ad[oa]s?|ar|an?|os)|cotiz(?:o|amos|aron|ad[oa]s?|an?|acion(?:es)?|ar)|present(?:o|amos|ad[oa]s?)|entreg(?:o|amos|aron|ad[oa]s?)|hizo|hicimos|hicieron|hice)(?= )/g);
+  const pRec=toma(/ (?:recib(?:io|imos|ieron|id[oa]s?|e)|lleg(?:o|aron|an?|ad[oa]s?)|entr(?:o|aron|ad[oa]s?)|asign(?:o|aron|amos|ad[oa]s?)|solicitud(?:es)?|pid(?:io|ieron|en?)|nuev[oa]s?|ingres(?:o|aron)|cre(?:o|aron|ad[oa]s?))(?= )/g);
+  if(sinVender){F.venta='no';if(!est.size&&!F.espera)est.add('Enviada')}
+  if(toma(/ (?:actualizacion(?:es)?|act|acts)(?= )/g)&&!F.numero)F.tipo='act';
+  if(toma(/ (?:en )?conjunt[oa]s?(?= )/g))F.conj=true;
+  if(toma(/ (?:iniciales|originales|primera version)(?= )/g))F.tipo='ini';
+  // Lo que se quiere saber
+  if(toma(/ (?:(?:valor|precio|monto) (?:promedio|medio)|promedio de (?:valor|precio|monto)|ticket promedio)(?= )/g))foco='prom';
+  if(toma(/ (?:tasas? de (?:exito|cierre|efectividad|conversion)|porcentaje de (?:exito|cierre|ventas?)|efectividad|exito)(?= )/g))foco='exito';
+  if(toma(/ (?:nos )?(?:demor\w*|tard(?:a|o|amos|an)|se demora\w*)(?= )/g)||toma(/ (?:tiempo|dias) (?:de respuesta|promedios?)(?= )/g))foco='dias';
+  toma(/ (?:en )?promedios?(?= )/g);
+  if(hay(/ cuant[oa] (?:dinero |plata )?/)&&!/ cuant[oa]s /.test(s)&&foco==='n')foco='valor';
+  if(foco==='n'&&(hay(/ (valor|monto|plata|dinero) /)||F.orden==='valor'))foco='valor';
+  if(est.size)F.estado=[...est];
+  // Periodo → a qué fecha se refiere
+  if(!campo)campo=F.venta==='si'?'venta':pEnvio||F.espera||foco==='dias'||foco==='tiempo'||foco==='exito'?'envio':pRec?'recibida':est.has('Cancelada')&&est.size===1?'cancela':est.has('Enviada')&&est.size===1?'envio':'recibida';
+  if(!pers.length&&(dMin||dMax))pers=[dMin?{k:'antes',n:dMin}:{k:'ult',n:dMax-1}];
+  let comparar=null;
+  if(pers.length>1&&vs)comparar=pers.slice(0,2);
+  else if(pers.length>1){const r=pers.map(cqRango);pers=[{k:'r',a:r.map(x=>x[0]).sort()[0],b:r.map(x=>x[1]).sort().pop()}]}
+  else if(pers.length===1&&vs&&!(F.persona&&F.persona.length>1)&&!(F.cliente&&F.cliente.length>1)&&['mes','ano','sem'].includes(pers[0].k)&&pers[0].d===0)comparar=[pers[0],{k:pers[0].k,d:-1}];
+  if(campo==='limite'&&!pers.length)pers=[{k:'prox',n:7}];
+  if(F.cliNuevo){campo='recibida';if(!pers.length)pers=[{k:'mes',d:0}]}
+  if(pers.length)F.fecha={campo,per:pers[0]};
+  else if(pEnvio&&!F.estado&&!F.venta&&!F.espera)F.estado=['Enviada'];
+  if(comparar)F.comparar=comparar;
+  // Sin agrupar y con varias personas o clientes: una fila para cada uno
+  if(!F.grupo&&!F.comparar){if(F.persona&&F.persona.length>1)F.grupo=F.persona.every(p=>p.r==='com')?'comercial':'responsable';else if(F.cliente&&F.cliente.length>1)F.grupo='cliente'}
+  if(F.cliente&&F.cliente.length>1){const v=F.cliente.map(akNorm);if(v.every(x=>x.split(/[^a-z0-9]+/)[0]===v[0].split(/[^a-z0-9]+/)[0]))avisos.push({t:`Hay ${F.cliente.length} clientes con nombres parecidos. Se cuentan por separado; escoge uno para ver solo ese:`,ops:F.cliente.map(c=>({l:c,set:{cliente:[c],grupo:undefined}}))})}
+  // Lo que sobra: palabras para buscar en el texto, o que no se entendieron
+  s=s.replace(/~[pc]/g,' ').replace(/\s+/g,' ');
+  const textos=[];CQ_SIN.forEach(g=>g.forEach(w=>{const x=' '+w.trim()+' ';if(s.includes(x)){textos.push(w.trim());s=s.split(x).join(' ')}}));
+  const pool=repPool(),pajar=pool.map(cqTxt),noEnt=[];
+  s.trim().split(' ').forEach(w=>{
+    if(!w||CQ_VACIAS.has(w)||w.length<3&&!/\d/.test(w)||textos.includes(w))return;
+    if(pajar.some(t=>cqTiene(t,w)))textos.push(w);else noEnt.push(w)});
+  if(textos.length)F.texto=textos;
+  if(noEnt.length){
+    const ops=[],cand=[...[...clientes.keys()].flatMap(k=>akNorm(k).split(/[^a-z0-9]+/).filter(t=>t.length>3&&!CQ_GENERICAS.has(t)).map(t=>[t,t])),...[...personas].flatMap(([k])=>k.split(' ').filter(t=>t.length>3).map(t=>[t,t]))];
+    noEnt.forEach(w=>{if(w.length<4)return;const mx=w.length>6?2:1;const c=cand.map(([t,l])=>[cqDist(w,t),l]).filter(x=>x[0]<=mx).sort((a,b)=>a[0]-b[0])[0];
+      if(c&&!ops.some(o=>o.l===c[1]))ops.push({l:c[1],q:akNorm(q).split(w).join(c[1])})});
+    avisos.unshift({t:`No entendí ${noEnt.map(w=>'«'+w+'»').join(', ')} y no lo tuve en cuenta.${ops.length?' ¿Quiso decir…?':''}`,ops,mal:true});
+  }
+  const nada=!Object.keys(F).length&&(noEnt.length>0);
+  return {F,avisos,foco,nada};
+}
+function cqPer(v,rolCom){return {n:v.n,r:rolCom&&v.com?'com':v.lic&&v.com?'ambos':v.com?'com':'lic'}}
+// Una palabra está en el texto (acepta plural y singular). Las equivalentes valen por cualquiera de ellas
+function cqTiene(t,w){
+  const g=CQ_SIN.find(x=>x.some(y=>y.trim()===w));if(g)return g.some(y=>t.includes(y[0]===' '?y:' '+y)||(y[0]!==' '&&t.includes(' '+y)));
+  const raiz=w.length>5?w.replace(/(es|s)$/,''):w.length>4?w.replace(/s$/,''):w;return t.includes(' '+raiz)||(w.length>5&&t.includes(raiz));
+}
+
+// ── Aplicar los filtros ──
+const cqEnviada=o=>o.estado==='Enviada'||!!o.vendida;
+function cqValor(o){return akMoney([o]).eq}
+function cqFiltrar(F,pool){
+  let l=pool||repPool();
+  if(F.persona&&F.persona.length)l=l.flatMap(o=>{
+    const es=(x,p)=>(p.r!=='com'&&akNorm(x.responsable)===akNorm(p.n))||(p.r!=='lic'&&akNorm(cqComercial(x))===akNorm(p.n));
+    if(o._partes&&F.persona.every(p=>p.r==='lic'))return o._partes.filter(x=>F.persona.some(p=>es(x,p))); // de una oferta en conjunto, solo su parte
+    return (o._partes||[o]).some(x=>F.persona.some(p=>es(x,p)))?[o]:[]});
+  const cl=F.cliente&&F.cliente.length?new Set(F.cliente.map(cqCliClave)):null,rg=F.fecha?cqRango(F.fecha.per):null;
+  const antes=new Set();if(F.cliNuevo&&rg)repPool().forEach(o=>{const d=cqFecha(o,'recibida');if(d>='2015'&&d<rg[0])antes.add(cqCliClave(o.cliente))});
+  const lim=x=>{const d=daysUntil(x);return d===null||isNaN(d)?null:d};
+  return l.filter(o=>{
+    if(cl&&!cl.has(cqCliClave(o.cliente)))return false;
+    if(F.estado&&F.estado.length&&!F.estado.some(e1=>e1==='Activas'?(AK_ACT.includes(o.estado)&&!o.vendida):e1==='Enviada'?cqEnviada(o):o.estado===e1&&!o.vendida))return false;
+    if(F.venta==='si'&&!o.vendida)return false;
+    if(F.venta==='no'&&o.vendida)return false;
+    if(rg){const d=cqFecha(o,F.fecha.campo);if(!d||d<rg[0]||d>rg[1])return false}
+    if(F.valor){const v=cqValor(o);if(!v||(F.valor.min!=null&&v<F.valor.min)||(F.valor.max!=null&&v>F.valor.max))return false}
+    if(F.numero&&!new RegExp('(^|\\D)0*'+F.numero+'(\\D|$)').test(String(o.numero||'')))return false;
+    if(F.act!=null&&getActNum(o.numero)!==F.act)return false;
+    if(F.tipo==='act'&&!odActNum(o))return false;
+    if(F.tipo==='ini'&&odActNum(o))return false;
+    if(F.conj&&!o.enConjunto)return false;
+    if(F.cliNuevo&&rg&&(!cqCliClave(o.cliente)||antes.has(cqCliClave(o.cliente))))return false;
+    if(F.vencida){const d=lim(o.fechaLimite);if(!AK_ACT.includes(o.estado)||o.vendida||d===null||d>=0)return false}
+    if(F.quieta!=null&&(!AK_ACT.includes(o.estado)||o.vendida||diasEstancada(o)<=F.quieta))return false;
+    if(F.espera){if(o.estado!=='Enviada'||o.vendida||!o.fechaEnvio)return false;const d=-lim(o.fechaEnvio);if(d<(F.espera.min||0)||(F.espera.max!=null&&d>F.espera.max))return false}
+    if(F.tarde){if(!cqEnviada(o)||!o.fechaEnvio||!o.fechaLimite)return false;const t=String(o.fechaEnvio).slice(0,10)>String(o.fechaLimite).slice(0,10);if((F.tarde==='si')!==t)return false}
+    if(F.falta==='precio'&&(!cqEnviada(o)||getPreciosByMoneda(o).some(p=>Number(p.valor)>0)))return false;
+    if(F.falta==='limite'&&(o.fechaLimite||!AK_ACT.includes(o.estado)))return false;
+    if(F.falta==='cliente'&&String(o.cliente||'').trim())return false;
+    if(F.motivo){const p=ofPausas(o).pop();if(o.estado!=='Pausada'||!p||p.motivo!==F.motivo)return false}
+    if(F.texto&&F.texto.length){const t=cqTxt(o);if(!F.texto.every(w=>cqTiene(t,w)))return false}
+    return true});
+}
+// Valor cotizado: de cada oferta cuenta solo la última versión con precio. Si no, una oferta con 5 ACT sumaría 6 veces.
+function cqCuentan(l){
+  const m=new Map();l.forEach(o=>{if(!(cqValor(o)>0))return;const k=getProyectoCodigo(o.numero)||sid(o.id),a=odActNum(o),x=m.get(k);if(!x||a>x.a)m.set(k,{a,l:[o]});else if(a===x.a)x.l.push(o)});
+  return new Set([...m.values()].flatMap(x=>x.l));
+}
+function cqMedir(l,cuentan){
+  const v=l.filter(o=>o.vendida),en=l.filter(cqEnviada),dias=[],pun=[];
+  en.forEach(o=>{const e1=String(o.fechaEnvio||'').slice(0,10),r=String(o.fechaRecepcion||'').slice(0,10),f=String(o.fechaLimite||'').slice(0,10);if(!e1)return;
+    if(r){const d=Math.round((new Date(e1+'T12:00:00')-new Date(r+'T12:00:00'))/864e5);if(d>=0&&d<=365)dias.push(d)} // fuera de ese rango es una fecha mal escrita
+    if(f)pun.push(e1<=f)});
+  const cot=l.filter(o=>cuentan.has(o));
+  return {n:l.length,vend:v.length,vendVal:akMoney(v).eq,env:en.length,cot:akMoney(cot).eq,cotN:cot.length,exito:en.length?v.length/en.length*100:null,
+    dias:dias.length?dias.reduce((a,b)=>a+b,0)/dias.length:null,diasN:dias.length,tiempo:pun.length?pun.filter(Boolean).length/pun.length*100:null,tiempoN:pun.length};
+}
+function cqAgrupar(l,g,cuentan,F){
+  if(g==='responsable')l=l.flatMap(o=>o._partes||[o]).filter(o=>!F.persona||F.persona.some(p=>p.r!=='lic'||akNorm(p.n)===akNorm(o.responsable)));
+  const m=new Map(),campo=F.fecha?F.fecha.campo:F.venta==='si'?'venta':F.estado&&F.estado.length===1&&F.estado[0]==='Enviada'?'envio':'recibida';
+  l.forEach(o=>{let k,t;
+    if(g==='responsable'){k=akNorm(o.responsable);t=o.responsable}else if(g==='comercial'){t=cqComercial(o);k=akNorm(t)}
+    else if(g==='cliente'){k=cqCliClave(o.cliente);t=k}else if(g==='mes'){k=cqFecha(o,campo).slice(0,7);t=/^20\d\d-\d\d$/.test(k)?REP_M[Number(k.slice(5))-1]+' '+k.slice(0,4):''}
+    else if(g==='estado'){t=o.vendida?'Vendida':o.estado;k=t}else{t=o[g]||'';k=t}
+    if(!t){k='';t=g==='mes'?'Sin fecha válida':'Sin dato'}
+    const x=m.get(k)||{k,t,l:[]};x.l.push(o);m.set(k,x)});
+  // Los clientes o personas por los que se preguntó salen aunque queden en cero
+  if(g==='cliente'&&F.cliente)F.cliente.forEach(c=>{const k=cqCliClave(c);if(!m.has(k))m.set(k,{k,t:k,l:[]})});
+  if((g==='responsable'||g==='comercial')&&F.persona&&F.persona.length>1)F.persona.forEach(p=>{const k=akNorm(p.n);if(!m.has(k))m.set(k,{k,t:p.n,l:[]})});
+  const cu=g==='responsable'?new Set([...cuentan].flatMap(o=>o._partes||[o])):cuentan;
+  return [...m.values()].map(x=>({...x,m:cqMedir(x.l,cu)}));
+}
+
+// ── Textos de los filtros ──
+function cqMill(v){return v>=1e6?'$'+(Math.round(v/1e5)/10).toLocaleString('es-CO')+' M':'$'+fmtNum(v)}
+function cqFiltroTxt(F){
+  const out=[],p=(k,l,ed)=>out.push({k,l,ed:!!ed});
+  if(F.numero)p('numero','Oferta '+F.numero+(F.act!=null?' ACT.'+F.act:''));
+  if(F.persona)p('persona',F.persona.length>1&&F.persona.every(x=>x.r===F.persona[0].r)?({com:'Comerciales: ',lic:'Licitadores: ',ambos:'Licitadores o comerciales: '})[F.persona[0].r]+F.persona.map(x=>x.n).join(' y '):F.persona.map(x=>(x.r==='com'?'Comercial: ':x.r==='lic'?'Licitador: ':'Licitador o comercial: ')+x.n).join(' · '),1);
+  if(F.cliente)p('cliente','Cliente: '+(F.cliente.length>3?F.cliente.slice(0,3).join(' · ')+` y ${F.cliente.length-3} más`:F.cliente.join(' · ')),1);
+  if(F.comparar)p('comparar',`Comparar ${CQ_CAMPOS[F.fecha.campo].toLowerCase()}: ${F.comparar.map(cqPerTxt).join(' y ')}`);
+  else if(F.fecha)p('fecha',CQ_CAMPOS[F.fecha.campo]+': '+cqPerTxt(F.fecha.per),1);
+  if(F.estado)p('estado','Estado: '+F.estado.join(' o '),1);
+  if(F.venta&&!(F.venta==='si'&&F.fecha&&F.fecha.campo==='venta'))p('venta',F.venta==='si'?'Vendidas':'Sin vender',1);
+  if(F.valor)p('valor','Valor: '+(F.valor.min!=null&&F.valor.max!=null?`entre ${cqMill(F.valor.min)} y ${cqMill(F.valor.max)}`:F.valor.min!=null?'más de '+cqMill(F.valor.min):'menos de '+cqMill(F.valor.max)),1);
+  if(F.vencida)p('vencida','Vencidas sin enviar');
+  if(F.quieta!=null)p('quieta',`Sin movimiento hace más de ${F.quieta} días`,1);
+  if(F.espera)p('espera',F.espera.max!=null?`Sin venta, enviadas hace ${F.espera.min||0} a ${F.espera.max} días`:`Sin venta, enviadas hace ${F.espera.min} días o más`,1);
+  if(F.tarde)p('tarde',F.tarde==='si'?'Enviadas después de la fecha límite':'Enviadas a tiempo');
+  if(F.falta)p('falta',{precio:'Enviadas sin precio',limite:'Activas sin fecha límite',cliente:'Sin cliente'}[F.falta]);
+  if(F.motivo)p('motivo','Pausa: '+F.motivo);
+  if(F.tipo)p('tipo',F.tipo==='act'?'Solo actualizaciones':'Solo ofertas iniciales',1);
+  if(F.conj)p('conj','En conjunto (dos licitadores)');
+  if(F.texto)p('texto','Contiene: '+F.texto.join(' + '),1);
+  if(F.cliNuevo)p('cliNuevo','Clientes sin ofertas anteriores en la app');
+  if(F.sinVenta)p('sinVenta','Clientes sin ninguna compra');
+  if(F.grupo)p('grupo','Resumen por '+CQ_GRUPOS[F.grupo].toLowerCase(),1);
+  if(F.top)p('top',F.top===1?'La primera':'Las primeras '+F.top);
+  return out;
+}
+const CQ_LISTAS=[
+  ['Para hacer seguimiento',{espera:{min:8,max:60}},'Enviadas hace 8 a 60 días, sin venta','valor'],
+  ['Vencidas sin enviar',{vencida:true},'Su fecha límite ya pasó'],
+  ['Vencen en 7 días',{estado:['Activas'],fecha:{campo:'limite',per:{k:'prox',n:7}}},'Activas, por fecha límite'],
+  ['Sin movimiento',{quieta:7},'Activas y quietas hace más de 7 días'],
+  ['Recibidas este mes',{fecha:{campo:'recibida',per:{k:'mes',d:0}}},'Nuevas y actualizaciones'],
+  ['Enviadas este mes',{fecha:{campo:'envio',per:{k:'mes',d:0}}},'Por fecha de envío'],
+  ['Vendidas este mes',{venta:'si',fecha:{campo:'venta',per:{k:'mes',d:0}}},'Por fecha de venta','valor'],
+  ['Enviadas sin precio',{falta:'precio'},'Falta escribir el valor'],
+];
+const CQ_EJEMPLOS=['ofertas de ABB de más de 100 millones','¿cuántas envió Jonathan en noviembre?','ventas por mes de este año','Omar vs Jonathan este año','noviembre vs octubre','clientes que cotizan y no compran','¿cuánto nos demoramos en enviar?','¿quién vendió más este año?','¿quién está saturado?','¿cómo vamos contra la meta?','tasa del dólar'];
+
+// ── Ejecutar ──
+function cqPreguntar(q){
+  const C=cqEstado();q=String(q||'').trim();if(!q)return;
+  const pc=cqPideComo(q);
+  if(pc===true||pc===1){if((C.F&&!C.nada)||C.esp){cqAbrirComo(true,pc===1);return}App.cq={...C,q,F:null,avisos:[{t:'Primero haz una consulta. Después te digo cómo se calculó.',ops:[]}],esp:null,nada:true,como:false,sub:null,ed:null};render();return}
+  if(pc){const r=cqEntender(pc);if(r.esp||(!r.nada&&Object.keys(r.F).length)){App.cq={...C,q,F:r.F||null,avisos:r.avisos||[],esp:r.esp||null,foco:r.foco||'n',nada:false,orden:null,ver:50,ed:null};App.akQ=q;App.akHist=[q,...(App.akHist||[]).filter(x=>x!==q)].slice(0,5);cqAbrirComo(true);return}}
+  const r=cqEntender(q);
+  App.cq={...C,q,F:r.F||null,avisos:r.avisos||[],esp:r.esp||null,foco:r.foco||'n',nada:!!r.nada,orden:null,ver:50,ed:null,como:false,sub:null};
+  App.akQ=q;App.akHist=[q,...(App.akHist||[]).filter(x=>x!==q)].slice(0,5);
+  render();
+}
+function cqPoner(F,foco){const C=cqEstado();Object.keys(F).forEach(k=>{if(F[k]===undefined||(Array.isArray(F[k])&&!F[k].length))delete F[k]});App.cq={...C,F,esp:null,nada:false,avisos:[],orden:null,ver:50,ed:null,como:false,sub:null,foco:foco||C.foco||'n'};render()}
+function cqEspecial(x){ // las preguntas especiales pasan al motor de siempre con palabras fijas
+  const per=x.per?((x.per.m!=null?REP_M[x.per.m]+' ':'')+x.per.y):'';
+  if(x.t==='tasa')return akAnswer('tasa');
+  if(x.t==='meta')return akAnswer('meta '+per);
+  if(x.t==='carga')return akAnswer('carga '+(x.persona||''));
+  const v=VISTAS_CONFIG.find(y=>y.id==='pcom');
+  if(v&&!v.roles.includes(App.currentUser.rol))return {title:'Los PI no están disponibles con tu usuario',sub:'',kpis:[],offers:[],rows:[],note:'Los ven los administradores y los comerciales, en P. comerciales.'};
+  return akAnswer('pi '+per+' '+(x.cliente||''));
+}
+function cqOrdenar(l,F,C){
+  const o=C.orden,campo=F.espera?'envio':F.fecha?F.fecha.campo:F.venta==='si'?'venta':(F.vencida||(F.estado&&F.estado.includes('Activas')))?'limite':cqTodasEnviadas(F)?'envio':'recibida';
+  const T={numero:x=>x.numero||'',cliente:x=>akNorm(x.cliente),responsable:x=>akNorm(x.responsable),comercial:x=>akNorm(cqComercial(x)),estado:x=>x.vendida?'Vendida':x.estado,fecha:x=>cqFecha(x,campo),valor:cqValor};
+  const por=(f,d)=>(a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*d};
+  const r=[...l];
+  if(o)r.sort(por(T[o.k]||T.fecha,o.d));
+  else if(F.orden==='valor'||F.valor||C.foco==='valor')r.sort(por(cqValor,-1));
+  else r.sort(por(T.fecha,F.orden==='viejas'||campo==='limite'||F.espera?1:-1));
+  return {l:r,campo};
+}
+function cqTodasEnviadas(F){return !!(F.tarde||F.falta==='precio'||(F.estado&&F.estado.length===1&&F.estado[0]==='Enviada'))}
+function cqResultado(C){
+  const F=C.F,base=cqFiltrar(F),cuentan=cqCuentan(base);
+  let lider=null,valGrupo=null,todosGrupos=null,grupos=F.grupo?cqAgrupar(base,F.grupo,cuentan,F):null;
+  if(grupos){
+    const val={exito:g=>g.m.exito,dias:g=>g.m.dias,tiempo:g=>g.m.tiempo,valor:g=>F.venta==='si'?g.m.vendVal:g.m.cot,n:g=>g.m.n,prom:g=>g.m.cotN?g.m.cot/g.m.cotN:null}[C.foco==='n'&&F.venta==='si'?'valor':C.foco];valGrupo=val;todosGrupos=grupos;
+    if(F.rank){const L=grupos.filter(g=>g.k&&g.m.n&&val(g)!==null&&val(g)!==undefined);if(L.length){const t=(F.rank==='menos'?Math.min:Math.max)(...L.map(val));lider=L.filter(g=>val(g)===t)}}
+    if(F.sinVenta)grupos=grupos.filter(g=>g.k&&!g.m.vend&&g.m.n>=2);
+    const pes={exito:g=>g.m.exito??-1,dias:g=>-(g.m.dias??1e9),tiempo:g=>g.m.tiempo??-1,valor:g=>F.venta==='si'?g.m.vendVal:g.m.cot,n:g=>g.m.n,prom:g=>g.m.cot}[F.sinVenta?'n':C.foco==='n'&&F.venta==='si'?'valor':C.foco];
+    if(F.grupo==='mes')grupos.sort((a,b)=>a.k<b.k?-1:1);else grupos.sort((a,b)=>pes(b)-pes(a)||b.m.n-a.m.n);
+    if(lider&&F.grupo!=='mes'&&!F.top){const nu=g=>val(g)===null||val(g)===undefined||!g.k;grupos.sort((a,b)=>nu(a)-nu(b)||(F.rank==='menos'?val(a)-val(b):val(b)-val(a))||b.m.n-a.m.n)}
+    if(C.orden&&C.orden.g){const f=C.orden.g==='t'?g=>akNorm(g.t):C.orden.g==='n'?g=>g.m.n:g=>g.m[C.orden.g]??-1;grupos.sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*C.orden.d})}
+    if(F.top)grupos=grupos.slice(0,F.top);
+  }
+  const ord=cqOrdenar(F.sinVenta&&grupos?grupos.flatMap(g=>g.l):base,F,C.orden&&C.orden.g?{...C,orden:null}:C);
+  let lista=ord.l;if(F.top&&!F.grupo)lista=lista.slice(0,F.top);
+  const final=lista.length===base.length?cuentan:cqCuentan(lista);
+  return {lista,campo:ord.campo,grupos,lider,valGrupo,todosGrupos,m:cqMedir(lista,final),cuentan:final};
+}
+const cqN1=v=>v===null||v===undefined?'—':(Math.round(v*10)/10).toLocaleString('es-CO');
+const cqPct=v=>v===null||v===undefined?'—':Math.round(v)+' %';
+function cqTitulo(C,R){
+  const F=C.F,m=R.m,n=m.n,of=`${fmtNum(n)||'0'} oferta${n===1?'':'s'}`;
+  if(F.sinVenta)return `${R.grupos.length} cliente${R.grupos.length===1?'':'s'} con 2 ofertas o más y ninguna compra`;
+  if(F.cliNuevo&&R.grupos)return `${R.grupos.length} cliente${R.grupos.length===1?'':'s'} nuevo${R.grupos.length===1?'':'s'}, con ${of}`;
+  if(F.rank&&R.lider){const L=R.lider,g=L[0].m,q=L.length>3?`${L.length} iguales`:L.map(x=>x.t).join(' y '),c=`${fmtNum(g.n)||'0'} oferta${g.n===1?'':'s'}`,en=L.length===1?` en ${c}`:'';
+    const d=C.foco==='dias'?`${cqN1(g.dias)} días en promedio`+en:C.foco==='tiempo'?`${cqPct(g.tiempo)} a tiempo`+en:C.foco==='exito'?`${cqPct(g.exito)} de las enviadas se vendieron`:C.foco==='prom'?`${fmtKSum(g.cot/g.cotN)} en promedio por oferta`:F.venta==='si'?`${fmtKSum(g.vendVal)||'$0'} vendidos`+en:C.foco==='valor'?`${fmtKSum(g.cot)||'$0'} cotizados`+en:c;
+    return (['usuario','com'].includes(App.currentUser.rol)?'Solo entre tus ofertas, ':'')+(F.rank==='menos'&&F.venta==='si'?'De los que sí tienen ventas, ':'')+q+': '+d}
+  if(C.foco==='prom')return m.cotN?`${fmtKSum(m.cot/m.cotN)} en promedio por oferta (${m.cotN} con precio)`:'No hay ofertas con precio para calcularlo';
+  if(F.top===1&&!F.grupo&&n)return `${R.lista[0].numero||'Sin número'}: ${fmtKSum(cqValor(R.lista[0]))||'sin valor'}`;
+  if(C.foco==='exito')return m.exito===null?'No hay ofertas enviadas para calcularlo':`${cqPct(m.exito)} de las enviadas se vendieron`;
+  if(C.foco==='dias')return m.dias===null?'No hay fechas para calcularlo':`${cqN1(m.dias)} días en promedio, de recibida a enviada`;
+  if(C.foco==='tiempo'&&!F.tarde)return m.tiempo===null?'No hay fechas para calcularlo':`${cqPct(m.tiempo)} enviadas a tiempo`;
+  if(C.foco==='valor'&&n)return F.venta==='si'?`${fmtKSum(m.vendVal)||'$0'} vendidos en ${of}`:`${fmtKSum(m.cot)||'$0'} cotizados en ${of}`;
+  return of;
+}
+
+// ── Pantalla ──
+function cqGuardadas(){try{const v=JSON.parse(LS.get('gim_consultas_'+(App.currentUser?.id||'0'))||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
+function cqGuardarLista(l){LS.set('gim_consultas_'+(App.currentUser?.id||'0'),JSON.stringify(l.slice(0,20)))}
+function cqEditorHTML(C){
+  const F=C.F||{},k=C.ed;if(!k)return '';
+  const sel=(id,ops,v)=>`<select class="fsel" id="${id}">${ops.map(([a,b])=>`<option value="${e(String(a))}"${String(a)===String(v)?' selected':''}>${e(b)}</option>`).join('')}</select>`;
+  let c='';
+  if(k==='nuevo'){
+    const t=[['cliente','Cliente'],['persona','Licitador o comercial'],['fecha','Fechas'],['estado','Estado'],['venta','Vendidas o sin vender'],['valor','Valor'],['tipo','Inicial o actualización'],['texto','Palabras del asunto'],['grupo','Resumen por…']].filter(x=>!F[x[0]]);
+    return `<div class="cq-ed">${t.map(([a,b])=>`<button class="ak-chip" data-cqed="${a}">${b}</button>`).join('')}<button class="btn btn-sm btn-outline" id="cqEdX">Cerrar</button></div>`;
+  }
+  if(k==='cliente')c=`<input class="finput" id="cqE1" list="cqCli" placeholder="Nombre del cliente" value="${e(F.cliente&&F.cliente.length===1?F.cliente[0]:'')}"><datalist id="cqCli">${[...cqClientes().keys()].sort().map(x=>`<option value="${e(x)}">`).join('')}</datalist>`;
+  else if(k==='persona'){const P=[...cqPersonas().values()].filter(x=>x.lic+x.com).sort((a,b)=>a.n.localeCompare(b.n)),a=F.persona&&F.persona[0];
+    c=sel('cqE1',P.map(x=>[x.n,x.n]),a&&(P.find(x=>akNorm(x.n)===akNorm(a.n))||{}).n)+sel('cqE2',[['ambos','Licitador o comercial'],['lic','Como licitador'],['com','Como comercial']],a?a.r:'ambos')}
+  else if(k==='estado')c=sel('cqE1',[['Activas','Activas (sin enviar)'],...ESTADOS.map(x=>[x,x])],F.estado&&F.estado[0]);
+  else if(k==='venta')c=sel('cqE1',[['si','Vendidas'],['no','Sin vender']],F.venta);
+  else if(k==='tipo')c=sel('cqE1',[['ini','Solo ofertas iniciales'],['act','Solo actualizaciones']],F.tipo);
+  else if(k==='grupo')c=sel('cqE1',Object.entries(CQ_GRUPOS),F.grupo);
+  else if(k==='texto')c=`<input class="finput" id="cqE1" placeholder="Ej.: media tensión" value="${e((F.texto||[]).join(' '))}">`;
+  else if(k==='valor')c=`<label>Desde <input class="finput" id="cqE1" type="number" min="0" inputmode="decimal" value="${F.valor&&F.valor.min!=null?F.valor.min/1e6:''}"></label><label>Hasta <input class="finput" id="cqE2" type="number" min="0" inputmode="decimal" value="${F.valor&&F.valor.max!=null?F.valor.max/1e6:''}"></label><span>millones de pesos</span>`;
+  else if(k==='quieta')c=`<label>Más de <input class="finput" id="cqE1" type="number" min="1" value="${F.quieta}"></label><span>días</span>`;
+  else if(k==='espera')c=`<label>Enviadas hace <input class="finput" id="cqE1" type="number" min="0" value="${F.espera.min||0}"></label><label>a <input class="finput" id="cqE2" type="number" min="0" placeholder="sin tope" value="${F.espera.max??''}"></label><span>días</span>`;
+  else if(k==='fecha'){const p=F.fecha?F.fecha.per:{k:'mes',d:0},Y=new Date().getFullYear(),r=F.fecha?cqRango(p):['',''];
+    const pre=[[{k:'dia',d:0},'Hoy'],[{k:'sem',d:0},'Esta semana'],[{k:'sem',d:-1},'Semana pasada'],[{k:'mes',d:0},'Este mes'],[{k:'mes',d:-1},'Mes pasado'],[{k:'ult',n:30},'Últimos 30 días'],[{k:'ano',d:0},'Este año'],[{k:'y',y:Y-1},String(Y-1)]].map(([a,b])=>[JSON.stringify(a),b]);
+    const v=JSON.stringify(p),esta=pre.some(x=>x[0]===v);
+    c=sel('cqE1',Object.entries(CQ_CAMPOS),F.fecha?F.fecha.campo:'recibida')+sel('cqE2',[...pre,['otra','Otras fechas']],esta?v:'otra')+`<span class="cq-otras" id="cqOtras"${esta?' hidden':''}><label>Del <input class="finput" type="date" id="cqE3" value="${/^000|^999/.test(r[0])?'':r[0]}"></label><label>al <input class="finput" type="date" id="cqE4" value="${/^000|^999/.test(r[1])?'':r[1]}"></label></span>`}
+  return `<div class="cq-ed" data-k="${k}">${c}<button class="btn btn-sm btn-primary" id="cqEdOk">Aplicar</button><button class="btn btn-sm btn-outline" id="cqEdX">Cerrar</button></div>`;
+}
+function cqKpis(C,R){
+  const F=C.F,m=R.m,K=[],p=(l,v,t)=>K.push(`<div class="ak-kpi" title="${e(t||'')}"><div class="ak-kpi-n">${v}</div><div class="ak-kpi-l">${l}</div></div>`);
+  p('Ofertas',fmtNum(m.n)||'0');
+  if(F.venta!=='si')p('Valor cotizado',fmtKSum(m.cot)||'—','De cada oferta cuenta solo la última versión con precio, para no sumarla varias veces');
+  if(F.venta!=='no'&&!F.espera&&(m.vend||F.venta==='si'))p('Vendido'+(F.venta==='si'?'':` (${m.vend})`),fmtKSum(m.vendVal)||'—','Suma de las ofertas marcadas como vendidas');
+  if(m.env&&F.venta!=='si'&&F.venta!=='no'&&!F.espera)p('Vendidas de las enviadas',cqPct(m.exito),`${m.vend} vendidas de ${m.env} enviadas`);
+  if(m.diasN)p('Días de recibida a enviada',cqN1(m.dias),`Promedio de ${m.diasN} ofertas con las dos fechas`);
+  if(m.tiempoN&&!F.tarde)p('Enviadas a tiempo',cqPct(m.tiempo),`Enviadas en la fecha límite o antes. ${m.tiempoN} ofertas con las dos fechas`);
+  return `<div class="ak-kpis">${K.join('')}</div>`;
+}
+function cqGruposHTML(C,R){
+  const F=C.F,g=R.grupos,val=F.venta==='si'?'vendVal':'cot',mx=Math.max(1,...g.map(x=>C.foco==='n'&&F.venta!=='si'?x.m.n:x.m[val]));
+  const th=(k,l)=>`<th class="${k==='t'?'th-left':''}"><button class="cq-th" data-cqg="${k}">${l}${C.orden&&C.orden.g===k?(C.orden.d>0?' ↑':' ↓'):''}</button></th>`;
+  return `<div class="tbl-wrap cq-tw"><table class="tbl cq-tbl cq-grp"><thead><tr>${th('t',CQ_GRUPOS[F.grupo])}${th('n','Ofertas')}${F.venta!=='si'?th('cot','Cotizado'):''}${F.venta!=='no'?th('vend','Vendidas')+th('vendVal','Vendido'):''}${F.venta?'':th('exito','% vendidas')}${th('dias','Días envío')}${th('tiempo','A tiempo')}</tr></thead><tbody>
+    ${g.map((x,i)=>`<tr data-cqfila="${i}" tabindex="0" title="Ver sus ofertas"><td class="td-left"><b>${e(x.t)}</b><span class="ak-row-bar"><span style="width:${Math.round((C.foco==='n'&&F.venta!=='si'?x.m.n:x.m[val])/mx*100)}%;background:var(--macc)"></span></span></td><td>${x.m.n}</td>${F.venta!=='si'?`<td>${fmtKSum(x.m.cot)||'—'}</td>`:''}${F.venta!=='no'?`<td>${x.m.vend||0}</td><td>${fmtKSum(x.m.vendVal)||'—'}</td>`:''}${F.venta?'':`<td>${cqPct(x.m.exito)}</td>`}<td>${cqN1(x.m.dias)}</td><td>${cqPct(x.m.tiempo)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function cqListaHTML(C,R){
+  const l=R.lista.slice(0,C.ver);if(!l.length)return '';
+  const mas=R.lista.length>C.ver?`<button class="btn btn-outline cq-mas" id="cqMas">Ver ${Math.min(100,R.lista.length-C.ver)} más (faltan ${R.lista.length-C.ver})</button>`:'';
+  const tit=`<div class="cg-sec-t">Ofertas (${R.lista.length})</div>`;
+  if(IS_MOBILE())return tit+`<div class="cq-cards">${l.map(o=>cgOfferCard(o,{resp:true})).join('')}</div>${mas}`;
+  const th=(k,t,iz)=>`<th class="${iz?'th-left':''}"><button class="cq-th" data-cqo="${k}">${t}${C.orden&&C.orden.k===k?(C.orden.d>0?' ↑':' ↓'):''}</button></th>`;
+  const fl={recibida:'Recibida',envio:'Enviada',venta:'Venta',limite:'Límite',cancela:'Cancelada'}[R.campo],hoy=C.F.espera;
+  return tit+`<div class="tbl-wrap cq-tw"><table class="tbl cq-tbl"><thead><tr>${th('numero','Oferta',1)}${th('cliente','Cliente',1)}<th class="th-left">Asunto</th>${th('responsable','Licitador',1)}${th('comercial','Comercial',1)}${th('estado','Estado')}${th('fecha',fl)}${th('valor','Valor')}</tr></thead><tbody>
+    ${l.map(o=>{const f=cqFecha(o,R.campo),sc=o.vendida?'#0f7a3d':cgStageColor(o.estado);return `<tr data-oid="${e(sid(o.id))}" tabindex="0"><td class="td-left cq-num">${ofEnlace(o)?`<a href="#" class="offer-link" data-link="${e(o.link||'')}" data-num="${e(o.numero||'')}" title="${ofEnlTit(o)}">${e(o.numero)}</a>`:e(o.numero||'SIN Nº')}</td>
+      <td class="td-left">${e(o.cliente||'—')}</td><td class="td-left cq-as" title="${e(o.asunto||'')}">${e(o.asunto||'')}</td><td class="td-left">${e(o._partes?o._partes.map(x=>x.responsable).join(' y '):o.responsable||'—')}</td><td class="td-left">${e(cqComercial(o)||'—')}</td>
+      <td><span class="cq-est" style="color:${sc};border-color:${sc}">${o.vendida?'Vendida':e(o.estado)}</span></td><td>${f&&/^\d{4}-\d\d-\d\d$/.test(f)?asgDmy(f):'—'}${hoy&&f?`<small> · ${-daysUntil(f)} d</small>`:''}</td><td class="cq-v">${(o.vendida?getPrecioEfectivo(o):getPreciosByMoneda(o)).map(p=>e(fmt(p.valor,p.moneda))).join('<br>')||'—'}</td></tr>`}).join('')}
+  </tbody></table></div>${mas}`;
+}
+function cqCompararHTML(C){
+  const F=C.F,pool=repPool(),X=F.comparar.map(per=>{const l=cqFiltrar({...F,fecha:{campo:F.fecha.campo,per}},pool);return {per,m:cqMedir(l,cqCuentan(l))}});
+  const [a,b]=X,fila=(l,f,txt,sub)=>{const x=f(a.m),y=f(b.m);const d=x==null||y==null?null:x-y;return `<tr><td class="td-left">${l}</td><td>${txt(x)}</td><td>${txt(y)}</td><td class="cq-v">${d===null?'—':d===0?'igual':(d>0?'▲ ':'▼ ')+(sub?sub(Math.abs(d)):txt(Math.abs(d)))}</td></tr>`};
+  const n0=v=>fmtNum(v)||'0',$=v=>fmtKSum(v)||'$0',pt=v=>Math.round(v)+(Math.round(v)===1?' punto':' puntos');
+  return `<div class="tbl-wrap cq-tw"><table class="tbl cq-tbl cq-cmp"><thead><tr><th class="th-left">${CQ_CAMPOS[F.fecha.campo]}</th>${X.map((x,i)=>`<th><button class="cq-th" data-cqcmp="${i}" title="Ver sus ofertas">${e(cqPerTxt(x.per))}</button></th>`).join('')}<th>Diferencia</th></tr></thead><tbody>
+    ${fila('Ofertas',m=>m.n,n0)}${F.venta==='si'?'':fila('Valor cotizado',m=>m.cot,$)}${fila('Vendidas',m=>m.vend,n0)}${fila('Valor vendido',m=>m.vendVal,$)}${F.venta?'':fila('Vendidas de las enviadas',m=>m.exito,cqPct,pt)}${fila('Días de recibida a enviada',m=>m.dias,cqN1)}${fila('Enviadas a tiempo',m=>m.tiempo,cqPct,pt)}
+  </tbody></table></div>`;
+}
+// ── ¿Cómo se calculó? ──
+// Se arma con las mismas listas y funciones del resultado. Cada paso trae las ofertas que usó, para poder revisarlas.
+function cqPlata(l){ // «COP 100 + USD 10 × 3.750 = COP 37.600»
+  const m=akMoney(l),t=Number((App.tasa||{}).usdMul)||0;if(!m.u)return fmt(m.c,'COP');
+  if(!t)return `${fmt(m.c,'COP')}. Los ${fmt(m.u,'USD')} no se sumaron porque hoy no hay tasa publicada`;
+  return `${m.c?fmt(m.c,'COP')+' + ':''}${fmt(m.u,'USD')} × ${fmtNum(t)} = ${fmt(m.eq,'COP')}`;
+}
+const cqTieneVenta=o=>Array.isArray(o.precioVenta)&&o.precioVenta.some(p=>p.valor>0);
+const cqOf=n=>`${fmtNum(n)||'0'} oferta${n===1?'':'s'}`;
+// Ofertas sumadas que comparten consecutivo con otra también sumada (dos licitadores sin enlazar, o el año mal escrito)
+function cqRepetidas(l){
+  const k=o=>(/GIM-C-(\d+)-/i.exec(o.numero||'')||[])[1]||'',m=new Map();l.forEach(o=>{const x=k(o);if(x)m.set(x,(m.get(x)||0)+1)});
+  return l.filter(o=>m.get(k(o))>1).sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
+}
+function cqFechaMal(d){return !d||d<'2015'||d>String(new Date().getFullYear()+3)}
+function cqExplicar(C,R){
+  const F=C.F,P=[],subs={},rol=App.currentUser.rol,pool=repPool();
+  // b(clave, texto del botón, ofertas): el número del botón siempre sale de la lista
+  const b=(k,l,list)=>{if(!list.length)return null;subs[k]={l,list};return {k,l,n:list.length}};
+  let otra=false;const paso=(t,p,bs)=>P.push({t,p:p.filter(Boolean),b:(bs||[]).filter(Boolean),otra});
+  const campo=F.fecha?F.fecha.campo:'',falta=[],faltaB=[];
+  const tomadas=F.comparar?null:F.sinVenta?R.lista:F.top&&!F.grupo?cqFiltrar(F,pool):R.lista;
+  // 1. Qué ofertas se tomaron
+  const FE={recibida:'la fecha de recepción',envio:'la fecha de envío',venta:'la fecha de venta',limite:'la fecha límite',cancela:'el día en que pasó a Cancelada'}[campo];
+  const reglas=[],visto=cqFiltroTxt(F).filter(c=>!['grupo','top','sinVenta','cliNuevo','comparar'].includes(c.k)).map(c=>'«'+c.l+'»');
+  const base1=`Partí de las ${cqOf(pool.length)} ${['usuario','com'].includes(rol)?'a tu nombre, que son las que puedes ver':'que puedes ver'}`;
+  const todas=F.comparar?null:tomadas;
+  if(F.comparar)reglas.push(`${base1}. Para cada periodo miré ${FE}${visto.length?' y dejé las que cumplen '+visto.join(' y '):''}.`);
+  else reglas.push(visto.length?`${base1}, y dejé las ${fmtNum(todas.length)||'0'} que cumplen ${visto.join(' y ')}.`:`${base1}. No hay filtros: entran todas.`);
+  const l1=F.comparar?[]:todas,bs1=[F.comparar?null:b('tomadas','Ofertas que tomé',l1)];
+  if(F.cliente)reglas.push('El cliente se compara con el nombre exacto; los nombres distintos no se unen.');
+  if(F.texto)reglas.push('Las palabras se buscan en asunto, descripción, referencia, cliente, contacto y número.');
+  if(F.valor)reglas.push('Para el filtro de valor uso el valor de cada oferta en pesos.');
+  if(F.espera)reglas.push('Los días se cuentan desde la fecha de envío hasta hoy. Solo entran las que siguen en Enviada, sin marcar como vendidas.');
+  if(F.quieta!=null)reglas.push('Los días sin movimiento se cuentan desde la última modificación de la oferta en la app.');
+  if(F.vencida)reglas.push('Vencida: sigue activa y su fecha límite ya pasó.');
+  if(F.estado&&F.estado.includes('Activas'))reglas.push('Activas: todas menos las enviadas, canceladas y vendidas.');
+  if(F.estado&&F.estado.includes('Enviada')&&!F.venta)reglas.push('En Enviada también entran las que ya se vendieron.');
+  if(F.tipo)reglas.push('Una actualización es la que lleva ACT en el número.');
+  const act=l1.filter(o=>odActNum(o)),conj=l1.filter(o=>o._partes);
+  if(act.length&&!F.tipo&&F.act==null){reglas.push('Cada actualización (ACT) cuenta como una oferta aparte.');bs1.push(b('act','Son actualizaciones',act))}
+  if(conj.length){reglas.push('Una oferta en conjunto cuenta como una sola, con la suma de los dos licitadores.');bs1.push(b('conj','En conjunto',conj))}
+  if(F.top&&!F.grupo)reglas.push(`Las ordené ${F.orden==='valor'||C.foco==='valor'?'de mayor a menor valor':'por fecha'} y las cifras de arriba son solo de ${F.top===1?'la primera':'las primeras '+F.top}.`);
+  paso('Qué ofertas tomé',reglas,bs1);
+  // Fechas que no estaban y con cuál se reemplazaron
+  const fRe=(l,suf)=>{
+    if(campo==='venta'){const s=l.filter(o=>!o.fechaVenta);if(s.length)falta.push(`${cqOf(s.length)} vendida${s.length===1?'':'s'}${suf||''} sin fecha de venta: usé la de envío (y si tampoco estaba, la última modificación). El periodo puede no ser el real.`);faltaB.push(b('sfv'+(suf||''),'Sin fecha de venta'+(suf||''),s))}
+    if(campo==='recibida'){const s=l.filter(o=>!o.fechaRecepcion);if(s.length)falta.push(`${cqOf(s.length)}${suf||''} sin fecha de recepción: usé el día en que se creó en la app.`);faltaB.push(b('sfr'+(suf||''),'Sin fecha de recepción'+(suf||''),s))}
+    if(campo==='cancela'){const s=l.filter(o=>!(Array.isArray(o.historial_estados)?o.historial_estados:[]).some(x=>x&&x.estado==='Cancelada'&&x.ts));if(s.length)falta.push(`${cqOf(s.length)}${suf||''} sin el día de la cancelación: usé la última modificación.`);faltaB.push(b('sfc'+(suf||''),'Sin día de cancelación'+(suf||''),s))}
   };
-  document.getElementById('akGo')?.addEventListener('click',go);
-  document.getElementById('akInput')?.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();go()}});
-  document.getElementById('akClear')?.addEventListener('click',()=>{App.akQ='';render()});
-  document.querySelectorAll('[data-akq]').forEach(b=>b.addEventListener('click',()=>{
-    App.akQ=b.dataset.akq;
-    App.akHist=[b.dataset.akq,...(App.akHist||[]).filter(x=>x!==b.dataset.akq)].slice(0,5);
-    render();
-  }));
-  document.querySelectorAll('.ak-offers .cg-off[data-oid]').forEach(c=>c.addEventListener('click',()=>{
-    App.view='lista';App.selOffer=c.dataset.oid;render();
-  }));
-  fillAvatars(document.querySelector('.ak-wrap')||undefined);
+  // 2. De dónde sale cada cifra que se ve
+  const precio='De cada una sumo el valor en pesos y el valor en dólares pasado a pesos.';
+  if(F.comparar){
+    const X=F.comparar.map((per,i)=>{const l=cqFiltrar({...F,fecha:{campo,per}},pool);fRe(l,' en '+cqPerTxt(per));return {t:cqPerTxt(per),l,m:cqMedir(l,cqCuentan(l)),i}});
+    paso('Cómo saqué cada cifra',[...X.map(x=>`${x.t}: ${cqOf(x.m.n)}, ${x.m.vend} vendida${x.m.vend===1?'':'s'}.`),
+      F.venta==='si'?'':'Valor cotizado: de cada número, solo la última versión con precio.','Valor vendido: suma de las marcadas como vendidas. Si tienen precio de venta, uso ese; si no, el de la oferta.',
+      F.venta?'':'Vendidas de las enviadas: vendidas dividido entre las que ya se enviaron.','Días: promedio entre recibida y enviada. A tiempo: enviadas en la fecha límite o antes.','La diferencia es el primer periodo menos el segundo.'],
+      X.flatMap(x=>[b('per'+x.i,x.t[0].toUpperCase()+x.t.slice(1),x.l),b('perv'+x.i,'Vendidas en '+x.t,x.l.filter(o=>o.vendida))]));
+  }else{
+    const l=R.lista,m=R.m,ve=l.filter(o=>o.vendida),en=l.filter(cqEnviada),D=[];
+    fRe(l);
+    if(F.venta!=='si'&&l.length){
+      const c=l.filter(o=>R.cuentan.has(o)),sp=l.filter(o=>!(cqValor(o)>0)),vi=l.filter(o=>cqValor(o)>0&&!R.cuentan.has(o)),pv=c.filter(o=>o.vendida&&cqTieneVenta(o)),rep=cqRepetidas(c);
+      D.push(['cot',()=>paso(`Valor cotizado: ${fmtKSum(m.cot)||'$0'}`,[`Sumé ${cqOf(c.length)}. ${precio}`,c.length?cqPlata(c)+'.':'',vi.length?`Dejé por fuera ${cqOf(vi.length)} con precio porque hay una versión más nueva de la misma oferta. Si no, se sumaría varias veces.`:'',rep.length?`${rep.length} comparten número con otra que también sumé, casi siempre de otro licitador. Si es la misma cotización registrada dos veces, su valor está repetido.`:'',pv.length?`En ${pv.length} que ya se ${pv.length===1?'vendió':'vendieron'} usé el precio de venta.`:'',C.foco==='prom'&&m.cotN?`Promedio: ${fmt(m.cot,'COP')} ÷ ${m.cotN} = ${fmt(m.cot/m.cotN,'COP')}.`:'',sp.length?`${cqOf(sp.length)} sin precio: cuenta${sp.length===1?'':'n'} en la cantidad, pero no suma${sp.length===1?'':'n'} valor.`:''],
+        [b('cot','Las que sumé',c),b('rep','Mismo número, posible repetido',rep),b('sp','Sin precio',sp),b('viejas','Versiones anteriores, no sumadas',vi),b('cotpv','Con precio de venta',pv)])]);
+    }
+    if(F.venta!=='no'&&!F.espera&&(ve.length||F.venta==='si')&&l.length){
+      const pv=ve.filter(cqTieneVenta),po=ve.filter(o=>!cqTieneVenta(o)&&cqValor(o)>0),np=ve.filter(o=>!(cqValor(o)>0));
+      D.push(['ven',()=>paso(`Vendido: ${fmtKSum(m.vendVal)||'$0'}`,[`Sumé las ${cqOf(ve.length)} marcadas como vendidas. ${precio}`,ve.length?cqPlata(ve)+'.':'',pv.length||po.length?`En ${pv.length} usé el precio de venta; en ${po.length} no hay, y usé el precio de la oferta.`:'','Es la misma regla de Reportes.',np.length?`${cqOf(np.length)} vendida${np.length===1?'':'s'} sin precio: no suma${np.length===1?'':'n'} valor.`:''],
+        [b('venp','Vendidas sin precio',np),F.venta==='si'?null:b('ven','Las vendidas',ve),b('venpv','Con precio de venta',pv),b('venpo','Con precio de la oferta',po)])]);
+    }
+    if(en.length&&!F.venta&&!F.espera)D.push(['exi',()=>paso(`Vendidas de las enviadas: ${cqPct(m.exito)}`,[`${ve.length} vendida${ve.length===1?'':'s'} ÷ ${en.length} enviada${en.length===1?'':'s'}. Las que aún no se envían no entran.`],[b('env','Las enviadas',en),subs.ven?null:b('ven','Las vendidas',ve)])]);
+    const dd=o=>{const a=String(o.fechaEnvio||'').slice(0,10),r=String(o.fechaRecepcion||'').slice(0,10);return a&&r?Math.round((new Date(a+'T12:00:00')-new Date(r+'T12:00:00'))/864e5):null};
+    const dOk=en.filter(o=>{const d=dd(o);return d!==null&&d>=0&&d<=365}),dMal=en.filter(o=>{const d=dd(o);return d!==null&&!(d>=0&&d<=365)}),dNo=en.filter(o=>dd(o)===null);
+    if(m.diasN){D.push(['dia',()=>paso(`Días de recibida a enviada: ${cqN1(m.dias)}`,[`Promedio de ${cqOf(dOk.length)}: de la fecha de recepción a la de envío suman ${fmtNum(dOk.reduce((s,o)=>s+dd(o),0))||'0'} días.`,'Son días de calendario, con fines de semana.',dMal.length?`${cqOf(dMal.length)} con fechas que no cuadran (enviada antes de recibida, o más de un año después): no entra${dMal.length===1?'':'n'} en los días.`:'',dNo.length?`${cqOf(dNo.length)} enviada${dNo.length===1?'':'s'} sin fecha de envío o de recepción: no entra${dNo.length===1?'':'n'} en los días.`:''],[b('dias','Las del promedio',dOk),b('dmal','Fechas que no cuadran',dMal),b('dno','Sin las dos fechas',dNo)])])}
+    const tOk=en.filter(o=>o.fechaEnvio&&o.fechaLimite),aT=tOk.filter(o=>String(o.fechaEnvio).slice(0,10)<=String(o.fechaLimite).slice(0,10)),tNo=en.filter(o=>o.fechaEnvio&&!o.fechaLimite);
+    if(m.tiempoN&&!F.tarde){D.push(['tie',()=>paso(`Enviadas a tiempo: ${cqPct(m.tiempo)}`,[`${aT.length} enviada${aT.length===1?'':'s'} en la fecha límite o antes ÷ ${tOk.length} con las dos fechas.`,tNo.length?`${cqOf(tNo.length)} sin fecha límite: no entra${tNo.length===1?'':'n'} en «a tiempo».`:''],[b('tiempo','A tiempo',aT),b('tarde','Tarde',tOk.filter(o=>!aT.includes(o))),b('tno','Sin fecha límite',tNo)])])}
+    // Primero la cifra por la que se preguntó
+    const pri={dias:'dia',tiempo:'tie',exito:'exi',prom:'cot',valor:F.venta==='si'?'ven':'cot'}[C.foco]||(F.venta==='si'?'ven':F.sinVenta||F.cliNuevo||F.rank?'':'cot');
+    D.sort((x,y)=>(y[0]===pri)-(x[0]===pri));
+    const orden=()=>{
+      const L=R.lider;if(!F.rank||!L)return;const nom={dias:'días en promedio',tiempo:'% a tiempo',exito:'% de vendidas',prom:'valor promedio',valor:F.venta==='si'?'valor vendido':'valor cotizado',n:'cantidad de ofertas'}[C.foco==='n'&&F.venta==='si'?'valor':C.foco];
+      const V=R.valGrupo,tx=g=>{const v=V(g);return ['dias'].includes(C.foco)?cqN1(v):['tiempo','exito'].includes(C.foco)?cqPct(v):C.foco==='n'&&F.venta!=='si'?cqOf(v):fmtKSum(v)||'$0'};
+      const re=R.todosGrupos.filter(g=>g.k&&g.m.n&&V(g)!=null&&!L.includes(g)).sort((x,y)=>F.rank==='menos'?V(x)-V(y):V(y)-V(x)),g=L[0];
+      paso(`Por qué ${L.length>3?L.length+' iguales':L.map(x=>x.t).join(' y ')}`,[`Agrupé por ${CQ_GRUPOS[F.grupo].toLowerCase()} y comparé ${nom}. ${F.rank==='menos'?'El más bajo':'El más alto'} es ${tx(g)}${L.length>1?', con empate':''}.`,re.length?`Sigue ${re[0].t}, con ${tx(re[0])}.`:'No hay otro con quién comparar.',
+        ['dias','tiempo','exito','prom'].includes(C.foco)?'Con pocas ofertas, un promedio o porcentaje cambia mucho: mira la cantidad en la tabla.':'',F.grupo==='responsable'&&l.some(o=>o._partes)?'Las ofertas en conjunto se reparten: cada licitador lleva su parte.':''],L.slice(0,3).map((x,i)=>b('lid'+i,'Ofertas de '+x.t,x.l)))};
+    if(F.rank&&R.lider)orden();
+    if(F.sinVenta)paso('Cómo saqué los clientes',[`Agrupé por cliente las ofertas ${visto.length?'que cumplen los filtros':'que puedes ver'}, con sus actualizaciones, y dejé los que tienen 2 o más y ninguna marcada como vendida: ${R.grupos.length}.`,F.fecha?'Solo miré ese periodo: un cliente pudo comprar antes o después.':'','Si una venta no se marcó en la app, ese cliente aparece aquí.']);
+    if(F.cliNuevo)paso('Cómo saqué los clientes nuevos',['Nuevo: tiene ofertas recibidas en ese periodo y ninguna anterior en la app.','La app no sabe de ofertas que nunca se cargaron. Si el nombre se escribió distinto, sale como nuevo.']);
+    D.forEach(x=>{otra=x[0]!==pri;x[1]()});otra=false;
+  }
+  // 3. Lo que puede faltar
+  if(!F.comparar&&F.fecha){
+    const G={...F};delete G.fecha;delete G.cliNuevo;delete G.top;let sf=cqFiltrar(G,pool).filter(o=>cqFechaMal(cqFecha(o,campo)));
+    if(campo==='envio')sf=sf.filter(cqEnviada);else if(campo==='venta')sf=sf.filter(o=>o.vendida);else if(campo==='cancela')sf=sf.filter(o=>o.estado==='Cancelada');
+    if(sf.length){falta.push(`${cqOf(sf.length)} cumple${sf.length===1?'':'n'} lo demás, pero ${sf.length===1?'tiene':'tienen'} mal o vacía ${FE}: ${sf.length===1?'quedó':'quedaron'} por fuera.`);faltaB.push(b('sinf','Por fuera, sin fecha válida',sf))}}
+  if(!F.comparar&&F.espera){const sf=pool.filter(o=>o.estado==='Enviada'&&!o.vendida&&!o.fechaEnvio);const G={...F};delete G.espera;const ok=new Set(cqFiltrar(G,pool)),s2=sf.filter(o=>ok.has(o));if(s2.length){falta.push(`${cqOf(s2.length)} enviada${s2.length===1?'':'s'} sin fecha de envío: no se sabe hace cuánto, ${s2.length===1?'quedó':'quedaron'} por fuera.`);faltaB.push(b('sine','Por fuera, sin fecha de envío',s2))}}
+  if(!F.comparar&&F.valor){const G={...F};delete G.valor;delete G.top;const sv=cqFiltrar(G,pool).filter(o=>!(cqValor(o)>0));if(sv.length){falta.push(`${cqOf(sv.length)} cumple${sv.length===1?'':'n'} lo demás, pero sin precio: ${sv.length===1?'quedó':'quedaron'} por fuera.`);faltaB.push(b('sinv','Por fuera, sin precio',sv))}}
+  if(!F.comparar){
+    const pr=o=>o.vendida||cqTieneVenta(o)?getPrecioEfectivo(o):getPreciosByMoneda(o);
+    const va=R.lista.filter(o=>['COP','USD'].some(x=>pr(o).filter(p=>p.moneda===x&&Number(p.valor)>0).length>1)),ot=R.lista.filter(o=>pr(o).some(p=>!['COP','USD'].includes(p.moneda)&&Number(p.valor)>0));
+    if(va.length){falta.push(`${cqOf(va.length)} con más de un valor en la misma moneda: solo cuento el primero.`);faltaB.push(b('varios','Con varios valores',va))}
+    if(ot.length){falta.push(`${cqOf(ot.length)} con valor en euros u otra moneda: ese valor no se suma.`);faltaB.push(b('otras','En otra moneda',ot))}
+  }
+  paso('Qué puede faltar',falta.length?falta:['No encontré datos vacíos que cambien qué ofertas entran.'],faltaB);
+  return {pasos:[...P.filter(x=>!x.otra),...P.filter(x=>x.otra)],subs};
+}
+function cqExplicaEsp(x){ // las cuatro que no son listas de ofertas
+  const t=App.tasa||{},y=x.per?x.per.y:new Date().getFullYear();
+  if(x.t==='tasa')return [{t:'De dónde sale',p:['Es la tasa que un administrador publica en la app. No se consulta en internet.',t.usdMul?`La publicó ${t.updatedBy||'—'}${t.updatedAt?' el '+t.updatedAt:''}.`:''].filter(Boolean),b:[]}];
+  if(x.t==='carga')return [{t:'Cómo se calculó',p:['Conté las ofertas activas de cada licitador (sin enviadas, canceladas ni vendidas) y las dividí entre su capacidad.','La capacidad se configura en Usuarios. Más de 85 % es carga alta; más de 100 %, saturado.','Cada oferta pesa igual, sea grande o pequeña.'],b:[]}];
+  if(x.t==='pi')return [{t:'Cómo se calculó',p:['Conté los proyectos de P. comerciales por la fecha que tienen allí y sumé el valor de la orden de compra.','No sale de la lista de ofertas.'],b:[]}];
+  const l=repPool().filter(o=>o.vendida&&(x.per&&x.per.m!=null?repYMVenta(o)===`${y}-${String(x.per.m+1).padStart(2,'0')}`:repYMVenta(o).startsWith(String(y))));
+  return [{t:'Cómo se calculó',p:[`Sumé las ${cqOf(l.length)} vendidas del periodo que puedes ver y dividí entre la meta que define el administrador.`,l.length?cqPlata(l)+'.':'',['usuario','com'].includes(App.currentUser.rol)?'La meta es la de todo el equipo, pero las ventas son solo las tuyas.':'','Si una venta no tiene fecha de venta, se ubica por la de envío.'].filter(Boolean),b:l.length?[{k:'meta',l:'Las vendidas',n:l.length}]:[],subs:{meta:{l:'Las vendidas',list:l}}}];
+}
+function cqComoHTML(P){
+  const C=cqEstado(),lis=l=>`<ol>${l.map(p=>cqComoPaso(C,p)).join('')}</ol>`;
+  return `<section class="cq-como" id="cqComo" aria-label="Cómo se calculó"><div class="cq-como-h"><b>¿Cómo se calculó?</b><button class="btn btn-sm btn-outline" data-cqcomo="0">Cerrar</button></div>
+    ${lis(P.filter(p=>!p.otra))}${P.some(p=>p.otra)?`<button class="btn btn-sm btn-outline cq-como-m" data-cqcomomas aria-expanded="${!!C.comoMas}">${C.comoMas?'Ocultar las otras cifras':'Explicar también las otras cifras'}</button>${C.comoMas?lis(P.filter(p=>p.otra)):''}`:''}</section>`;
+}
+function cqComoPaso(C,p){
+  return `<li><h4>${e(p.t)}</h4>${p.p.map(x=>`<p>${e(x)}</p>`).join('')}${p.b.length?`<div class="cq-como-b">${p.b.map(x=>`<button class="ak-chip${C.sub===x.k?' on':''}" data-cqsub="${e(x.k)}">${e(x.l)}: ${fmtNum(x.n)}</button>`).join('')}</div>`:''}</li>`;
+}
+function cqSubHTML(C,R,subs){ // la lista de abajo, solo con las ofertas de ese paso
+  const s=subs[C.sub];if(!s)return '';const l=C.sub==='rep'&&!(C.orden&&C.orden.k)?{l:s.list,campo:R.campo}:cqOrdenar(s.list,C.F||{},C.orden&&C.orden.g?{...C,orden:null}:C);
+  return `<div class="cq-sub" id="cqSub"><span>Viendo: <b>${e(s.l)}</b></span><button class="btn btn-sm btn-outline" data-cqsub="">Volver al resultado</button></div>`+cqListaHTML(C.F?C:{...C,F:{}},{...R,lista:l.l,campo:l.campo});
+}
+// ¿Lo escrito pregunta por el cálculo? '' = no; true = del resultado que se está viendo; texto = de esa otra consulta
+function cqPideComo(q){
+  let s=' '+akNorm(q).replace(/[¿?¡!;:"“”«».,()]/g,' ').replace(/\s+/g,' ').trim()+' ';
+  const V='(?:calcul\\w*|sac(?:a|o|as|an|aste|aron|ado)|hic\\w*|hiz\\w*|obtu\\w*|obtien\\w*|obten\\w*|lleg(?:a|o|as|aste|aron|an)|cont(?:o|aste|aron|ado)|cuent(?:a|as|an)|sum(?:a|as|an|o|aste|aron|ado)|sabes?|dio|dieron|da|dan|sali(?:o|eron)|salen?|salio|funciona\\w*)';
+  const res=[new RegExp(`^ (?:y |pero |oye )?(?:como|de que (?:manera|forma)) (?:es que )?(?:se |lo |los |las |la |me |te |fue |fueron |has |han |haz |es |son )*${V}(?= )`),
+    /^ (?:y |pero )?de (?:donde|que ofertas|que datos) (?:se |lo |los |las |la |me )*(?:sal\w*|sac\w*|vien\w*|obt\w*)(?= )/,/^ (?:y |pero )?de donde(?= )/,
+    /^ (?:me )?(?:puedes? )?(?:explic\w*|muestrame|ensename|detall\w*)(?: (?:como|de donde|el calculo|la cuenta))?(?= )/,/^ (?:en que|con que) (?:te |se )?(?:bas\w*|datos|ofertas)(?= )/,/^ (?:que|cuales) (?:datos|ofertas) (?:se |me )?(?:us(?:aste|o|aron)|tom(?:aste|o|aron)|sum(?:aste|o|aron)|cont(?:aste|o|aron))(?= )/,
+    /^ (?:y |pero )?por ?que (?:me |te )*(?:da|dan|dio|sale|salen|dice|aparecen?|son|es)(?= )/];
+  const re=res.find(x=>x.test(s));
+  const C=cqEstado(),R=App._cqR,lid=C.F&&C.F.rank&&R&&R.lider?akNorm(R.lider.map(x=>x.t).join(' ')).split(/\s+/):[];
+  if(!re){const m=/^ (?:y |pero )?por ?que (.+) $/.exec(s);return !!(m&&lid.length&&m[1].split(' ').every(w=>lid.includes(w)))}
+  s=s.replace(re,' ');
+  const sobra=new Set('eso esos esas esa ese esto estos estas esta este el la los las lo un una de del al a en y o que se me tu por para con dato datos numero numeros cifra cifras resultado resultados valor valores total totales cuenta cuentas calculo calculos respuesta informacion porcentaje porcentajes promedio suma sumas tabla ahi aqui hiciste hizo usaste tan tanto tantas tantos asi mismo misma ella el todo todos todas'.split(' '));
+  const kpi=new Set('cotizado cotizados vendido vendidos vendidas dias tiempo enviadas recibida enviada ofertas'.split(' '));
+  const w=s.trim().split(' ').filter(x=>x&&!sobra.has(x)&&!/^\d[\d.,]*%?$/.test(x)&&!lid.includes(x));
+  if(!w.length)return true;
+  if((C.F||C.esp)&&w.every(x=>kpi.has(x)))return 1; // pregunta por otra de las cifras: se abren todas
+  return s.trim();
+}
+function cqBtnComo(on){return `<button class="btn btn-sm btn-outline" data-cqcomo="${on?0:1}" aria-expanded="${on}">¿Cómo se calculó?</button>`}
+function cqAbrirComo(v,mas){const C=cqEstado();C.como=v;C.sub=null;C.comoMas=!!mas;render();const x=v&&document.getElementById('cqComo');if(x)x.scrollIntoView({block:x.offsetHeight>innerHeight*.75?'start':'nearest'})}
+// Sin resultados: dice qué filtro sobra y cuántas quedarían sin él
+function cqSinUno(F){
+  const pool=repPool(),out=[],pon=(l,G)=>{const n=cqFiltrar(G,pool).length;if(n&&Object.keys(G).some(k=>!['grupo','orden','top','rank'].includes(k)))out.push({l,F:G,n})};
+  cqFiltroTxt(F).forEach(c=>{if(['grupo','top','sinVenta'].includes(c.k))return;
+    if(c.k==='texto'&&F.texto.length>1){F.texto.forEach(w=>pon('Contiene: '+w,{...F,texto:F.texto.filter(x=>x!==w)}));return}
+    const G={...F};delete G[c.k];if(c.k==='numero')delete G.act;pon(c.l,G)});
+  return out.sort((a,b)=>a.n-b.n);
+}
+function cqCeroHTML(F){
+  const o=App._cqSin=cqSinUno(F);
+  return `<div class="cq-cero">Ninguna oferta cumple todo eso.${['usuario','com'].includes(App.currentUser.rol)?' Con tu usuario solo se consultan tus ofertas.':''}${o.length?' Si quitas uno de estos filtros, sí hay:':' Quita o cambia un filtro.'}</div>${o.length?`<div class="ak-sug-c">${o.map((x,i)=>`<button class="ak-chip" data-cqsin="${i}">Sin «${e(x.l)}»: ${x.n}</button>`).join('')}</div>`:''}`;
+}
+function cqEspecialHTML(a,X,sub){
+  const kpi=([l,v,c])=>`<div class="ak-kpi"><div class="ak-kpi-n" style="color:${c}">${e(String(v))}</div><div class="ak-kpi-l">${e(l)}</div></div>`;
+  const row=r=>`<div class="ak-row"><div class="ak-row-top"><span class="ak-row-l">${e(r.label)}</span><span class="ak-row-v">${e(String(r.value))}</span></div><span class="ak-row-bar"><span style="width:${r.pct||0}%;background:${r.color||'#2563eb'}"></span></span></div>`;
+  return `<div class="ak-ans"><div class="ak-ans-hd cq-hd"><div><div class="ak-ans-t">${e(a.title)}</div>${a.sub?`<div class="ak-ans-s">${e(a.sub)}</div>`:''}</div>${a.kpis.length?`<div class="cq-ac">${cqBtnComo(!!X)}</div>`:''}</div>${X?cqComoHTML(X)+(sub||''):''}
+    ${a.kpis.length?`<div class="ak-kpis">${a.kpis.map(kpi).join('')}</div>`:''}${a.rows.length?`<div class="ak-rows">${a.rows.map(row).join('')}</div>`:''}
+    ${a.offers.length?`<div class="cg-sec-t">Ofertas (${a.offers.length})</div><div class="cq-cards">${a.offers.map(o=>cgOfferCard(o)).join('')}</div>`:''}${a.note?`<div class="ak-note">${e(a.note)}</div>`:''}</div>`;
+}
+function vConsultas(){
+  const C=cqEstado(),F=C.F;let cuerpo='';
+  const avisos=C.avisos.map((a,i)=>`<div class="cq-av${a.mal?' mal':''}"><span>${e(a.t)}</span>${(a.ops||[]).map((o,j)=>`<button class="ak-chip" data-cqop="${i}-${j}">${e(o.l)}</button>`).join('')}</div>`).join('');
+  if(C.esp){const a=cqEspecial(C.esp),X=a&&C.como?cqExplicaEsp(C.esp):null;cuerpo=a?cqEspecialHTML(a,X,X&&C.sub?cqSubHTML(C,{campo:'venta'},X[0].subs||{}):''):''}
+  else if(C.nada)cuerpo=`<div class="ak-ans">${avisos}<div class="ak-ans-s">Prueba con un cliente, una persona, un estado, unas fechas o un número de oferta.</div></div>`;
+  else if(F){
+    const chips=`<div class="cq-fs"><span class="cq-fs-l">Entendí</span>${cqFiltroTxt(F).map(c=>`<span class="cq-f">${c.ed?`<button class="cq-f-t" data-cqed="${c.k}" title="Cambiar">${e(c.l)}</button>`:`<span class="cq-f-t">${e(c.l)}</span>`}<button class="cq-f-x" data-cqx="${c.k}" title="Quitar" aria-label="Quitar ${e(c.l)}">✕</button></span>`).join('')||'<span class="cq-f-n">Todas las ofertas que puedes ver</span>'}<button class="cq-f-mas" data-cqed="nuevo">+ Agregar filtro</button></div>${cqEditorHTML(C)}`;
+    if(F.comparar&&F.fecha){const X=C.como?cqExplicar(C,null):null;cuerpo=`<div class="ak-ans">${chips}${avisos}<div class="ak-ans-hd cq-hd"><div class="ak-ans-t">${e(F.comparar.map(cqPerTxt).join(' y '))}</div><div class="cq-ac">${cqBtnComo(!!X)}</div></div>${X?cqComoHTML(X.pasos):''}${X&&C.sub&&X.subs[C.sub]?cqSubHTML(C,{campo:F.fecha.campo},X.subs):cqCompararHTML(C)+'<div class="ak-note">Toca un periodo para ver sus ofertas.</div>'}</div>`}
+    else{
+      const R=cqResultado(C);App._cqR=R;const X=C.como&&R.lista.length?cqExplicar(C,R):null;
+      cuerpo=`<div class="ak-ans">${chips}${avisos}
+        <div class="ak-ans-hd cq-hd"><div class="ak-ans-t">${e(cqTitulo(C,R))}</div><div class="cq-ac">${R.lista.length?cqBtnComo(!!X)+`<button class="btn btn-sm btn-outline" id="cqXls">Descargar a Excel</button>`:''}<button class="btn btn-sm btn-outline" id="cqSave">Guardar consulta</button></div></div>
+        ${X?cqComoHTML(X.pasos):''}${X&&C.sub&&X.subs[C.sub]?cqSubHTML(C,R,X.subs):R.lista.length?cqKpis(C,R)+(R.grupos?cqGruposHTML(C,R):'')+cqListaHTML(C,R):cqCeroHTML(F)}
+        ${R.lista.length?`<div class="ak-note">El valor cotizado toma de cada número solo la última versión con precio (el de venta, si ya se vendió). Los dólares se pasan a pesos con la tasa vigente${(App.tasa||{}).usdMul?` (${fmtNum(App.tasa.usdMul)})`:', que hoy no está publicada'}.</div>`:''}</div>`;
+    }
+  }
+  const pool=repPool(),G=cqGuardadas(),hist=(App.akHist||[]).filter(h=>h!==C.q);
+  const listas=CQ_LISTAS.map(([t,f,s],i)=>`<button class="cq-lst" data-cql="${i}"><b>${cqFiltrar(f,pool).length}</b><span>${t}</span><small>${s}</small></button>`).join('');
+  return `
+  <div class="ph"><div><div class="ph-title">Consultas</div><div class="ph-sub">Pregunta con tus palabras. Las cifras salen de las ofertas que puedes ver.</div></div></div>
+  <div class="ak-wrap cq">
+    <div class="ak-search"><span class="ak-search-ic">⌕</span>
+      <input type="text" id="akInput" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cqSug" aria-label="Pregunta" placeholder="Ej.: ofertas de ABB enviadas en noviembre de más de 100 millones" value="${e(C.q)}">
+      ${C.q||F?`<button class="ak-clear" id="akClear" title="Empezar de nuevo" aria-label="Empezar de nuevo">✕</button>`:''}
+      <button class="btn btn-primary btn-sm" id="akGo" style="min-height:38px">Consultar</button>
+      <div class="cq-sug" id="cqSug" role="listbox" hidden></div>
+    </div>
+    ${cuerpo}
+    ${G.length?`<div class="ak-sug-t cq-t">Mis consultas</div><div class="ak-sug-c">${G.map((g,i)=>`<span class="cq-f"><button class="cq-f-t" data-cqmia="${i}">${e(g.t)}</button><button class="cq-f-x" data-cqborra="${i}" title="Quitar" aria-label="Quitar ${e(g.t)}">✕</button></span>`).join('')}</div>`:''}
+    <div class="ak-sug-t cq-t">Consultas listas</div><div class="cq-lsts">${listas}</div>
+    ${hist.length?`<div class="ak-sug-t cq-t">Recientes</div><div class="ak-sug-c">${hist.map(h=>`<button class="ak-chip" data-akq="${e(h)}">${e(h)}</button>`).join('')}</div>`:''}
+    <div class="ak-sug-t cq-t">Ejemplos de lo que puedes preguntar</div><div class="ak-sug-c">${CQ_EJEMPLOS.map(x=>`<button class="ak-chip" data-akq="${e(x)}">${e(x)}</button>`).join('')}</div>
+  </div>`;
+}
+function cqEditorAplicar(){
+  const C=cqEstado(),k=C.ed,F={...(C.F||{})},v=i=>(document.getElementById('cqE'+i)?.value||'').trim(),num=x=>x===''?null:Number(x);
+  if(k==='cliente'){const c=cqCliClave(v(1));if(!c){toast('Escribe el nombre del cliente','err');return}
+    const T=[...cqClientes().keys()],ex=T.filter(x=>x===c),pa=ex.length?ex:T.filter(x=>akNorm(x).includes(akNorm(c)));if(!pa.length){toast('No hay ofertas de ese cliente','err');return}F.cliente=pa;if(pa.length>1&&!F.grupo)F.grupo='cliente'}
+  else if(k==='persona')F.persona=[{n:v(1),r:v(2)}];
+  else if(k==='estado')F.estado=[v(1)];
+  else if(k==='venta'||k==='tipo'||k==='grupo')F[k]=v(1);
+  else if(k==='texto')F.texto=akNorm(v(1)).split(' ').filter(Boolean);
+  else if(k==='valor'){const a=num(v(1)),b=num(v(2));if(a===null&&b===null)delete F.valor;else if(a!==null&&b!==null&&a>b){toast('El valor «desde» es mayor que el «hasta»','err');return}else F.valor={...(a!==null?{min:a*1e6}:{}),...(b!==null?{max:b*1e6}:{})}}
+  else if(k==='quieta')F.quieta=Math.max(1,num(v(1))||7);
+  else if(k==='espera')F.espera={min:num(v(1))||0,max:num(v(2))};
+  else if(k==='fecha'){const p=v(2);if(p==='otra'){const a=v(3),b=v(4);if(!a&&!b){toast('Escribe al menos una fecha','err');return}if(a&&b&&a>b){toast('La primera fecha es posterior a la segunda','err');return}F.fecha={campo:v(1),per:{k:'r',a,b}}}else F.fecha={campo:v(1),per:JSON.parse(p)};delete F.comparar}
+  cqPoner(F);
+}
+function cqExcel(){
+  const C=cqEstado(),F=C.F;if(!F)return;const R=cqResultado(C),wb=XLSX.utils.book_new();
+  const fecha=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(x||''));if(!m||+m[1]<1901)return x||'';return {t:'n',v:Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5)+25569,z:'dd/mm/yyyy'}};
+  const cop=v=>v?{t:'n',v:Math.round(v),z:'#,##0'}:'',mon=(o,m)=>cop(getPrecioEfectivo(o).filter(p=>p.moneda===m).map(p=>Number(p.valor)||0)[0]);
+  const hoja=(n,filas,w)=>{const ws=XLSX.utils.aoa_to_sheet(filas);ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,n)};
+  hoja('Ofertas',[['Número','Cliente','Contacto','Asunto','Licitador','Comercial','Estado','Vendida','Recibida','Fecha límite','Enviada','Fecha de venta','Valor COP','Valor USD','Equivalente en COP','Suma en el valor cotizado','PI'],
+    ...R.lista.map(o=>[o.numero||'',o.cliente||'',o.contacto||'',o.asunto||'',o._partes?o._partes.map(x=>x.responsable).join(' y '):o.responsable||'',cqComercial(o),o.estado||'',o.vendida?'Sí':'No',fecha(o.fechaRecepcion),fecha(o.fechaLimite),fecha(o.fechaEnvio),fecha(o.fechaVenta),mon(o,'COP'),mon(o,'USD'),cop(cqValor(o)),R.cuentan.has(o)?'Sí':'No',o.piInterno||''])],
+    [24,26,20,50,20,20,14,9,12,12,12,14,16,14,18,14,14]);
+  const m=R.m,r1=x=>x===null?'':Math.round(x*10)/10;
+  hoja('Resumen',[['Consulta',C.q||''],['Hecha el',fecha(cqDia(0))],...cqFiltroTxt(F).map(c=>['Filtro',c.l]),[],['Ofertas',m.n],['Valor cotizado (COP)',cop(m.cot)],['Vendidas',m.vend],['Valor vendido (COP)',cop(m.vendVal)],['Vendidas de las enviadas (%)',r1(m.exito)],['Días de recibida a enviada',r1(m.dias)],['Enviadas a tiempo (%)',r1(m.tiempo)],[],['El valor cotizado toma de cada número solo la última versión con precio.'],[`Dólar usado: ${(App.tasa||{}).usdMul||'sin tasa publicada'}`]],[34,60]);
+  if(R.grupos)hoja('Por '+CQ_GRUPOS[F.grupo].toLowerCase(),[[CQ_GRUPOS[F.grupo],'Ofertas','Valor cotizado (COP)','Vendidas','Valor vendido (COP)','Vendidas de las enviadas (%)','Días de recibida a enviada','A tiempo (%)'],...R.grupos.map(g=>[g.t,g.m.n,cop(g.m.cot),g.m.vend,cop(g.m.vendVal),r1(g.m.exito),r1(g.m.dias),r1(g.m.tiempo)])],[30,10,20,10,20,16,16,12]);
+  const url=URL.createObjectURL(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');
+  a.href=url;a.download=`Consulta ${cqDia(0)}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Consulta descargada','ok');
+}
+// Sugerencias mientras se escribe: clientes y personas que empiezan como la última palabra
+function cqSugerir(txt){
+  const t=akNorm(txt),w=(/(\S+)$/.exec(t)||[])[1]||'';if(w.length<2||/\s$/.test(txt)||CQ_VACIAS.has(w))return [];
+  const out=[],pon=(l,tipo)=>{if(out.length<7&&!out.some(x=>x.l===l)&&akNorm(l)!==w)out.push({l,tipo})},ini=x=>akNorm(x).split(/[^a-z0-9ñ]+/).some(p=>p.startsWith(w));
+  [...cqClientes()].filter(([k])=>ini(k)).sort((a,b)=>b[1]-a[1]).slice(0,5).forEach(([k])=>pon(k,'Cliente'));
+  [...cqPersonas().values()].filter(p=>p.lic+p.com&&ini(p.n)).sort((a,b)=>b.lic+b.com-a.lic-a.com).slice(0,4).forEach(p=>pon(p.n,p.lic>=p.com?'Licitador':'Comercial'));
+  return out;
+}
+function attachConsultas(){
+  const C=cqEstado(),wrap=document.querySelector('.cq'),inp=document.getElementById('akInput'),sug=document.getElementById('cqSug');if(!wrap||!inp)return;
+  let act=-1,ops=[];
+  const cerrar=()=>{sug.hidden=true;inp.setAttribute('aria-expanded','false');act=-1;ops=[]};
+  const usar=i=>{const o=ops[i];if(!o)return;inp.value=inp.value.replace(/\S+$/,'')+o.l+' ';cerrar();inp.focus()};
+  const pinta=()=>{sug.hidden=!ops.length;inp.setAttribute('aria-expanded',String(!!ops.length));sug.innerHTML=ops.map((o,i)=>`<button type="button" role="option" aria-selected="${i===act}" class="${i===act?'on':''}" data-i="${i}"><b>${e(o.l)}</b><small>${o.tipo}</small></button>`).join('')};
+  inp.addEventListener('input',()=>{ops=cqSugerir(inp.value);act=-1;pinta()});
+  inp.addEventListener('blur',()=>setTimeout(cerrar,150));
+  inp.addEventListener('keydown',ev=>{
+    if(ops.length&&(ev.key==='ArrowDown'||ev.key==='ArrowUp')){ev.preventDefault();act=(act+(ev.key==='ArrowDown'?1:-1)+ops.length)%ops.length;pinta()}
+    else if(ev.key==='Escape'&&ops.length){ev.stopPropagation();cerrar()}
+    else if(ev.key==='Enter'){ev.preventDefault();if(act>=0)usar(act);else cqPreguntar(inp.value)}});
+  sug.addEventListener('mousedown',ev=>{const b=ev.target.closest('[data-i]');if(b){ev.preventDefault();usar(Number(b.dataset.i))}});
+  const abrir=id=>{App.view='lista';App.selOffer=id;render()};
+  wrap.addEventListener('click',ev=>{
+    const t=ev.target,b=s=>t.closest(s);let x;
+    if(b('.offer-link'))return; // abre la carpeta, no el detalle
+    if(b('#akGo'))cqPreguntar(inp.value);
+    else if(b('#akClear')){App.cq=null;App.akQ='';render();document.getElementById('akInput')?.focus()}
+    else if(x=b('[data-akq]'))cqPreguntar(x.dataset.akq);
+    else if(x=b('[data-cql]')){const L=CQ_LISTAS[x.dataset.cql];App.cq={...cqEstado(),q:''};cqPoner(JSON.parse(JSON.stringify(L[1])),L[3]||'n')}
+    else if(x=b('[data-cqx]')){const F={...C.F},k=x.dataset.cqx;delete F[k];if(k==='fecha'&&C.F.fecha.campo==='venta')delete F.comparar;if(k==='comparar')delete F.fecha;if(k==='numero')delete F.act;if(k==='grupo'){delete F.rank;delete F.sinVenta;delete F.cliNuevo}if(k==='sinVenta')delete F.grupo;cqPoner(F)}
+    else if(x=b('[data-cqed]')){C.ed=C.ed===x.dataset.cqed?null:x.dataset.cqed;render();document.getElementById('cqE1')?.focus()}
+    else if(b('#cqEdX')){C.ed=null;render()}
+    else if(b('#cqEdOk'))cqEditorAplicar();
+    else if(x=b('[data-cqop]')){const [i,j]=x.dataset.cqop.split('-'),o=C.avisos[i].ops[j];if(o.q)cqPreguntar(o.q);else cqPoner({...C.F,...o.set})}
+    else if(x=b('[data-cqcomo]'))cqAbrirComo(x.dataset.cqcomo==='1');
+    else if(b('[data-cqcomomas]')){C.comoMas=!C.comoMas;C.sub=null;render()}
+    else if(x=b('[data-cqsub]')){const k=x.dataset.cqsub;C.sub=k&&C.sub!==k?k:null;C.ver=50;render();document.getElementById(C.sub?'cqSub':'cqComo')?.scrollIntoView({block:C.sub?'start':'nearest'})}
+    else if(x=b('[data-cqsin]')){const o=(App._cqSin||[])[x.dataset.cqsin];if(o)cqPoner(o.F)}
+    else if(x=b('[data-cqo]')){const k=x.dataset.cqo;C.orden=C.orden&&C.orden.k===k?{k,d:-C.orden.d}:{k,d:k==='valor'||k==='fecha'?-1:1};render()}
+    else if(x=b('[data-cqg]')){const g=x.dataset.cqg;C.orden=C.orden&&C.orden.g===g?{g,d:-C.orden.d}:{g,d:g==='t'?1:-1};render()}
+    else if(x=b('[data-cqcmp]')){const F={...C.F},per=F.comparar[x.dataset.cqcmp];delete F.comparar;F.fecha={campo:F.fecha.campo,per};cqPoner(F)}
+    else if(x=b('[data-cqfila]'))cqFila(Number(x.dataset.cqfila));
+    else if(b('#cqMas')){C.ver+=100;render()}
+    else if(b('#cqXls'))cqExcel();
+    else if(b('#cqSave')){const G=cqGuardadas(),t=C.q||cqFiltroTxt(C.F).map(c=>c.l).join(' · ')||'Todas las ofertas';if(G.some(g=>g.t===t)){toast('Ya la tenías guardada','ok');return}G.unshift({t,q:C.q,F:C.F,foco:C.foco});cqGuardarLista(G);toast('Consulta guardada en este equipo','ok');render()}
+    else if(x=b('[data-cqmia]')){const g=cqGuardadas()[x.dataset.cqmia];if(g){App.cq={...cqEstado(),q:g.q||''};cqPoner(JSON.parse(JSON.stringify(g.F||{})),g.foco)}}
+    else if(x=b('[data-cqborra]')){const G=cqGuardadas();G.splice(Number(x.dataset.cqborra),1);cqGuardarLista(G);render()}
+    else if(x=b('.cg-off[data-oid],tr[data-oid]'))abrir(x.dataset.oid);
+  });
+  wrap.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const r=ev.target;if(r.matches('tr[data-oid]'))abrir(r.dataset.oid);else if(r.matches('tr[data-cqfila]'))cqFila(Number(r.dataset.cqfila));else if(r.closest('.cq-ed')&&r.matches('input')){ev.preventDefault();cqEditorAplicar()}});
+  document.getElementById('cqE2')?.addEventListener('change',ev=>{const o=document.getElementById('cqOtras');if(o)o.hidden=ev.target.value!=='otra'});
+  fillAvatars(wrap);
+}
+// Tocar una fila del resumen: el mismo resultado, solo con esa fila
+function cqFila(i){
+  const C=cqEstado(),R=App._cqR,g=R&&R.grupos&&R.grupos[i],F={...C.F};if(!g)return;const k=F.grupo;
+  if(!g.k){toast('Esas ofertas no tienen ese dato','info');return}
+  delete F.grupo;delete F.rank;delete F.sinVenta;delete F.cliNuevo;delete F.top;
+  if(k==='responsable')F.persona=[{n:g.t,r:'lic'}];else if(k==='comercial')F.persona=[{n:g.t,r:'com'}];else if(k==='cliente')F.cliente=[g.k];
+  else if(k==='estado'){delete F.estado;delete F.venta;if(g.k==='Vendida')F.venta='si';else{F.estado=[g.k];if(g.k==='Enviada')F.venta='no'}}
+  else if(k==='mes')F.fecha={campo:F.fecha?F.fecha.campo:F.venta==='si'?'venta':cqTodasEnviadas(F)?'envio':'recibida',per:{k:'m',y:Number(g.k.slice(0,4)),m:Number(g.k.slice(5))-1}};
+  else F.texto=[...(F.texto||[]),...akNorm(g.t).split(' ')];
+  cqPoner(F);
 }
 
 // ══════════════════════════════════════════════════════
@@ -12210,18 +13014,98 @@ function asgComerciales(){
   return [...s].sort((a,b)=>a.localeCompare(b));
 }
 function asgFechaLimite(cat){const d=(ASG_CATEGORIAS.find(c=>c[0]===cat)||[])[1];if(d==null)return '';const h=asgHoy();h.setDate(h.getDate()+d);return asgIso(h)}
-// Oferta original de una ACT y número de la siguiente ACT
+// ── Número de una ACT ──
+// El consecutivo sale de lo que haya en la app Y en X: (carpetas ACTUALIZACION N): el que sigue al más alto de los dos.
+// Así se puede asignar aunque la oferta no esté en la app o le falten versiones. El año y la ACT se pueden cambiar a mano.
+function asgBaseNum(t){const m=/\d{4,6}/.exec(String(t||''));return m?Number(m[0]):0}
+function asgActApi(){const g=window.gimEscritorio;return !!(g&&g.carpetas&&typeof g.carpetas.versiones==='function')}
 function asgInfoAct(base){
-  const n=parseInt(base,10);if(!n)return null;
-  const grupo=App.offers.filter(o=>new RegExp('GIM-C-'+n+'-','i').test(o.numero||''));
-  if(!grupo.length)return {n,existe:false};
-  const ult=grupo.reduce((a,b)=>getActNum(b.numero)>getActNum(a.numero)?b:a);
-  const raiz=String(ult.numero).replace(/\s*ACT\.?\s*\d+\s*$/i,'').trim();
-  return {n,existe:true,ultima:ult,numero:raiz+' ACT.'+(getActNum(ult.numero)+1)};
+  const A=asgEstado(),f=A.f,n=asgBaseNum(base);if(!n)return null;
+  const grupo=App.offers.filter(o=>!o._deleted&&new RegExp('GIM-C-0*'+n+'-','i').test(o.numero||''));
+  const ult=grupo.length?grupo.reduce((a,b)=>getActNum(b.numero)>getActNum(a.numero)?b:a):null;
+  const appMax=ult?getActNum(ult.numero):-1,x=A.actx&&A.actx.n===n?A.actx:null,buscando=!!(x&&x.buscando);
+  const yyDe=o=>(/GIM-C-\d+-(\d{2})/i.exec(o&&o.numero||'')||[])[1]||'';
+  const carps=x&&x.carpetas||[],yys=[...new Set(carps.map(c=>c.yy))],yyManual=/^\d{2}$/.test(f.actYy||'')?f.actYy:'';
+  const yyAuto=yyDe(ult)||(yys.length===1?yys[0]:'')||(x&&x.ctl?String(x.ctl.anio).slice(-2):''),yy=yyManual||yyAuto;
+  // El número no se repite entre años: si en X: la carpeta quedó con otro año, es la misma oferta
+  const deAnio=carps.filter(c=>c.yy===yy),mias=deAnio.length?deAnio:(yys.length===1?carps:[]),vs=mias.flatMap(c=>c.versiones),xMax=mias.length?Math.max(0,...vs):-1;
+  // Sin la oferta en la app y sin carpeta en X: no se adivina: la ACT se escribe a mano
+  const auto=appMax<0&&xMax<0?0:Math.max(appMax,xMax)+1,manual=/^\d{1,2}$/.test(f.actNum||'')&&Number(f.actNum)>0?Number(f.actNum):0;
+  const act=manual||(buscando?0:auto),numero=yy&&act?`GIM-C-${n}-${yy} ACT.${act}`:'';
+  const enApp=!!act&&grupo.some(o=>getActNum(o.numero)===act&&yyDe(o)===yy);
+  return {n,existe:!!ult,ultima:ult,numero,act,yy,auto,yyAuto,manual:!!manual,yyManual:!!yyManual,appMax,xMax,buscando,error:x&&x.error||'',yys,otras:mias.flatMap(c=>c.otras||[]),
+    otroAnio:!!yy&&!deAnio.length&&mias.length?mias[0].yy:'',enApp,enX:!!act&&vs.includes(act),ctl:x&&x.ctl||null};
+}
+// Busca en X: y, si la oferta no está en la app, el cliente y el comercial en el CONTROL. Solo lee.
+let _asgActT=null;
+function asgActProgramar(ms){clearTimeout(_asgActT);_asgActT=setTimeout(asgActBuscar,ms==null?350:ms)}
+async function asgActLeerX(n){
+  if(!asgActApi())return {error:'esta versión de la app de escritorio no revisa X:'};
+  let r;try{r=await window.gimEscritorio.carpetas.versiones(n)}catch(_){r={ok:false}}
+  return r&&r.ok?{carpetas:r.carpetas||[]}:{error:r&&r.codigo==='SIN_ACCESO'?'no hay acceso a X:':'no se pudo leer X:'};
+}
+async function asgActLeerControl(n,yys){
+  const A=asgEstado(),h=A.anio,anios=[...new Set([...yys.map(y=>2000+Number(y)),h,h-1,h-2])].filter(a=>a>=2020&&a<=h+1);
+  if(!A.ctlFilas)A.ctlFilas={};
+  for(const a of anios){
+    if(!(a in A.ctlFilas)){try{const api=window.gimEscritorio.asignar,c=await (api.leerControlAnterior||api.leerControl)(a);A.ctlFilas[a]=c.ok?asgWb(c.base64):null}catch(_){A.ctlFilas[a]=null}}
+    const wb=A.ctlFilas[a];if(!wb)continue;
+    const filas=[];wb.SheetNames.forEach(h=>{if(ASG_MESES.indexOf(h.trim().toUpperCase())<0)return;const ws=wb.Sheets[h],fin=asgUltimaFila(ws,3000);
+      for(let r=6;r<=fin;r++){if(parseInt(asgCelda(ws,r,1),10)!==n)continue;const cli=String(asgCelda(ws,r,6)||'').trim();if(cli)filas.push({anio:a,hoja:h.trim(),fila:r+1,cliente:cli,contacto:String(asgCelda(ws,r,7)||'').trim(),descripcion:String(asgCelda(ws,r,9)||'').trim(),comercial:String(asgCelda(ws,r,11)||'').trim()})}});
+    if(filas.length){const u=filas[filas.length-1];return {...u,varios:new Set(filas.map(x=>asgNorm(x.cliente))).size>1?[...new Set(filas.map(x=>x.cliente))]:null}}
+  }
+  return null;
+}
+// Borra lo que llenó la búsqueda anterior (si no se cambió a mano), para que no quede el cliente de otra oferta
+function asgActLimpiar(){
+  const A=asgEstado(),form=document.getElementById('asgForm');
+  Object.entries(A.actAuto||{}).forEach(([k,v])=>{if(A.f[k]!==v)return;A.f[k]='';const el=form&&form.querySelector(`[name="${k}"]`);if(el)el.value=''});
+  A.actAuto=null;
+}
+async function asgActBuscar(){
+  const A=asgEstado(),n=A.f.tipo==='act'?asgBaseNum(A.f.base):0;
+  if(!n){A.actx=null;asgRefrescar();return}
+  if(A.actx&&A.actx.n===n&&!A.actx.error&&(A.actx.enCurso||!A.actx.buscando))return;
+  A.actx={n,buscando:true,enCurso:true};asgRefrescar();
+  const vigente=()=>A.actx&&A.actx.n===n&&A.f.tipo==='act'&&asgBaseNum(A.f.base)===n;
+  const x=await asgActLeerX(n);if(!vigente())return;
+  const enApp=App.offers.some(o=>!o._deleted&&new RegExp('GIM-C-0*'+n+'-','i').test(o.numero||''));
+  let ctl=null;if(!enApp){ctl=await asgActLeerControl(n,[...new Set((x.carpetas||[]).map(c=>c.yy))]);if(!vigente())return}
+  A.actx={n,...x,ctl,buscando:false};
+  // Solo llena lo que esté vacío: lo que ya está escrito o vino del correo no se toca
+  if(ctl&&!ctl.varios){const pon=(k,v)=>{if(v&&!A.f[k]){A.f[k]=v;A.actAuto={...(A.actAuto||{}),[k]:v}}};
+    pon('cliente',asgMayus(ctl.cliente));pon('comercial',comercialCanonico(ctl.comercial));pon('contacto',asgMayus(ctl.contacto));pon('descripcion',ctl.descripcion)}
+  const form=document.getElementById('asgForm');
+  if(form)['cliente','comercial','contacto','descripcion'].forEach(k=>{const el=form.querySelector(`[name="${k}"]`);if(el&&el!==document.activeElement&&A.f[k]!==undefined&&el.value!==A.f[k])el.value=A.f[k]});
+  asgRefrescar();
+}
+// Lo que se encontró, en palabras (debajo de los campos del número)
+function asgActInfoHTML(){
+  const A=asgEstado(),i=asgInfoAct(A.f.base);if(!i)return '<div class="asg-hint">Escribe el número de la oferta original.</div>';
+  const li=[],nota=(c,t)=>li.push(`<div class="asg-actl"><span class="asg-dot ${c}"></span><span>${t}</span></div>`),v=k=>k===0?'la inicial':'ACT.'+k;
+  if(i.buscando)nota('off','Buscando las actualizaciones en X:…');
+  else{
+    if(i.existe)nota('ok',`En la app: la última es <b>${v(i.appMax)}</b>`);else nota('','No está en la app. Puedes asignarla igual.');
+    if(i.error)nota('err',`No se revisó X: (${e(i.error)}). Mira allí cuál es la última actualización.`);
+    else if(i.xMax>=0)nota('ok',`En X: la última es <b>${v(i.xMax)}</b>${i.otroAnio?` (la carpeta dice GIM-C-${i.n}-${i.otroAnio})`:''}`);
+    else if(i.yys.length)nota('',`En X: hay varias carpetas con este número; escribe el año: ${i.yys.map(y=>'GIM-C-'+i.n+'-'+y).join(' y ')}`);
+    else nota('','En X: no hay carpeta de esta oferta');
+    if(i.otras.length)nota('',`En X: hay carpetas sin un número claro: ${i.otras.map(e).join(', ')}. Revísalas.`);
+    if(i.ctl&&i.ctl.varios)nota('',`En el CONTROL ${i.ctl.anio} el número tiene clientes distintos: ${i.ctl.varios.map(e).join(' y ')}. Escoge tú el cliente.`);
+    else if(i.ctl)nota('ok',`En el CONTROL ${i.ctl.anio}: <b>${e(i.ctl.cliente)}</b>${i.ctl.comercial?' · '+e(i.ctl.comercial):''} (${e(i.ctl.hoja.toLowerCase())}, fila ${i.ctl.fila})`);
+    else if(!i.existe)nota('','No aparece en el CONTROL: escribe el cliente y el comercial');
+  }
+  if(i.enApp)nota('err',`La <b>ACT.${i.act}</b> ya está en la app: escribe otra.`);
+  else if(i.manual&&i.enX)nota('',`En X: ya existe la carpeta de la ACT.${i.act}. Úsala solo si es la de esta solicitud.`);
+  else if(i.manual&&i.auto&&i.act>i.auto)nota('',`Se salta un número: la que sigue sería ACT.${i.auto}`);
+  const cc=i.ctl&&!i.ctl.varios?asgNorm(i.ctl.cliente):'';
+  if(!i.buscando&&cc&&A.f.cliente&&asgNorm(A.f.cliente)!==cc)nota('',`El cliente escrito (<b>${e(A.f.cliente)}</b>) no es el mismo del CONTROL. Revísalo.`);
+  if((i.manual||i.yyManual)&&i.auto)li.push('<button type="button" class="btn btn-sm" id="asgActAuto" style="margin-top:6px">↺ Volver al número propuesto</button>');
+  return li.join('');
 }
 
 async function asgCargarExcel(){
-  const A=asgEstado(),api=window.gimEscritorio.asignar;A.cargando='excel';render();
+  const A=asgEstado(),api=window.gimEscritorio.asignar;A.cargando='excel';A.ctlFilas=null;render();
   try{
     const [c,s]=await Promise.all([api.leerControl(A.anio),api.leerSolicitudes(A.anio,A.mes)]);
     A.control=c.ok?{...asgParseControl(asgWb(c.base64),A.mes),nombre:c.nombre,modificado:c.modificado}:{error:ASG_ERRORES[c.codigo]||c.codigo,ruta:c.ruta};
@@ -12252,7 +13136,7 @@ function asgPropuesta(){
   const A=asgEstado(),f=A.f,hoy=asgIso(asgHoy()),ctl=A.control&&!A.control.error?A.control:null,sol=A.solic&&!A.solic.error?A.solic:null;
   const act=f.tipo==='act'?asgInfoAct(f.base):null;
   const yy=String(A.anio).slice(-2);
-  const numero=f.tipo==='act'?(act&&act.existe?act.numero:''):(ctl&&ctl.propuesta?`GIM-C-${ctl.propuesta.num}-${yy}`:'');
+  const numero=f.tipo==='act'?(act?act.numero:''):(ctl&&ctl.propuesta?`GIM-C-${ctl.propuesta.num}-${yy}`:'');
   const control=f.tipo==='act'?null:(ctl&&ctl.propuesta?{archivo:ctl.nombre,hoja:ctl.hojaMes.trim(),fila:ctl.propuesta.fila,celdas:[
     ['ITEM',ctl.propuesta.item??''],['N° OFERTA',ctl.propuesta.num],['FECHA DE ASIGNACIÓN',asgDmy(hoy)],['ESTADO DE OFERTA','PENDIENTE POR GENERAR'],['FECHA DE ELABORACIÓN',asgDmy(hoy)],
     ['CLIENTE',asgMayus(f.cliente)],['CONTACTO',asgMayus(f.contacto)],['REFERENCIA',f.referencia||''],['DESCRIPCIÓN',f.descripcion||''],
@@ -12268,7 +13152,11 @@ function asgPropuesta(){
   const faltan=[['licitador','Licitador'],['cliente','Cliente'],['comercial','Comercial'],['descripcion','Descripción'],['categoria','Categoría']].filter(([k])=>!String(f[k]||'').trim()).map(x=>x[1]);
   if(f.tipo==='nueva'&&!f.referencia)faltan.push('Referencia');
   if(!f.fechaLimite)faltan.push('Fecha límite');
-  if(f.tipo==='act'&&!(act&&act.existe))faltan.push('Oferta original de la ACT');
+  if(f.tipo==='act'){
+    if(!act)faltan.push('N° de la oferta original');
+    else if(act.buscando&&!act.manual)faltan.push('Buscando el consecutivo…');
+    else{if(!act.yy)faltan.push('Año de la oferta');if(!act.act)faltan.push('N° de la ACT');if(act.enApp)faltan.push('Otra ACT (esa ya está en la app)')}
+  }
   return {numero,control,solic,correo,faltan,act};
 }
 
@@ -12317,12 +13205,12 @@ function asgFechaHint(){
   return f.fechaManual?'Puesta a mano':d==null?'Esta categoría no calcula la fecha: escríbela':`Calculada con la categoría: ${d} días desde hoy`;
 }
 // Panel lateral: número, lo que falta y el botón Asignar
-const ASG_CAMPO={Licitador:'licitador',Cliente:'cliente',Comercial:'comercial','Descripción':'descripcion','Categoría':'categoria',Referencia:'referencia','Fecha límite':'fechaLimite','Oferta original de la ACT':'base'};
+const ASG_CAMPO={Licitador:'licitador',Cliente:'cliente',Comercial:'comercial','Descripción':'descripcion','Categoría':'categoria',Referencia:'referencia','Fecha límite':'fechaLimite','N° de la oferta original':'base','Año de la oferta':'actYy','N° de la ACT':'actNum','Otra ACT (esa ya está en la app)':'actNum'};
 function asgResumenHTML(){
   const A=asgEstado(),p=asgPropuesta(),f=A.f;
   const listoExcel=!!((p.control||f.tipo==='act')&&p.solic);
   const bloqueado=!!(p.faltan.length||A.cargando||!listoExcel);
-  const sub=f.tipo==='act'?(p.act&&p.act.existe?'Siguiente ACT de la oferta '+p.act.n:'Escribe el N° de la oferta original')
+  const sub=f.tipo==='act'?(!p.act?'Escribe el N° de la oferta original':p.act.buscando?'Buscando el consecutivo en X:…':!p.act.numero?(p.act.yy?'Escribe la ACT que sigue':'Escribe el año y la ACT que sigue'):p.act.manual?'ACT escrita a mano':'Siguiente ACT de la oferta '+p.act.n)
     :(A.control&&A.control.propuesta?'Siguiente número libre · hoja '+e(A.control.hojaMes.trim()):A.cargando==='excel'?'Leyendo los Excel…':'Se propone al leer los Excel');
   let entrega='';
   if(f.fechaLimite){const d=Math.round((new Date(f.fechaLimite+'T00:00:00')-asgHoy())/864e5);entrega=asgDmy(f.fechaLimite)+`<small>${d===0?'hoy':d===1?'mañana':d>0?`en ${d} días`:`hace ${-d} día${d===-1?'':'s'}`}${f.categoria?' · '+e(f.categoria):''}</small>`}
@@ -12334,7 +13222,7 @@ function asgResumenHTML(){
   <div class="card-bd">
     <div class="asg-ficha">${fila('Asignada a',e(asgLicNombres(f)))}${fila('Cliente',e(asgMayus(f.cliente)))}${fila('Entrega',entrega)}</div>
     <div class="asg-check ${pend.length?'':'ok'}">${pend.length?`<div class="asg-check-t">Para asignar falta:</div>${pend.join('')}`:'<div class="asg-check-t">✓ Todo listo para asignar</div>'}</div>
-    ${asgCarpOk()?`<label class="asg-sw asg-carp" title="Crea en X: la carpeta de la oferta con sus 7 subcarpetas (INICIAL o ACTUALIZACION N). Si ya existe, no se toca."><input type="checkbox" id="asgCrearCarp" ${asgCrearCarpOn()?'checked':''}><i></i>📁 Crear la carpeta en X:${f.tipo==='act'?' (ACTUALIZACION'+(p.act&&p.act.n?' '+p.act.n:'')+')':' (INICIAL)'}</label>`:''}
+    ${asgCarpOk()?`<label class="asg-sw asg-carp" title="Crea en X: la carpeta de la oferta con sus 7 subcarpetas (INICIAL o ACTUALIZACION N). Si ya existe, no se toca."><input type="checkbox" id="asgCrearCarp" ${asgCrearCarpOn()?'checked':''}><i></i>📁 Crear la carpeta en X:${f.tipo==='act'?' (ACTUALIZACION'+(p.act&&p.act.act?' '+p.act.act:'')+')':' (INICIAL)'}</label>`:''}
     <button type="button" class="btn btn-primary asg-go" id="asgAsignar" ${bloqueado?'disabled':''}>${txtBtn}</button>
     <div class="asg-hint" style="text-align:center;margin-top:8px">Escribe en los dos Excel, crea la oferta en Pendiente y deja el correo listo en Outlook. No se envía nada solo.</div>
     ${A.resultado?`<div class="asg-res ${A.resultado.ok?'ok':'err'}">${A.resultado.html}</div>`:''}
@@ -12343,7 +13231,9 @@ function asgResumenHTML(){
 function asgRefrescar(){
   if(App.view!=='asignar')return;
   const poner=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html};
-  poner('asgPreview',asgPreviewHTML());poner('asgResumen',asgResumenHTML());poner('asgHdDatos',asgHdDatosHTML());poner('asgFechaHint',asgFechaHint());
+  poner('asgPreview',asgPreviewHTML());poner('asgResumen',asgResumenHTML());poner('asgHdDatos',asgHdDatosHTML());poner('asgFechaHint',asgFechaHint());poner('asgActInfo',asgActInfoHTML());
+  const ia=asgEstado().f.tipo==='act'?asgInfoAct(asgEstado().f.base):null;
+  [['actYy',ia&&ia.yy],['actNum',ia&&ia.act]].forEach(([k,v])=>{const el=document.querySelector(`#asgForm [name="${k}"]`);if(el&&el!==document.activeElement)el.value=v||''});
 }
 const ASG_ERR_ESCRITURA={BLOQUEADO:'está abierto por otra persona o bloqueado. Pídele que lo cierre e intenta de nuevo.',EXCEL_OCUPADO:'Excel está ocupado (¿estás editando una celda?). Termina la edición, presiona Enter e intenta de nuevo.',
   FILA_OCUPADA_CONTROL:'la fila ya tiene datos: alguien la llenó mientras tanto. Vuelve a leer los Excel.',FILA_OCUPADA_SOLIC:'la fila ya tiene datos: alguien la llenó mientras tanto. Vuelve a leer los Excel.',
@@ -12477,11 +13367,13 @@ async function asgAsignar(){
     const antes={num:p.control?p.control.celdas[1][1]:null,filaC:p.control?p.control.fila:null,filaS:p.solic.fila};
     const [c,s]=await Promise.all([api.leerControl(A.anio),api.leerSolicitudes(A.anio,A.mes)]);
     if(!c.ok||!s.ok){A.resultado={ok:false,html:'⚠ No se pudieron volver a leer los Excel antes de escribir. No se escribió nada.'};return}
+    // ACT propuesta: se vuelve a mirar X: por si alguien creó esa actualización mientras tanto
+    if(p.act&&!p.act.manual&&A.actx&&!A.actx.error&&A.actx.n===p.act.n){const x=await asgActLeerX(p.act.n);if(x.carpetas)A.actx={...A.actx,...x}}
     A.control={...asgParseControl(asgWb(c.base64),A.mes),nombre:c.nombre,modificado:c.modificado};
     A.solic={...asgParseSolic(asgWb(s.base64)),nombre:s.nombre,modificado:s.modificado};
     const p2=asgPropuesta();
-    if((p2.control?p2.control.celdas[1][1]:null)!==antes.num||(p2.control?p2.control.fila:null)!==antes.filaC||p2.solic.fila!==antes.filaS){
-      A.resultado={ok:false,html:`⚠ Los Excel cambiaron mientras tanto. El número o la fila ahora son otros (${e(p2.numero)}). Revisa y vuelve a darle Asignar. No se escribió nada.`};return;
+    if(p2.numero!==p.numero||(p2.control?p2.control.celdas[1][1]:null)!==antes.num||(p2.control?p2.control.fila:null)!==antes.filaC||p2.solic.fila!==antes.filaS){
+      A.resultado={ok:false,html:`⚠ Los Excel o las carpetas de X: cambiaron mientras tanto. El número o la fila ahora son otros (${e(p2.numero)}). Revisa y vuelve a darle Asignar. No se escribió nada.`};return;
     }
     const r=await api.escribirExcel(asgDatosEscritura());
     const nomArch=x=>x==='control'?'El CONTROL DE OFERTAS':x==='solicitudes'?'El CONTROL DE SOLICITUDES':'Un archivo';
@@ -12501,7 +13393,7 @@ async function asgAsignar(){
         :{ok:false,html:`⚠ <b>${e(p.numero)}</b>: los Excel quedaron escritos (${lineas.join(' · ')}), pero la oferta no se creó en la app: ${e(of.msg)}<br><button class="btn btn-sm" id="asgReintentarOferta" style="margin-top:8px">↻ Reintentar crear la oferta</button>`};
       toast(of.ok?'Asignada '+p.numero:'Excel escritos, falta crear la oferta',of.ok?'ok':'err');
       // Formulario limpio para la siguiente solicitud
-      A.correo=null;A.f={tipo:'nueva',categoria:'P. PEQUEÑOS',fechaLimite:asgFechaLimite('P. PEQUEÑOS'),fechaManual:false};
+      A.correo=null;A.actx=null;A.actAuto=null;A.f={tipo:'nueva',categoria:'P. PEQUEÑOS',fechaLimite:asgFechaLimite('P. PEQUEÑOS'),fechaManual:false};
       A.cargando='';await asgCargarExcel();return;
     }
     const parcial=r.control&&!r.solic&&p.solic?`<br><b>Ojo:</b> el CONTROL DE OFERTAS sí quedó escrito (fila ${r.control.fila}); falta la fila de SOLICITUDES.`:'';
@@ -12559,7 +13451,10 @@ function vAsignar(){
       <label><input type="radio" name="tipo" value="nueva" data-rerender="1" ${f.tipo!=='act'?'checked':''}><span>Oferta nueva</span></label>
       <label><input type="radio" name="tipo" value="act" data-rerender="1" ${f.tipo==='act'?'checked':''}><span>Actualización (ACT)</span></label>
     </div>
-    ${f.tipo==='act'?`<div class="fgroup" style="margin:14px 0 0;max-width:300px"><label class="flabel">N° de la oferta original *</label><input name="base" class="finput" inputmode="numeric" placeholder="Ej. 34851" value="${e(f.base||'')}"></div>`:''}
+    ${f.tipo==='act'?(()=>{const ia=asgInfoAct(f.base);return `<div class="asg-actg"><div class="fgroup"><label class="flabel">N° de la oferta original *</label><input name="base" class="finput" inputmode="numeric" placeholder="Ej. 34851" value="${e(f.base||'')}"></div>
+      <div class="fgroup"><label class="flabel">Año *</label><input name="actYy" class="finput" inputmode="numeric" maxlength="2" placeholder="26" value="${e(ia&&ia.yy||'')}"></div>
+      <div class="fgroup"><label class="flabel">ACT *</label><input name="actNum" class="finput" inputmode="numeric" maxlength="2" placeholder="N°" value="${e(ia&&ia.act||'')}"></div></div>
+    <div id="asgActInfo">${asgActInfoHTML()}</div>`})():''}
 
     <div class="asg-sub">Cliente</div>
     <div class="fgrid">
@@ -12633,6 +13528,7 @@ function attachAsignar(){
     else if(t.closest('#asgReintentarOferta'))asgReintentarOferta();
     else if(t.closest('#asgReintentarCorreo'))asgReintentarCorreo();
     else if(t.closest('#asgAddLic2')){A.f.conLic2=true;render()}
+    else if(t.closest('#asgActAuto')){A.f.actNum='';A.f.actYy='';asgRefrescar()}
     else if(t.closest('#asgQuitarLic2')){A.f.conLic2=false;A.f.licitador2='';render()}
     else if(t.closest('#revIr'))revRevisar();
     else if(t.closest('#revCorregir'))revCorregir();
@@ -12664,10 +13560,13 @@ function attachAsignar(){
     A.f[el.name]=el.value;
     if(el.name==='categoria'&&!A.f.fechaManual){A.f.fechaLimite=asgFechaLimite(el.value);const fl=form.querySelector('[name=fechaLimite]');if(fl)fl.value=A.f.fechaLimite}
     if(el.name==='fechaLimite')A.f.fechaManual=true;
+    if(el.name==='tipo'){asgActLimpiar();const k=el.value==='act'?asgBaseNum(A.f.base):0;A.actx=k?{n:k,buscando:true}:null;if(k)asgActProgramar(0)}
+    if(el.name==='base'){asgActLimpiar();A.f.actNum='';A.f.actYy='';if(!A.actx||A.actx.n!==asgBaseNum(el.value))A.actx=asgBaseNum(el.value)?{n:asgBaseNum(el.value),buscando:true}:null;asgActProgramar()}
     if(el.dataset.rerender){render();return}
     asgRefrescar();
   };
   form.addEventListener('input',leer);form.addEventListener('change',leer);
+  form.addEventListener('focusout',ev=>{if(ev.target.name==='actNum'||ev.target.name==='actYy')setTimeout(asgRefrescar,0)});
   if(!A.f.fechaLimite&&!A.f.fechaManual){A.f.fechaLimite=asgFechaLimite(A.f.categoria);const fl=form.querySelector('[name=fechaLimite]');if(fl)fl.value=A.f.fechaLimite;asgRefrescar()}
 }
 
